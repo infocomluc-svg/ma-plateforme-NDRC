@@ -9,3 +9,6 @@ PLATEFORME DE FORMATION ET TRAVAUX PRATIQUES BLOC 1 NDRC
 4. `relais-ia/` : relais Cloudflare qui protège la clé API (voir `relais-ia/LISEZ-MOI.md`).
 5. `releve-resultats/` : relevé des bilans des étudiants dans Google Sheets, avec récapitulatif par e-mail (voir `releve-resultats/LISEZ-MOI.md`).
 6. `theme-ndrc.css` : charte graphique commune « Courbe de croissance » (bleu marine, cyan, or, fond clair).
+7. `cours-marketing-strategique.html` : cours détaillé du chapitre I bis (diagnostic, PESTEL, SWOT, segmentation, typologie, ciblage, positionnement, traduction commerciale).
+8. `quiz-marketing-strategique.html` : questionnaires du chapitre I bis (QCM par thème, examen blanc, classement SWOT, exercices rédigés corrigés par l'IA). Les questions sont dans `quiz-marketing-data.js` (la première option de chaque question est la bonne réponse) ; le moteur est `quiz-marketing.js`.
+9. `fiche-base.css` : mise en page commune des nouvelles pages de cours.

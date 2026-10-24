@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz — Le marketing stratégique · BTS NDRC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fiche-base.css">
+<link rel="stylesheet" href="theme-ndrc.css">
+<style>
+[hidden]{display:none!important}
+.qz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.8rem;margin-top:1rem}
+.qz-theme{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;text-align:left;background:#fff;border:1.5px solid #D6E4FA;border-radius:12px;padding:.9rem 1rem;cursor:pointer;font:inherit;color:#0B1F4D;transition:transform .15s,border-color .15s,box-shadow .15s}
+.qz-theme:hover{transform:translateY(-2px);border-color:#0B5FD9;box-shadow:0 6px 18px rgba(11,95,217,.12)}
+.qz-theme.exam{background:#0B1F4D;color:#fff;border-color:#0B1F4D}
+.qz-theme.exam .qz-meta{color:#C9D8F2}
+.qz-num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#EEF5FF;color:#0B5FD9;font-weight:800;font-size:.85rem}
+.qz-theme.exam .qz-num{background:#F7B731;color:#0B1F4D}
+.qz-tt{font-family:Sora,sans-serif;font-weight:700;font-size:.95rem;line-height:1.3}
+.qz-meta{font-size:.78rem;color:#5A6B8C}
+.qz-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem;border-bottom:2px solid #EEF5FF;padding-bottom:.6rem;margin-bottom:1rem}
+.qz-head h3{margin:0}
+.qz-head span{font-size:.82rem;color:#5A6B8C}
+.qz-q{border:1.5px solid #E3ECF9;border-radius:12px;padding:.9rem 1rem;margin:0 0 .9rem;background:#fff}
+.qz-q legend{padding:0 .3rem;font-weight:600;line-height:1.45}
+.qz-tag{font-style:normal;font-size:.72rem;background:#EEF5FF;color:#0B5FD9;border-radius:20px;padding:.1rem .5rem;margin-left:.3rem;white-space:nowrap}
+.qz-opt{display:flex;gap:.6rem;align-items:flex-start;padding:.5rem .6rem;border-radius:8px;cursor:pointer;margin-top:.3rem}
+.qz-opt:hover{background:#F5F9FF}
+.qz-opt input{margin-top:.25rem;accent-color:#0B5FD9}
+.qz-q.ok{border-color:#3BB273;background:#F3FBF6}
+.qz-q.ko{border-color:#E0607A;background:#FFF6F8}
+.qz-opt.good{background:#DDF4E7;font-weight:700}
+.qz-expl{margin-top:.6rem;font-size:.88rem;line-height:1.5;background:rgba(255,255,255,.7);border-radius:8px;padding:.55rem .7rem}
+.qz-expl a{color:#0B5FD9;font-weight:700}
+.qz-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.qz-btn{background:#0B5FD9;color:#fff;border:0;border-radius:10px;padding:.7rem 1.1rem;font:inherit;font-weight:700;cursor:pointer}
+.qz-btn:hover{background:#0B1F4D}
+.qz-btn:disabled{opacity:.5;cursor:default}
+.qz-btn.alt{background:#fff;color:#0B5FD9;border:1.5px solid #0B5FD9}
+.qz-result{margin-top:1rem;border-radius:14px;padding:1rem 1.2rem;text-align:center}
+.qz-result.hi{background:#DDF4E7}.qz-result.mid{background:#FFF3D6}.qz-result.lo{background:#FDE3E8}
+.qz-score{font-family:Sora,sans-serif;font-size:2rem;font-weight:800;color:#0B1F4D}
+.qz-score small{font-size:1rem;font-weight:600}
+.sw-row{display:grid;grid-template-columns:1fr 170px;gap:.4rem .8rem;align-items:center;padding:.6rem .7rem;border:1.5px solid #E3ECF9;border-radius:10px;margin-bottom:.5rem;background:#fff}
+.sw-row select{font:inherit;padding:.45rem;border-radius:8px;border:1.5px solid #C9D8F2}
+.sw-fb{grid-column:1/-1;font-size:.84rem}
+.sw-fb:empty{display:none}
+.sw-row.ok{border-color:#3BB273;background:#F3FBF6}.sw-row.ko{border-color:#E0607A;background:#FFF6F8}
+#swot-result{margin-top:.8rem;line-height:1.5}
+.op-card{border:1.5px solid #E3ECF9;border-radius:14px;padding:1rem 1.1rem;margin-bottom:1rem;background:#fff}
+.op-card h3{margin-top:0}
+.op-consigne{background:#EEF5FF;border-radius:10px;padding:.7rem .9rem;line-height:1.55}
+.op-card textarea{width:100%;box-sizing:border-box;font:inherit;border:1.5px solid #C9D8F2;border-radius:10px;padding:.7rem;resize:vertical}
+.op-fb{margin-top:.8rem;border-radius:10px;padding:.8rem 1rem;line-height:1.55}
+.op-fb.wait{background:#EEF5FF}.op-fb.err{background:#FDE3E8}.op-fb.done{background:#F5F9FF;border:1.5px solid #D6E4FA}
+.op-fb h4{margin:.7rem 0 .2rem;font-size:.9rem}
+.op-fb ul{margin:.2rem 0 .2rem 1.2rem}
+.op-stars{font-size:1.6rem;color:#F7B731;letter-spacing:2px}
+.op-model{background:#fff;border-left:4px solid #0B5FD9;padding:.5rem .8rem;border-radius:0 8px 8px 0}
+@media (max-width:600px){.sw-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="page-fiche">
+<div class="top-bar">
+  <a href="index.html">← Retour à la plateforme</a>
+  <span>|</span>
+  <a href="cours-marketing-strategique.html">Cours : marketing stratégique</a>
+  <span>|</span>
+  <a href="fiche-marketing.html#s1">Fiche de révision</a>
+</div>
+
+<header>
+  <div class="badge">Chapitre I bis · Tester mes connaissances</div>
+  <h1>Quiz : le marketing stratégique</h1>
+  <p>Questionnaires par thème, examen blanc, classement SWOT et exercices rédigés corrigés par l'IA. Vos meilleurs scores sont gardés sur cet appareil.</p>
+</header>
+
+<main>
+  <nav class="toc">
+    <h2>Sommaire</h2>
+    <ol>
+      <li><a href="#choisir">Questionnaires à choix multiples par thème</a></li>
+      <li><a href="#swot">Exercice : classer des informations dans la SWOT</a></li>
+      <li><a href="#ouverts">Exercices rédigés corrigés par l'IA</a></li>
+    </ol>
+  </nav>
+
+  <div class="section" id="choisir">
+    <h2>1. Questionnaires à choix multiples</h2>
+    <p>Choisissez un thème du chapitre, ou l'examen blanc. Chaque question a <strong>une seule bonne réponse</strong> ; après validation, une explication et un lien vers la partie du cours s'affichent. Les questions et les réponses sont mélangées à chaque essai.</p>
+    <div class="qz-grid" id="qz-themes"></div>
+  </div>
+
+  <div class="section" id="qz-zone" hidden></div>
+
+  <div class="section" id="swot">
+    <h2>2. Exercice : classer des informations dans la SWOT</h2>
+    <p>Pour chaque information, posez-vous deux questions : décrit-elle <strong>l'entreprise</strong> ou <strong>son environnement</strong> ? Son effet est-il <strong>favorable</strong> ou <strong>défavorable</strong> ?</p>
+    <div id="swot-list"></div>
+    <div class="qz-actions"><button class="qz-btn" id="swot-check">Vérifier mon classement</button><button class="qz-btn alt" id="swot-reset">Recommencer</button></div>
+    <div id="swot-result"></div>
+  </div>
+
+  <div class="section" id="ouverts">
+    <h2>3. Exercices rédigés corrigés par l'IA</h2>
+    <p>Rédigez votre réponse avec le vocabulaire du cours. La correction est exigeante sur la <strong>précision des notions</strong>, le <strong>vocabulaire professionnel</strong> et la <strong>rigueur du raisonnement</strong>. Elle donne une évaluation en étoiles (4 au maximum), des points forts, des axes d'amélioration et une proposition de corrigé.</p>
+    <div id="ouverts-list"></div>
+  </div>
+</main>
+
+<footer class="ndrc-foot">
+  <p>BTS NDRC — Chapitre I bis, le marketing stratégique. <a href="cours-marketing-strategique.html">Revoir le cours</a> · <a href="index.html">Retour à la plateforme</a></p>
+  <p class="ndrc-foot-credit"><b>Plate-forme créée par Luc Masson &amp; Claude.ai</b><br>IA référent Académique et Interlocuteur Académique au Numérique Éducatif (DRANE de Lille)</p>
+</footer>
+<script src="simulations/jsonrepair.min.js"></script>
+<script src="quiz-marketing-data.js"></script>
+<script src="quiz-marketing.js"></script>
+</body>
+</html>
