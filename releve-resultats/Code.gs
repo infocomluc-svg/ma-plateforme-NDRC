@@ -4,7 +4,9 @@
    1. Reçoit le bilan de chaque simulation et l'ajoute au tableur.
    2. Tient à jour l'onglet « Synthèse » : étoiles de chaque étudiant
       (meilleure tentative par scénario) et note globale sur 20.
-   3. Envoie chaque soir un récapitulatif par e-mail au formateur.
+   3. Reçoit les scores des questionnaires de connaissances (onglets
+      « Questionnaires » et « Synthèse questionnaires »).
+   4. Envoie chaque soir un récapitulatif par e-mail au formateur.
    ═══════════════════════════════════════════════════════════════ */
 
 // ── RÉGLAGES (modifiables)
@@ -25,6 +27,13 @@ const COLONNES = [
   "Étoiles /4",
 ];
 const ONGLET_SYNTHESE = "Synthèse";
+const ONGLET_QUIZ = "Questionnaires";
+const ONGLET_SYNTHESE_QUIZ = "Synthèse questionnaires";
+const COLONNES_QUIZ = [
+  "Reçu le", "Identifiant", "Étudiant", "Code", "Questionnaire", "Score", "Sur", "Réussite %",
+  "Étoiles /4", "Détail", "Envoyé par e-mail le",
+];
+const CQ = Object.fromEntries(COLONNES_QUIZ.map((nom, i) => [nom, i + 1]));
 // Barème : 0-5 → 1 étoile, 6-10 → 2, 11-15 → 3, 16-20 → 4
 const etoiles_ = (note) => (note <= 5 ? 1 : note <= 10 ? 2 : note <= 15 ? 3 : 4);
 const dessin_ = (n) => "★".repeat(n) + "☆".repeat(4 - n);
@@ -37,6 +46,7 @@ function onOpen() {
     .addItem("Installer le relevé", "installer")
     .addItem("Envoyer le récapitulatif maintenant", "envoyerRecapitulatifManuel")
     .addItem("Recalculer la synthèse", "majSynthese")
+    .addItem("Recalculer la synthèse des questionnaires", "majSyntheseQuiz")
     .addToUi();
 }
 
@@ -61,6 +71,7 @@ function doPost(e) {
   try {
     verrou.waitLock(20000);
     const d = JSON.parse(e.postData.contents);
+    if (d && d.type === "quiz") return recevoirQuiz_(d);
     verifier_(d);
     const sh = feuille_();
     const deja = sh.getRange(1, COL["Identifiant"], Math.max(sh.getLastRow(), 1), 1)
@@ -107,7 +118,145 @@ function doPost(e) {
 
 // Permet de vérifier que le relevé est en ligne en ouvrant son adresse dans un navigateur.
 function doGet() {
-  return json_({ ok: true, service: "Relevé des simulations BTS NDRC" });
+  return json_({ ok: true, service: "Relevé des simulations et questionnaires BTS NDRC", version: 3 });
+}
+
+// ── Questionnaires de connaissances (page quiz-marketing-strategique.html)
+function recevoirQuiz_(d) {
+  verifierQuiz_(d);
+  const sh = feuilleQuiz_();
+  const deja = sh.getRange(1, CQ["Identifiant"], Math.max(sh.getLastRow(), 1), 1)
+    .createTextFinder(d.id).matchEntireCell(true).findNext();
+  if (deja) return json_({ ok: true, doublon: true });
+  const score = Number(d.score), sur = Number(d.sur);
+  sh.appendRow([
+    new Date(), d.id, d.etudiant, d.code, d.questionnaire, score, sur, Math.round((score / sur) * 100),
+    d.etoiles ? Number(d.etoiles) : "", d.detail || "", "",
+  ].map(cellule_));
+  majSyntheseQuiz();
+  return json_({ ok: true });
+}
+
+function verifierQuiz_(d) {
+  const ok = typeof d.id === "string" && d.id.length <= 64 &&
+    typeof d.etudiant === "string" && d.etudiant.length >= 3 && d.etudiant.length <= 40 &&
+    typeof d.code === "string" && /^[A-Z0-9]{1,6}$/.test(d.code) &&
+    typeof d.questionnaire === "string" && d.questionnaire.length <= 120 &&
+    Number(d.sur) > 0 && Number(d.sur) <= 100 && Number(d.score) >= 0 && Number(d.score) <= Number(d.sur);
+  if (!ok) throw new Error("Score de questionnaire incomplet ou invalide");
+}
+
+function feuilleQuiz_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(ONGLET_QUIZ);
+  if (!sh) sh = ss.insertSheet(ONGLET_QUIZ);
+  if (sh.getLastRow() === 0) {
+    sh.appendRow(COLONNES_QUIZ);
+    sh.getRange(1, 1, 1, COLONNES_QUIZ.length).setFontWeight("bold").setBackground("#E6F0FF").setWrap(true);
+    sh.setFrozenRows(1);
+    sh.hideColumns(CQ["Identifiant"]);
+    sh.hideColumns(CQ["Code"]);
+    sh.getRange(2, CQ["Reçu le"], 999, 1).setNumberFormat("dd/MM/yyyy HH:mm");
+    sh.getRange(2, CQ["Envoyé par e-mail le"], 999, 1).setNumberFormat("dd/MM/yyyy HH:mm");
+    sh.setColumnWidth(CQ["Détail"], 420);
+  }
+  return sh;
+}
+
+// Meilleur pourcentage de chaque étudiant sur chaque questionnaire
+function lireSyntheseQuiz_() {
+  const sh = feuilleQuiz_();
+  const n = sh.getLastRow() - 1;
+  const res = { etudiants: {}, questionnaires: {} };
+  if (n < 1) return res;
+  sh.getRange(2, 1, n, COLONNES_QUIZ.length).getValues().forEach((v) => {
+    const qui = String(v[CQ["Étudiant"] - 1]).replace(/^'/, "");
+    const code = String(v[CQ["Code"] - 1]);
+    if (!qui || !code) return;
+    res.questionnaires[code] = String(v[CQ["Questionnaire"] - 1]).replace(/^'/, "");
+    const pct = Number(v[CQ["Réussite %"] - 1]);
+    const e = res.etudiants[qui] || (res.etudiants[qui] = { meilleur: {}, tentatives: 0, derniere: null });
+    e.meilleur[code] = Math.max(e.meilleur[code] ?? -1, pct);
+    e.tentatives++;
+    const date = v[CQ["Reçu le"] - 1];
+    if (date instanceof Date && (!e.derniere || date > e.derniere)) e.derniere = date;
+  });
+  Object.values(res.etudiants).forEach((e) => {
+    const p = Object.values(e.meilleur);
+    e.faits = p.length;
+    e.moyenne = p.length ? Math.round(p.reduce((a, b) => a + b, 0) / p.length) : null;
+  });
+  return res;
+}
+
+function majSyntheseQuiz() {
+  const data = lireSyntheseQuiz_();
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ss.getSheetByName(ONGLET_SYNTHESE_QUIZ) || ss.insertSheet(ONGLET_SYNTHESE_QUIZ);
+  const ordre = (c) => ({ T: 0, E: 1, S: 2, R: 3 }[c[0]] ?? 4);
+  const codes = Object.keys(data.questionnaires).sort((a, b) => ordre(a) - ordre(b) || a.localeCompare(b, "fr", { numeric: true }));
+  const entete = ["Étudiant", ...codes.map((c) => data.questionnaires[c] + " (%)"), "Questionnaires faits", "Moyenne des meilleurs scores %", "Tentatives", "Dernier envoi"];
+  const lignes = Object.keys(data.etudiants).sort((a, b) => a.localeCompare(b, "fr")).map((qui) => {
+    const e = data.etudiants[qui];
+    return [qui, ...codes.map((c) => (c in e.meilleur ? e.meilleur[c] : "")), `${e.faits}/${codes.length}`, e.moyenne ?? "", e.tentatives, e.derniere || ""];
+  });
+  sh.clear();
+  sh.getRange(1, 1, 1, entete.length).setValues([entete]).setFontWeight("bold").setBackground("#E6F0FF").setWrap(true);
+  if (lignes.length) {
+    sh.getRange(2, 1, lignes.length, entete.length).setValues(lignes);
+    sh.getRange(2, entete.length, lignes.length, 1).setNumberFormat("dd/MM/yyyy HH:mm");
+    if (codes.length) {
+      const zone = sh.getRange(2, 2, lignes.length, codes.length + 2);
+      sh.setConditionalFormatRules([
+        SpreadsheetApp.newConditionalFormatRule().whenNumberGreaterThanOrEqualTo(80).setBackground("#DDF4E7").setRanges([zone]).build(),
+        SpreadsheetApp.newConditionalFormatRule().whenNumberBetween(60, 79.99).setBackground("#FFF3D6").setRanges([zone]).build(),
+        SpreadsheetApp.newConditionalFormatRule().whenNumberLessThan(60).setBackground("#FDE3E8").setRanges([zone]).build(),
+      ]);
+    }
+  }
+  sh.setFrozenRows(1);
+  sh.setFrozenColumns(1);
+  return data;
+}
+
+function envoyerRecapQuiz_() {
+  const sh = feuilleQuiz_();
+  const n = sh.getLastRow() - 1;
+  if (n < 1) return 0;
+  const valeurs = sh.getRange(2, 1, n, COLONNES_QUIZ.length).getValues();
+  const nouveaux = valeurs.map((v, i) => ({ v, ligne: i + 2 })).filter((x) => !x.v[CQ["Envoyé par e-mail le"] - 1]);
+  if (!nouveaux.length) return 0;
+  const g = (v, nom) => String(v[CQ[nom] - 1] == null ? "" : v[CQ[nom] - 1]).replace(/^'/, "");
+  const h = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
+  const heure = (d) => d instanceof Date ? Utilities.formatDate(d, CONFIG.FUSEAU, "dd/MM HH:mm") : "";
+  const coul = (p) => (p >= 80 ? "#0B8A5F" : p >= 60 ? "#B97800" : "#C8234A");
+  const url = SpreadsheetApp.getActiveSpreadsheet().getUrl();
+  const synth = lireSyntheseQuiz_();
+  const td = 'style="padding:8px 10px;border-bottom:1px solid #D5E2F7;vertical-align:top"';
+  const lignes = nouveaux.map(({ v }) => {
+    const p = Number(v[CQ["Réussite %"] - 1]);
+    return `<tr><td ${td}><b>${h(g(v, "Étudiant"))}</b></td><td ${td}>${h(g(v, "Questionnaire"))}</td>
+      <td style="padding:8px 10px;border-bottom:1px solid #D5E2F7;vertical-align:top;white-space:nowrap;font-weight:700;color:${coul(p)}">${h(g(v, "Score"))}/${h(g(v, "Sur"))} (${p} %)</td>
+      <td ${td}><span style="color:#46587F;font-size:13px">${h(g(v, "Détail")).slice(0, 600)}</span></td><td ${td}>${heure(v[CQ["Reçu le"] - 1])}</td></tr>`;
+  }).join("");
+  const qui = [...new Set(nouveaux.map(({ v }) => g(v, "Étudiant")))].sort((a, b) => a.localeCompare(b, "fr"));
+  const prog = qui.filter((q) => synth.etudiants[q]).map((q) => `<tr><td ${td}><b>${h(q)}</b></td><td ${td}>${synth.etudiants[q].faits}/${Object.keys(synth.questionnaires).length}</td><td ${td}><b>${synth.etudiants[q].moyenne} %</b></td></tr>`).join("");
+  const jour = Utilities.formatDate(new Date(), CONFIG.FUSEAU, "dd/MM/yyyy");
+  MailApp.sendEmail({
+    to: destinataire_(),
+    subject: `Questionnaires de connaissances : ${nouveaux.length} résultat(s) au ${jour}`,
+    name: "Simulations BTS NDRC",
+    htmlBody: `<div style="font-family:Arial,Helvetica,sans-serif;color:#0B1F4D;max-width:760px;line-height:1.5">
+      <h2 style="margin:0 0 6px">Questionnaires de connaissances</h2>
+      <p style="margin:0 0 18px;color:#46587F">${nouveaux.length} nouveau(x) résultat(s). Tous les scores et la synthèse par étudiant sont dans <a href="${url}" style="color:#1F4FFF">votre tableur</a> (onglets « ${ONGLET_QUIZ} » et « ${ONGLET_SYNTHESE_QUIZ} »).</p>
+      <table style="border-collapse:collapse;width:100%;font-size:14px;margin:0 0 24px">
+        <tr style="background:#E6F0FF;text-align:left"><th style="padding:8px 10px">Étudiant</th><th style="padding:8px 10px">Questionnaire</th><th style="padding:8px 10px">Score</th><th style="padding:8px 10px">Détail</th><th style="padding:8px 10px">Reçu le</th></tr>${lignes}</table>
+      <h3 style="margin:0 0 8px">Progression des étudiants concernés</h3>
+      <table style="border-collapse:collapse;width:100%;font-size:14px"><tr style="background:#E6F0FF;text-align:left"><th style="padding:8px 10px">Étudiant</th><th style="padding:8px 10px">Questionnaires faits</th><th style="padding:8px 10px">Moyenne des meilleurs scores</th></tr>${prog}</table></div>`,
+  });
+  const quand = new Date();
+  nouveaux.forEach((x) => sh.getRange(x.ligne, CQ["Envoyé par e-mail le"]).setValue(quand));
+  return nouveaux.length;
 }
 
 // ── Synthèse : meilleure tentative de chaque étudiant sur chaque scénario
@@ -160,11 +309,19 @@ function majSynthese() {
 
 // ── Récapitulatif par e-mail
 function envoyerRecapitulatifManuel() {
-  const n = envoyerRecapitulatif();
-  SpreadsheetApp.getUi().alert(n ? `Récapitulatif envoyé : ${n} bilan(s), à ${destinataire_()}.` : "Aucun nouveau bilan depuis le dernier récapitulatif.");
+  const n = envoyerRecapSimulations_();
+  const q = envoyerRecapQuiz_();
+  SpreadsheetApp.getUi().alert(n || q
+    ? `Récapitulatif envoyé à ${destinataire_()} : ${n} bilan(s) de simulation, ${q} résultat(s) de questionnaire.`
+    : "Aucun nouveau résultat depuis le dernier récapitulatif.");
 }
 
+// Appelé chaque soir par le déclencheur
 function envoyerRecapitulatif() {
+  return envoyerRecapSimulations_() + envoyerRecapQuiz_();
+}
+
+function envoyerRecapSimulations_() {
   const sh = feuille_();
   const n = sh.getLastRow() - 1;
   if (n < 1) return 0;

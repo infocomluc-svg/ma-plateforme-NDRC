@@ -1,16 +1,90 @@
 /* Moteur des questionnaires : marketing stratégique (BTS NDRC) */
 (function () {
   const PROXY_URL = "https://simulations-ndrc.infocomluc.workers.dev/";
+  const RESULTS_URL = "https://script.google.com/macros/s/AKfycbzpJW-GoEdCC5ZMw9YZd936CC6PTX7gNKWNPwNflQfZ_F-5O62GWValhiAKiKp-aBER/exec";
   const STORE = "ndrc-quiz-marketing-scores";
+  const WHO_KEY = "ndrc-simulations-etudiant"; // même identité que le simulateur
   const THEMES = window.QUIZ_THEMES, SWOT = window.QUIZ_SWOT, OUVERTS = window.QUIZ_OUVERTS;
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-  function loadScores() { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } }
+  /* ── Identité : prénom + initiale du nom, mémorisés sur l'appareil ── */
+  let who = null;
+  function loadWho() { try { const w = JSON.parse(localStorage.getItem(WHO_KEY)); return w && w.prenom && w.initiale ? w : null; } catch { return null; } }
+  const whoLabel = (w) => `${w.prenom} ${w.initiale}.`;
+  const cap = (t) => t.toLocaleLowerCase("fr").replace(/(^|[\s'-])(\p{L})/gu, (m, a, b) => a + b.toLocaleUpperCase("fr"));
+  function showWho() {
+    $("#who-form-zone").hidden = !!who;
+    $("#who-ok").hidden = !who;
+    if (who) $("#who-name").textContent = whoLabel(who);
+    document.body.classList.toggle("qz-locked", !who);
+    renderThemes();
+  }
+  function initWho() {
+    who = loadWho();
+    $("#who-form").addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const prenom = cap($("#who-prenom").value.trim().replace(/\s+/g, " "));
+      const initiale = $("#who-initiale").value.trim().toLocaleUpperCase("fr");
+      const err = $("#who-err");
+      let msg = "";
+      if (!/^\p{L}[\p{L}' -]{1,29}$/u.test(prenom)) msg = "Indiquez votre prénom, en lettres uniquement.";
+      else if (!/^\p{L}$/u.test(initiale)) msg = "Indiquez la première lettre de votre nom de famille.";
+      err.hidden = !msg; err.textContent = msg;
+      if (msg) return;
+      who = { prenom, initiale };
+      try { localStorage.setItem(WHO_KEY, JSON.stringify(who)); } catch {}
+      showWho();
+    });
+    $("#who-change").onclick = () => {
+      who = null;
+      try { localStorage.removeItem(WHO_KEY); } catch {}
+      $("#who-prenom").value = ""; $("#who-initiale").value = "";
+      showWho(); $("#who-prenom").focus();
+    };
+    showWho();
+  }
+  // Renvoie true si l'étudiant est identifié ; sinon l'amène au formulaire.
+  function needWho() {
+    if (who) return true;
+    const z = $("#identite");
+    z.scrollIntoView({ behavior: "smooth", block: "center" });
+    z.classList.remove("flash"); void z.offsetWidth; z.classList.add("flash");
+    const err = $("#who-err"); err.hidden = false; err.textContent = "Identifiez-vous d'abord : vos résultats seront transmis à votre formateur.";
+    setTimeout(() => $("#who-prenom").focus(), 400);
+    return false;
+  }
+
+  /* ── Meilleurs scores, par étudiant, sur l'appareil ── */
+  function loadScores() {
+    try { const all = JSON.parse(localStorage.getItem(STORE)) || {}; const m = who && all[whoLabel(who)]; return m && typeof m === "object" ? m : {}; } catch { return {}; }
+  }
   function saveScore(id, pct) {
-    const s = loadScores();
-    if (!(id in s) || pct > s[id]) { s[id] = pct; try { localStorage.setItem(STORE, JSON.stringify(s)); } catch {} }
+    if (!who) return;
+    let all = {}; try { all = JSON.parse(localStorage.getItem(STORE)) || {}; } catch {}
+    const k = whoLabel(who), mine = all[k] && typeof all[k] === "object" ? all[k] : {};
+    if (!(id in mine) || pct > mine[id]) mine[id] = pct;
+    all[k] = mine;
+    try { localStorage.setItem(STORE, JSON.stringify(all)); } catch {}
+  }
+
+  /* ── Transmission au relevé Google du formateur ── */
+  async function sendResult(r, el) {
+    if (!who) return;
+    const payload = { type: "quiz", id: `${r.code}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+      etudiant: whoLabel(who), ...r };
+    if (el) { el.hidden = false; el.className = "sent wait"; el.textContent = "Transmission à votre formateur…"; }
+    for (let i = 0; i < 2; i++) {
+      try {
+        const res = await fetch(RESULTS_URL, { method: "POST", body: JSON.stringify(payload), headers: { "Content-Type": "text/plain;charset=utf-8" } });
+        const data = await res.json();
+        if (data.ok) { if (el) { el.className = "sent ok"; el.textContent = "✔ Résultat transmis à votre formateur."; } return; }
+        console.warn("Relevé :", data);
+      } catch (e) { console.warn("Relevé :", e); }
+      await new Promise((ok) => setTimeout(ok, 1500));
+    }
+    if (el) { el.className = "sent ko"; el.textContent = "Le résultat n'a pas pu être transmis. Faites une capture d'écran pour votre formateur."; }
   }
 
   /* ── 1. Choix du questionnaire ── */
@@ -30,6 +104,7 @@
   /* ── 2. Questionnaire ── */
   let current = null;
   function startQuiz(id) {
+    if (!needWho()) return;
     let titre, qs, lien = null;
     if (id === "examen") {
       titre = "Examen blanc";
@@ -39,7 +114,8 @@
       titre = t.titre; lien = t.lien;
       qs = t.questions.map((q) => ({ ...q, lien: t.lien }));
     }
-    current = { id, items: qs.map((q) => ({ ...q, opts: shuffle(q.o.map((txt, k) => ({ txt, ok: k === 0 }))) })) };
+    const code = id === "examen" ? "EX" : "T" + (THEMES.findIndex((x) => x.id === id) + 1);
+    current = { id, code, titre, items: qs.map((q) => ({ ...q, opts: shuffle(q.o.map((txt, k) => ({ txt, ok: k === 0 }))) })) };
     const z = $("#qz-zone");
     z.hidden = false;
     z.innerHTML = `<div class="qz-head"><h3>${esc(titre)}</h3><span>${current.items.length} questions · une seule bonne réponse par question</span></div>` +
@@ -74,7 +150,12 @@
     const r = $("#qz-result");
     r.hidden = false;
     r.className = "qz-result " + (pct >= 80 ? "hi" : pct >= 60 ? "mid" : "lo");
-    r.innerHTML = `<div class="qz-score">${bons} / ${items.length} <small>(${pct} %)</small></div><p>${msg}</p><button class="qz-btn" id="qz-again">Recommencer (questions et réponses mélangées)</button>`;
+    r.innerHTML = `<div class="qz-score">${bons} / ${items.length} <small>(${pct} %)</small></div><p>${msg}</p><div class="sent" id="qz-sent" hidden></div><button class="qz-btn" id="qz-again">Recommencer (questions et réponses mélangées)</button>`;
+    const erreurs = items.map((q, i) => ({ q, i, sel: document.querySelector(`#qq${i} input:checked`) }))
+      .filter((x) => !x.sel || !x.q.opts[+x.sel.value].ok)
+      .map((x) => `Q${x.i + 1} ${x.sel ? "" : "(sans réponse) "}: ${x.q.q.length > 90 ? x.q.q.slice(0, 88) + "…" : x.q.q}`);
+    sendResult({ code: current.code, questionnaire: current.code === "EX" ? "Examen blanc (20 questions)" : `${current.code} · ${current.titre}`,
+      score: bons, sur: items.length, detail: erreurs.length ? "Erreurs :\n" + erreurs.join("\n") : "Aucune erreur" }, $("#qz-sent"));
     $("#qz-again").onclick = () => startQuiz(current.id);
     $("#qz-valider").disabled = true;
     renderThemes();
@@ -91,6 +172,7 @@
   }
   const LIB = { S: "Force", W: "Faiblesse", O: "Opportunité", T: "Menace" };
   function corrigerSwot() {
+    if (!needWho()) return;
     let ok = 0;
     swotItems.forEach((s, i) => {
       const row = $("#sw" + i), v = row.querySelector("select").value, fb = row.querySelector(".sw-fb");
@@ -99,7 +181,11 @@
       fb.innerHTML = good ? `✔ ${esc(s.e)}` : `✘ Réponse : <b>${LIB[s.r]}</b>. ${esc(s.e)}`;
     });
     const pct = Math.round((ok / swotItems.length) * 100);
-    saveScore("swot", pct);
+    saveScore("swot-ex", pct);
+    const err = swotItems.map((s, i) => ({ s, v: $("#sw" + i + " select").value })).filter((x) => x.v !== x.s.r)
+      .map((x) => `« ${x.s.t} » classé ${x.v ? LIB[x.v] : "(sans réponse)"} au lieu de ${LIB[x.s.r]}`);
+    sendResult({ code: "SW", questionnaire: "Classement SWOT", score: ok, sur: swotItems.length,
+      detail: err.length ? "Erreurs :\n" + err.join("\n") : "Aucune erreur" }, $("#swot-sent"));
     $("#swot-result").innerHTML = `<b>${ok} / ${swotItems.length}</b> bien classées. Rappel de la méthode : (1) l'information décrit-elle l'entreprise ou son environnement ? (2) son effet est-il favorable ou défavorable ?`;
     renderThemes();
   }
@@ -115,6 +201,7 @@
   }
 
   async function corrigerOuvert(i, btn) {
+    if (!needWho()) return;
     const x = OUVERTS[i], card = $("#" + x.id), rep = card.querySelector("textarea").value.trim(), fb = card.querySelector(".op-fb");
     fb.hidden = false;
     if (rep.length < 60) { fb.className = "op-fb err"; fb.textContent = "Votre réponse est trop courte pour être corrigée : développez (au moins 2 à 3 phrases)."; return; }
@@ -132,6 +219,9 @@
         ${r.a_ameliorer?.length ? `<h4>À améliorer</h4><ul>${li(r.a_ameliorer)}</ul>` : ""}
         ${r.proposition_corrigee ? `<h4>Proposition de corrigé</h4><p class="op-model">${esc(r.proposition_corrigee)}</p>` : ""}`;
       saveScore(x.id, n * 5);
+      const sent = document.createElement("div"); sent.className = "sent"; fb.appendChild(sent);
+      sendResult({ code: "R" + (i + 1), questionnaire: `Exercice rédigé ${i + 1} · ${x.titre}`, score: n, sur: 20, etoiles: toStars(n),
+        detail: `${r.appreciation || ""}\nÀ améliorer : ${(r.a_ameliorer || []).join(" ; ")}\n\nRéponse de l'étudiant :\n${rep.slice(0, 1500)}` }, sent);
     } catch (e) {
       fb.className = "op-fb err";
       fb.textContent = "La correction automatique n'a pas abouti (" + e.message + "). Réessayez dans un instant.";
@@ -151,7 +241,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    renderThemes(); renderSwot(); renderOuverts();
+    renderSwot(); renderOuverts(); initWho();
     $("#swot-check").onclick = corrigerSwot;
     $("#swot-reset").onclick = renderSwot;
   });

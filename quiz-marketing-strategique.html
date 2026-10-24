@@ -60,6 +60,20 @@
 .op-stars{font-size:1.6rem;color:#F7B731;letter-spacing:2px}
 .op-model{background:#fff;border-left:4px solid #0B5FD9;padding:.5rem .8rem;border-radius:0 8px 8px 0}
 @media (max-width:600px){.sw-row{grid-template-columns:1fr}}
+.qz-who{border:2px solid #0B5FD9}
+.who-form{display:flex;flex-wrap:wrap;gap:.7rem;align-items:flex-end;margin-top:.6rem}
+.who-form label{display:flex;flex-direction:column;gap:.25rem;font-size:.82rem;font-weight:700;color:#0B1F4D}
+.who-form input{font:inherit;font-weight:500;padding:.6rem .7rem;border:1.5px solid #C9D8F2;border-radius:10px;width:220px;max-width:100%;box-sizing:border-box}
+.who-form input.ini{width:90px;text-transform:uppercase;text-align:center}
+.who-err{color:#C8234A;font-size:.85rem;font-weight:700;margin-top:.5rem}
+.who-ok{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem}
+.who-badge{background:#0B1F4D;color:#fff;border-radius:30px;padding:.45rem 1rem;font-weight:800}
+.who-ok button{background:none;border:0;color:#0B5FD9;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.qz-locked .qz-theme,.qz-locked-btn{opacity:.55}
+.flash{animation:flash 1.2s ease 2}
+@keyframes flash{50%{box-shadow:0 0 0 6px rgba(247,183,49,.6)}}
+.sent{font-size:.84rem;margin-top:.6rem;font-weight:700}
+.sent.ok{color:#0B8A5F}.sent.ko{color:#C8234A}.sent.wait{color:#5A6B8C}
 </style>
 </head>
 <body class="page-fiche">
@@ -74,18 +88,37 @@
 <header>
   <div class="badge">Chapitre I bis · Tester mes connaissances</div>
   <h1>Quiz : le marketing stratégique</h1>
-  <p>Questionnaires par thème, examen blanc, classement SWOT et exercices rédigés corrigés par l'IA. Vos meilleurs scores sont gardés sur cet appareil.</p>
+  <p>Questionnaires par thème, examen blanc, classement SWOT et exercices rédigés corrigés par l'IA. Identifiez-vous, puis lancez un questionnaire : chaque résultat est transmis à votre formateur.</p>
 </header>
 
 <main>
   <nav class="toc">
     <h2>Sommaire</h2>
     <ol>
+      <li><a href="#identite">Identification (obligatoire)</a></li>
       <li><a href="#choisir">Questionnaires à choix multiples par thème</a></li>
       <li><a href="#swot">Exercice : classer des informations dans la SWOT</a></li>
       <li><a href="#ouverts">Exercices rédigés corrigés par l'IA</a></li>
     </ol>
   </nav>
+
+  <div class="section qz-who" id="identite">
+    <h2>Identification</h2>
+    <div id="who-form-zone">
+      <p>Avant de commencer, indiquez votre <strong>prénom</strong> et l'<strong>initiale de votre nom</strong>. Vos scores seront transmis à votre formateur. Ces informations restent mémorisées sur cet appareil.</p>
+      <form class="who-form" id="who-form" autocomplete="on">
+        <label>Prénom<input id="who-prenom" name="prenom" autocomplete="given-name" maxlength="30" required></label>
+        <label>Initiale du nom<input id="who-initiale" class="ini" name="initiale" maxlength="1" autocomplete="off" autocapitalize="characters" required></label>
+        <button class="qz-btn" type="submit">Valider</button>
+      </form>
+      <div class="who-err" id="who-err" hidden></div>
+    </div>
+    <div class="who-ok" id="who-ok" hidden>
+      <span class="who-badge" id="who-name"></span>
+      <span>Vos résultats sont transmis à votre formateur.</span>
+      <button type="button" id="who-change">Ce n'est pas moi</button>
+    </div>
+  </div>
 
   <div class="section" id="choisir">
     <h2>1. Questionnaires à choix multiples</h2>
@@ -101,6 +134,7 @@
     <div id="swot-list"></div>
     <div class="qz-actions"><button class="qz-btn" id="swot-check">Vérifier mon classement</button><button class="qz-btn alt" id="swot-reset">Recommencer</button></div>
     <div id="swot-result"></div>
+    <div class="sent" id="swot-sent" hidden></div>
   </div>
 
   <div class="section" id="ouverts">

@@ -7,6 +7,9 @@
 1.3. Chaque simulation rapporte de 1 à 4 étoiles : note de 0 à 5 sur 20 = 1 étoile, 6 à 10 = 2, 11 à 15 = 3, 16 à 20 = 4. L'étudiant ne voit que ses étoiles ; la note sur 20 de chaque simulation reste visible du formateur dans le tableur.
 1.4. L'onglet « Synthèse » garde la meilleure tentative de chaque étudiant sur chaque scénario. Avec 5 scénarios à 4 étoiles, le total d'étoiles donne directement la note globale sur 20, affichée quand les 5 scénarios sont faits.
 1.5. Chaque soir, le formateur reçoit par e-mail un récapitulatif des nouveaux bilans : un tableau des étoiles, la progression des étudiants concernés, puis le bilan de chacun. Le détail réplique par réplique et la conversation complète restent dans le tableur.
+1.6. **Questionnaires de connaissances** (page `quiz-marketing-strategique.html`) : l'étudiant s'identifie de la même façon (le simulateur et les questionnaires partagent l'identité mémorisée). Chaque questionnaire validé ajoute une ligne à l'onglet « Questionnaires » : score, pourcentage, et le détail des erreurs (ou, pour un exercice rédigé, l'appréciation de l'IA et la réponse de l'étudiant).
+1.7. L'onglet « Synthèse questionnaires » garde le meilleur pourcentage de chaque étudiant sur chaque questionnaire (vert à partir de 80 %, orange de 60 à 79 %, rouge en dessous) et sa moyenne.
+1.8. Le récapitulatif du soir comprend un second e-mail pour les nouveaux résultats de questionnaires.
 
 ## 2. Mise en service (une seule fois, environ 10 minutes)
 
