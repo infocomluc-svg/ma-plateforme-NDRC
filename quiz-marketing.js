@@ -150,12 +150,16 @@
     const r = $("#qz-result");
     r.hidden = false;
     r.className = "qz-result " + (pct >= 80 ? "hi" : pct >= 60 ? "mid" : "lo");
-    r.innerHTML = `<div class="qz-score">${bons} / ${items.length} <small>(${pct} %)</small></div><p>${msg}</p><div class="sent" id="qz-sent" hidden></div><button class="qz-btn" id="qz-again">Recommencer (questions et réponses mélangées)</button>`;
-    const erreurs = items.map((q, i) => ({ q, i, sel: document.querySelector(`#qq${i} input:checked`) }))
-      .filter((x) => !x.sel || !x.q.opts[+x.sel.value].ok)
-      .map((x) => `Q${x.i + 1} ${x.sel ? "" : "(sans réponse) "}: ${x.q.q.length > 90 ? x.q.q.slice(0, 88) + "…" : x.q.q}`);
-    sendResult({ code: current.code, questionnaire: current.code === "EX" ? "Examen blanc (20 questions)" : `${current.code} · ${current.titre}`,
-      score: bons, sur: items.length, detail: erreurs.length ? "Erreurs :\n" + erreurs.join("\n") : "Aucune erreur" }, $("#qz-sent"));
+    r.innerHTML = `<div class="qz-score">${bons} / ${items.length} <small>(${pct} %)</small></div><p>${msg}</p><div class="op-fb qz-ai" id="qz-ai" hidden></div><div class="sent" id="qz-sent" hidden></div><button class="qz-btn" id="qz-again">Recommencer (questions et réponses mélangées)</button>`;
+    const fautes = items.map((q, i) => ({ q, i, sel: document.querySelector(`#qq${i} input:checked`) }))
+      .filter((x) => !x.sel || !x.q.opts[+x.sel.value].ok);
+    const erreurs = fautes.map((x) => `Q${x.i + 1} ${x.sel ? "" : "(sans réponse) "}: ${x.q.q.length > 90 ? x.q.q.slice(0, 88) + "…" : x.q.q}`);
+    const quiz = current;
+    const pourIA = fautes.map((x) => `- ${x.q.theme ? `[${x.q.theme}] ` : ""}Question : ${x.q.q}\n  Réponse choisie : ${x.sel ? x.q.opts[+x.sel.value].txt : "aucune"}\n  Bonne réponse : ${x.q.opts.find((o) => o.ok).txt}\n  Explication du cours : ${x.q.e}`).join("\n");
+    const liens = [...new Map(fautes.map((x) => [x.q.lien, x.q.theme || quiz.titre])).entries()];
+    apprecier(`QCM « ${quiz.titre} »`, bons, items.length, pourIA, liens, $("#qz-ai")).then((ap) =>
+      sendResult({ code: quiz.code, questionnaire: quiz.code === "EX" ? "Examen blanc (20 questions)" : `${quiz.code} · ${quiz.titre}`,
+        score: bons, sur: items.length, detail: (ap ? `Appréciation : ${ap}\n\n` : "") + (erreurs.length ? "Erreurs :\n" + erreurs.join("\n") : "Aucune erreur") }, $("#qz-sent")));
     $("#qz-again").onclick = () => startQuiz(current.id);
     $("#qz-valider").disabled = true;
     renderThemes();
@@ -184,9 +188,12 @@
     saveScore("swot-ex", pct);
     const err = swotItems.map((s, i) => ({ s, v: $("#sw" + i + " select").value })).filter((x) => x.v !== x.s.r)
       .map((x) => `« ${x.s.t} » classé ${x.v ? LIB[x.v] : "(sans réponse)"} au lieu de ${LIB[x.s.r]}`);
-    sendResult({ code: "SW", questionnaire: "Classement SWOT", score: ok, sur: swotItems.length,
-      detail: err.length ? "Erreurs :\n" + err.join("\n") : "Aucune erreur" }, $("#swot-sent"));
-    $("#swot-result").innerHTML = `<b>${ok} / ${swotItems.length}</b> bien classées. Rappel de la méthode : (1) l'information décrit-elle l'entreprise ou son environnement ? (2) son effet est-il favorable ou défavorable ?`;
+    $("#swot-result").innerHTML = `<b>${ok} / ${swotItems.length}</b> bien classées. Rappel de la méthode : (1) l'information décrit-elle l'entreprise ou son environnement ? (2) son effet est-il favorable ou défavorable ?<div class="op-fb qz-ai" id="swot-ai" hidden></div>`;
+    const pourIA = swotItems.map((s, i) => ({ s, v: $("#sw" + i + " select").value })).filter((x) => x.v !== x.s.r)
+      .map((x) => `- Information : ${x.s.t}\n  Classée : ${x.v ? LIB[x.v] : "sans réponse"} ; attendu : ${LIB[x.s.r]}\n  Explication : ${x.s.e}`).join("\n");
+    apprecier("Classement d'informations dans une matrice SWOT", ok, swotItems.length, pourIA, [], $("#swot-ai")).then((ap) =>
+      sendResult({ code: "SW", questionnaire: "Classement SWOT", score: ok, sur: swotItems.length,
+        detail: (ap ? `Appréciation : ${ap}\n\n` : "") + (err.length ? "Erreurs :\n" + err.join("\n") : "Aucune erreur") }, $("#swot-sent")));
     renderThemes();
   }
 
@@ -228,9 +235,43 @@
     } finally { btn.disabled = false; }
   }
 
-  async function appel(system, content) {
+  /* ── Appréciation personnalisée par l'IA à partir des erreurs (QCM et SWOT) ──
+     Renvoie le texte de l'appréciation (transmis au formateur), ou null si l'IA ne répond pas. */
+  async function apprecier(exercice, bons, total, erreursTexte, liens, box) {
+    if (!box) return null;
+    box.hidden = false;
+    if (!erreursTexte) {
+      box.className = "op-fb qz-ai done";
+      box.innerHTML = "<p><b>Sans faute.</b> Toutes les notions de cet exercice sont maîtrisées : passez à un autre thème ou à l'examen blanc.</p>";
+      return "Sans faute.";
+    }
+    box.className = "op-fb qz-ai wait";
+    box.textContent = "Analyse de vos erreurs en cours…";
+    const system = `Tu es professeur de BTS NDRC (Négociation et Digitalisation de la Relation Client). Un étudiant vient de terminer un exercice autocorrigé de marketing stratégique. À partir de ses erreurs, tu rédiges une appréciation personnalisée.
+Objectif : identifier ce que révèlent les erreurs (notions confondues, raisonnement erroné, lecture trop rapide), et non répéter la correction question par question, que l'étudiant a déjà sous les yeux.
+Exigence élevée, ton bienveillant et direct. Vouvoie l'étudiant. Vocabulaire exact du marketing. Phrases courtes.
+Réponds UNIQUEMENT par un objet JSON valide, sans texte autour ; n'utilise jamais de guillemets droits à l'intérieur des textes, seulement « » :
+{"appreciation": "2 phrases maximum sur le niveau et la difficulté principale", "confusions": ["1 à 3 notions confondues ou mal comprises, chacune nommée précisément avec la distinction à retenir"], "conseil": "une action concrète pour progresser avant la prochaine tentative"}`;
+    const content = `EXERCICE : ${exercice}\nRÉSULTAT : ${bons} bonnes réponses sur ${total}\n\nERREURS DE L'ÉTUDIANT :\n${erreursTexte}`;
+    try {
+      const r = await appel(system, content, 900).catch(() => appel(system, content, 900));
+      const li = (a) => (Array.isArray(a) ? a : []).map((t) => `<li>${esc(t)}</li>`).join("");
+      box.className = "op-fb qz-ai done";
+      box.innerHTML = `<h4>L'appréciation de votre professeur IA</h4><p>${esc(r.appreciation || "")}</p>
+        ${r.confusions?.length ? `<h4>Ce que révèlent vos erreurs</h4><ul>${li(r.confusions)}</ul>` : ""}
+        ${r.conseil ? `<h4>Pour progresser</h4><p>${esc(r.conseil)}</p>` : ""}
+        ${liens.length ? `<p class="qz-ai-links">${liens.map(([href, t]) => `<a href="${esc(href)}" target="_blank">Revoir : ${esc(t)}</a>`).join(" · ")}</p>` : ""}`;
+      return [r.appreciation, ...(r.confusions || []).map((c) => "• " + c), r.conseil ? "Conseil : " + r.conseil : ""].filter(Boolean).join("\n");
+    } catch (e) {
+      console.warn("Appréciation :", e);
+      box.hidden = true;
+      return null;
+    }
+  }
+
+  async function appel(system, content, maxTokens = 2000) {
     const res = await fetch(PROXY_URL, { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ purpose: "evaluation", max_tokens: 2000, system, messages: [{ role: "user", content }] }) });
+      body: JSON.stringify({ purpose: "evaluation", max_tokens: maxTokens, system, messages: [{ role: "user", content }] }) });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || data.error) throw new Error(data.error?.message || `erreur ${res.status}`);
     const raw = (data.content || []).map((b) => b.text || "").join("");
