@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
    MOTEUR DES SIMULATIONS RELATION CLIENT — BTS NDRC
-   Un seul fichier pour les 5 scénarios. Chaque page chatbot-sX.html
+   Un seul fichier pour tous les scénarios. Chaque page chatbot-sX.html
    ne contient que sa configuration (window.SCENARIO).
    ═══════════════════════════════════════════════════════════════ */
 (function () {
@@ -16,23 +16,30 @@
   const MODEL_TURNS = S.modelTurns ?? 3;   // répliques du conseiller modèle
   const MIN_REPLIES = S.minReplies ?? 5;   // répliques avant de pouvoir demander le bilan
   const MAX_REPLIES = S.maxReplies ?? 15;  // répliques maximum de l'étudiant
+  // Scénarios avec responsable (optionnel) : briefing avant l'entretien, puis compte rendu après.
+  const M = S.manager || null;
+  const MGR_MIN = M?.minReplies ?? 2;
+  const MGR_MAX = M?.maxReplies ?? 4;
+  const START_MOOD = S.startMood ?? 1;
   const LEVEL_TONES = { 1: "#1C6FE8", 2: "#0B5FD9", 3: "#0B1F4D" };
-  const MOODS = [
+  const MOODS = S.moods || [
     { face: "😡", label: "Furieux" },
     { face: "😠", label: "Agacé" },
     { face: "😐", label: "Méfiant" },
     { face: "🙂", label: "Rassuré" },
     { face: "😊", label: "Satisfait" },
   ];
+  const MOOD_TITLE = S.moodTitle || "Humeur du client";
 
   const state = {
     who: null,           // {prenom, initiale}
     simId: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)),
-    phase: "intro",      // intro | model | student | done
-    transcript: [],      // {role:'client'|'advisor'|'student', text, api?, mood?}
-    mood: 1,
+    phase: "intro",      // intro | model | student | manager | done
+    transcript: [],      // {role:'client'|'advisor'|'student'|'manager', text, api?, mood?, ctx?}
+    mood: START_MOOD,
     moods: [],           // {mood, at:index dans transcript}
     studentCount: 0,
+    managerCount: 0,
     handoverAt: null,
     busy: false,
     skip: false,
@@ -58,6 +65,7 @@
   // ── Étoiles : 0-5 → 1, 6-10 → 2, 11-15 → 3, 16-20 → 4. La meilleure tentative de chaque scénario compte.
   const MAX_STARS = 4;
   const NB_SCENARIOS = 5;
+  const core = (mine) => Object.fromEntries(Object.entries(mine || {}).filter(([k]) => Number(k.slice(1)) <= NB_SCENARIOS));
   const toStars = (t) => (t <= 5 ? 1 : t <= 10 ? 2 : t <= 15 ? 3 : 4);
   const STAR_LABELS = { 1: "À retravailler", 2: "En progrès", 3: "Bien joué", 4: "Excellent" };
   const STARS_KEY = "ndrc-simulations-etoiles";
@@ -106,11 +114,25 @@ Modèle à démontrer : précision et technicité d'abord. Emploie le vocabulair
   const MAY_END = `- Quand ton problème est réglé de façon satisfaisante et que tu n'as plus rien à demander, conclus poliment et ajoute [[fin]]. Sinon, continue de relancer.`;
   const clientSystem = () => {
     const mayEnd = state.phase === "student" && state.studentCount >= MIN_REPLIES;
-    return `${S.clientPrompt}\n\n${CLIENT_RULES}\n${mayEnd ? MAY_END : KEEP_GOING}`;
+    return `${S.clientPrompt}\n\n${S.clientRules || CLIENT_RULES}\n${mayEnd ? (S.mayEnd || MAY_END) : (S.keepGoing || KEEP_GOING)}`;
   };
-  const advisorSystem = () => `${S.advisorPrompt}\n\n${ADVISOR_RULES}`;
+  const advisorSystem = () => `${S.advisorPrompt}\n\n${S.advisorRules || ADVISOR_RULES}`;
+
+  // Le responsable ne voit que l'entretien avec le client, puis ses échanges avec l'étudiant.
+  const managerSystem = () => {
+    const mayEnd = state.managerCount >= MGR_MIN;
+    return `${M.prompt}
+
+VOICI CE QUI S'EST DIT PENDANT L'ENTRETIEN QUE TU N'AS PAS VU EN DIRECT (le vendeur ne sait pas que tu le connais en détail ; tu peux t'en servir pour poser des questions précises) :
+${clientPart().map((e) => `${e.role === "client" ? S.clientName : "Vendeur"} : ${e.text}`).join("\n")}
+
+CONSIGNES TECHNIQUES (jamais mentionnées dans tes réponses) :
+- Messages de 2 à 4 phrases, en français oral, sans didascalies ni astérisques. Tu tutoies le vendeur, comme dans une boutique. Tu ne sors jamais de ton rôle.
+- ${mayEnd ? "Quand tu as obtenu une explication claire, ou que tu as tranché, conclus en une ou deux phrases et ajoute [[fin]]." : "L'échange n'est PAS terminé : ne conclus pas, relance avec une question ou une objection."}`;
+  };
 
   function evalSystem(n) {
+    if (S.eval) return customEvalSystem(n);
     const focus = (S.evalFocus || []).map((f) => `- ${f}`).join("\n");
     return `Tu es formateur en BTS NDRC (Négociation et Digitalisation de la Relation Client). Tu débriefes un étudiant qui vient de traiter, au téléphone, un client mécontent.
 
@@ -160,6 +182,52 @@ FORMAT : réponds UNIQUEMENT par un objet JSON valide, sans texte autour ni bali
 }`;
   }
 
+  // Grille propre à un scénario (S.eval) : même format de bilan, critères et consignes différents.
+  function customEvalSystem(n) {
+    const E = S.eval;
+    const focus = (S.evalFocus || []).map((f) => `- ${f}`).join("\n");
+    const crit = E.criteria.map((c, i) => `${i + 1}. ${c.nom} : ${c.desc}`).join("\n");
+    const json = E.criteria.map((c) => `    {"nom": "${c.nom}", "note": 0, "commentaire": "..."}`).join(",\n");
+    return `${E.intro}
+
+SITUATION : ${S.evalContext}
+
+Tu évalues UNIQUEMENT les répliques de l'étudiant, repérées [R1], [R2]… Les répliques du conseiller modèle servaient d'exemple et ne sont pas notées.${M ? ` Les répliques marquées « face au responsable » ont été dites à ${M.name} après l'entretien.` : ""}
+
+POINTS ATTENDUS DANS CE SCÉNARIO :
+${focus}
+
+GRILLE (${E.criteria.length} critères notés de 0 à 5, entiers) :
+${crit}
+
+PONDÉRATION DE L'EXIGENCE :
+${E.weighting}
+
+EXIGENCES DU RETOUR :
+- Bienveillant mais exigeant. Tu vouvoies l'étudiant. Phrases courtes et concrètes.
+- Appuie chaque constat sur ses propres mots : cite-les brièvement entre guillemets français « ».
+- Sois concis : chaque commentaire et chaque suggestion tient en une ou deux phrases.
+- "satisfaisant" et "insatisfaisant" : 2 à 4 constats précis chacun.
+- "pistes" : 3 actions concrètes, chacune avec une phrase type qu'il pourra réutiliser.
+- "repliques" : exactement ${n} éléments, de R1 à R${n}. Statut "bien", "a_revoir" ou "a_eviter". Pour tout statut autre que "bien", donne dans "suggestion" la formulation qu'il aurait pu dire à la place, en style oral professionnel. Pour "bien", "suggestion" peut rester vide.
+- "verdict" : ${E.verdict}
+- Note réaliste : une prestation moyenne se situe autour de 10 à 12 sur 20.
+
+FORMAT : réponds UNIQUEMENT par un objet JSON valide, sans texte autour ni balises de code. À l'intérieur des textes, n'utilise JAMAIS de guillemets droits ("), uniquement des guillemets français « » ; pas de retour à la ligne dans les textes.
+{
+  "criteres": [
+${json}
+  ],
+  "appreciation": "une phrase de synthèse",
+  "verdict": "fidelise | mitige | perdu",
+  "satisfaisant": ["..."],
+  "insatisfaisant": ["..."],
+  "pistes": [{"action": "...", "exemple": "..."}],
+  "repliques": [{"n": 1, "statut": "bien", "commentaire": "...", "suggestion": ""}],
+  "conseil": "le conseil prioritaire pour la prochaine simulation"
+}`;
+  }
+
   // ── Appel au relais
   async function callAI(system, messages, maxTokens, purpose) {
     const res = await fetch(PROXY_URL, {
@@ -179,14 +247,22 @@ FORMAT : réponds UNIQUEMENT par un objet JSON valide, sans texte autour ni bali
     if (last && last.role === role) last.content += "\n\n" + content;
     else out.push({ role, content });
   }
+  // Partie client de la transcription : sans le briefing ni le compte rendu au responsable.
+  const clientPart = () => state.transcript.filter((e) => e.role !== "manager" && e.ctx !== "manager");
   function clientMessages() {
-    const out = [{ role: "user", content: `${S.company}, service client, bonjour. Je vous écoute.` }];
-    state.transcript.forEach((e) => pushMerged(out, e.role === "client" ? "assistant" : "user", e.role === "client" ? e.api : e.text));
+    const out = [{ role: "user", content: S.openingLine || `${S.company}, service client, bonjour. Je vous écoute.` }];
+    clientPart().forEach((e) => pushMerged(out, e.role === "client" ? "assistant" : "user", e.role === "client" ? e.api : e.text));
     return out;
   }
   function advisorMessages() {
     const out = [];
-    state.transcript.forEach((e) => pushMerged(out, e.role === "client" ? "user" : "assistant", e.text));
+    clientPart().forEach((e) => pushMerged(out, e.role === "client" ? "user" : "assistant", e.text));
+    return out;
+  }
+  function managerMessages() {
+    const out = [{ role: "user", content: "(Le vendeur vient de raccompagner le client et revient vers toi.)" }];
+    state.transcript.filter((e) => e.ctx === "manager").forEach((e) =>
+      pushMerged(out, e.role === "manager" ? "assistant" : "user", e.role === "manager" ? e.api || e.text : e.text));
     return out;
   }
 
@@ -194,7 +270,7 @@ FORMAT : réponds UNIQUEMENT par un objet JSON valide, sans texte autour ni bali
   function render() {
     document.title = `${S.title} — Simulation BTS NDRC`;
     document.body.style.setProperty("--tone", S.tone || LEVEL_TONES[S.level] || "#1F4FFF");
-    const goals = ["Être précis : délais, montants, procédure, droits exacts", "Employer le vocabulaire professionnel du secteur", ...S.tips]
+    const goals = [...(S.baseGoals || ["Être précis : délais, montants, procédure, droits exacts", "Employer le vocabulaire professionnel du secteur"]), ...S.tips]
       .map((t) => `<li>${esc(t)}</li>`).join("");
     const segs = MOODS.map(() => "<i></i>").join("");
     document.body.innerHTML = `
@@ -214,16 +290,18 @@ FORMAT : réponds UNIQUEMENT par un objet JSON valide, sans texte autour ni bali
       <button class="brief-close" id="briefClose">Fermer la fiche</button>
       <section class="client-card">
         <div class="client-id">
-          <div class="client-face" id="clientFace" aria-hidden="true">😡</div>
+          <div class="client-face" id="clientFace" aria-hidden="true">${MOODS[START_MOOD - 1].face}</div>
           <div><h2>${esc(S.clientName)}</h2><p>${esc(S.clientDesc)}</p></div>
         </div>
         <div class="gauge">
-          <div class="gauge-head"><span>Humeur du client</span><strong id="moodLabel">Furieux</strong></div>
-          <div class="gauge-track" id="gauge" role="meter" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-label="Humeur du client">${segs}</div>
-          <div class="gauge-scale"><span>Furieux</span><span>Satisfait</span></div>
+          <div class="gauge-head"><span>${esc(MOOD_TITLE)}</span><strong id="moodLabel">${esc(MOODS[START_MOOD - 1].label)}</strong></div>
+          <div class="gauge-track" id="gauge" role="meter" aria-valuemin="1" aria-valuemax="5" aria-valuenow="${START_MOOD}" aria-label="${esc(MOOD_TITLE)}">${segs}</div>
+          <div class="gauge-scale"><span>${esc(MOODS[0].label)}</span><span>${esc(MOODS[4].label)}</span></div>
         </div>
       </section>
       <section><h3>La situation</h3><p>${esc(S.context)}</p></section>
+      ${M ? `<section class="memo"><h3>Consigne de ${esc(M.name)}</h3><p>${esc(M.memo)}</p></section>` : ""}
+      ${S.offers ? `<section><h3>Les offres</h3><ul class="offers">${S.offers.map((o) => `<li><strong>${esc(o.name)}</strong><span class="offer-price">${esc(o.price)}</span><span>${esc(o.detail)}</span></li>`).join("")}</ul></section>` : ""}
       <section><h3>Ce qu'on attend de vous</h3><ul class="goals">${goals}</ul></section>
     </aside>
     <main class="chat">
@@ -251,9 +329,11 @@ FORMAT : réponds UNIQUEMENT par un objet JSON valide, sans texte autour ni bali
     <p class="intro-co">${esc(S.company)}, ${esc(S.sector)}</p>
     <h1>${esc(S.title)}</h1>
     <p class="intro-pitch">${esc(S.pitch)}</p>
+    ${S.bonus ? `<p class="intro-bonus">Scénario bonus : il rapporte des étoiles, mais ne compte pas dans la note globale sur 20.</p>` : ""}
     <ol class="steps">
       <li><div><strong>Observez</strong><span>Un conseiller modèle répond à ${esc(S.clientName)} pendant quelques échanges. Repérez ses techniques.</span></div></li>
       <li><div><strong>Prenez la main</strong><span>Vous devenez le conseiller. Le client réagit à vos vraies réponses, et son humeur aussi.</span></div></li>
+      ${M ? `<li><div><strong>Rendez des comptes</strong><span>${esc(M.name)}, ${esc(M.role)}, vous attend après l'entretien. Expliquez et défendez votre choix.</span></div></li>` : ""}
       <li><div><strong>Recevez votre bilan</strong><span>Jusqu'à 4 étoiles, ce qui fonctionne, ce qui coince, et une meilleure formulation pour chaque réplique à retravailler.</span></div></li>
     </ol>
     ${proxyMissing() ? `<p class="config-warn">Le relais IA n'est pas encore configuré : renseignez l'adresse du Worker sur la ligne PROXY_URL du fichier sim.js.</p>` : ""}
@@ -278,8 +358,8 @@ FORMAT : réponds UNIQUEMENT par un objet JSON valide, sans texte autour ni bali
   function scrollDown() { const m = $("messages"); m.scrollTop = m.scrollHeight; }
 
   function addBubble(e) {
-    const who = e.role === "client" ? S.clientName : e.role === "advisor" ? "Conseiller modèle" : "Vous";
-    const badge = e.role === "client" ? `<span class="msg-mood" title="${MOODS[e.mood - 1].label}">${MOODS[e.mood - 1].face}</span>` : "";
+    const who = e.role === "client" ? S.clientName : e.role === "advisor" ? "Conseiller modèle" : e.role === "manager" ? `${M.name}, ${M.role}` : e.ctx === "manager" ? `Vous, à ${M.name}` : "Vous";
+    const badge = e.role === "client" && e.mood ? `<span class="msg-mood" title="${MOODS[e.mood - 1].label}">${MOODS[e.mood - 1].face}</span>` : "";
     const div = document.createElement("div");
     div.className = `msg msg--${e.role}`;
     div.innerHTML = `<div class="msg-who">${badge}${esc(who)}</div><div class="bubble">${fmt(e.text)}</div>`;
@@ -306,7 +386,7 @@ FORMAT : réponds UNIQUEMENT par un objet JSON valide, sans texte autour ni bali
     const div = document.createElement("div");
     div.className = `msg msg--${role}`;
     div.id = "typing";
-    div.innerHTML = `<div class="msg-who">${role === "client" ? esc(S.clientName) : "Conseiller modèle"} écrit</div><div class="bubble bubble--typing"><span></span><span></span><span></span></div>`;
+    div.innerHTML = `<div class="msg-who">${role === "client" ? esc(S.clientName) : role === "manager" ? esc(M.name) : "Conseiller modèle"} écrit</div><div class="bubble bubble--typing"><span></span><span></span><span></span></div>`;
     $("messages").appendChild(div);
     scrollDown();
   }
@@ -324,6 +404,9 @@ FORMAT : réponds UNIQUEMENT par un objet JSON valide, sans texte autour ni bali
     if (state.phase === "model") {
       $("progressText").textContent = "Observation";
       $("progressFill").style.width = "0%";
+    } else if (state.phase === "manager") {
+      $("progressText").textContent = `Compte rendu, réplique ${state.managerCount} sur ${MGR_MAX}`;
+      $("progressFill").style.width = `${(state.managerCount / MGR_MAX) * 100}%`;
     } else {
       $("progressText").textContent = `Réplique ${state.studentCount} sur ${MAX_REPLIES}`;
       $("progressFill").style.width = `${(state.studentCount / MAX_REPLIES) * 100}%`;
@@ -333,7 +416,8 @@ FORMAT : réponds UNIQUEMENT par un objet JSON valide, sans texte autour ni bali
   function setInput(enabled) {
     $("input").disabled = !enabled;
     $("send").disabled = !enabled;
-    $("finish").disabled = state.studentCount < MIN_REPLIES || state.busy || state.phase !== "student";
+    $("finish").disabled = state.busy || (state.phase === "student" ? state.studentCount < MIN_REPLIES
+      : state.phase === "manager" ? state.managerCount < MGR_MIN : true);
     if (enabled) $("input").focus();
   }
 
@@ -396,11 +480,17 @@ FORMAT : réponds UNIQUEMENT par un objet JSON valide, sans texte autour ni bali
 
   // ── Phase 2 : l'étudiant joue
   async function send() {
-    if (state.phase !== "student" || state.busy) return;
+    if ((state.phase !== "student" && state.phase !== "manager") || state.busy) return;
     const text = $("input").value.trim();
     if (!text) return;
     $("input").value = "";
     autosize();
+    if (state.phase === "manager") {
+      push({ role: "student", text, ctx: "manager" });
+      state.managerCount++;
+      updateProgress();
+      return managerReact();
+    }
     push({ role: "student", text });
     state.studentCount++;
     updateProgress();
@@ -434,11 +524,55 @@ FORMAT : réponds UNIQUEMENT par un objet JSON valide, sans texte autour ni bali
   }
 
   async function endConversation() {
+    if (M && state.phase === "student") return startManager();
     state.phase = "done";
     setInput(false);
     $("phase").textContent = "Échange terminé";
     await wait(900);
     evaluate();
+  }
+
+  // ── Phase 3 (optionnelle) : compte rendu au responsable
+  function pushManager(raw) {
+    const fin = /\[\[\s*fin\s*\]\]/i.test(raw);
+    push({ role: "manager", text: raw.replace(/\[\[[^\]]*\]\]/g, "").trim(), api: raw.replace(/\[\[[^\]]*\]\]/g, "").trim(), ctx: "manager" });
+    return { fin };
+  }
+  async function startManager() {
+    state.phase = "manager";
+    setInput(false);
+    $("phase").textContent = `Compte rendu à ${M.name}`;
+    $("phase").classList.add("phase--manager");
+    note(`<strong>L'entretien est terminé.</strong> ${esc(M.name)}, ${esc(M.role)}, vient vous voir. Expliquez-lui votre choix et défendez-le.`, "note--handover");
+    $("input").placeholder = `Votre réponse à ${M.name}`;
+    $("hint").textContent = `Bilan disponible après ${MGR_MIN} répliques à ${M.name}.`;
+    updateProgress();
+    await managerReact(true);
+  }
+  async function managerReact(first = false) {
+    state.busy = true;
+    setInput(false);
+    try {
+      await wait(first ? 900 : 500);
+      showTyping("manager");
+      const { fin } = pushManager(await callAI(managerSystem(), managerMessages(), 300, "dialogue"));
+      hideTyping();
+      state.busy = false;
+      if (!first && fin && state.managerCount >= MGR_MIN) {
+        note(`${esc(M.name)} a terminé. Place au bilan.`);
+        return endConversation();
+      }
+      if (state.managerCount >= MGR_MAX) {
+        note("Fin du compte rendu. Place au bilan.");
+        return endConversation();
+      }
+      if (state.managerCount === MGR_MIN) $("hint").textContent = "Vous pouvez continuer ou demander votre bilan à tout moment.";
+      setInput(true);
+    } catch (err) {
+      hideTyping();
+      state.busy = false;
+      errorNote(err, () => managerReact(first));
+    }
   }
 
   // ── Bilan
@@ -447,8 +581,9 @@ FORMAT : réponds UNIQUEMENT par un objet JSON valide, sans texte autour ni bali
     const lines = state.transcript.map((e) => {
       if (e.role === "client") return `CLIENT (humeur ${e.mood}/5) : ${e.text}`;
       if (e.role === "advisor") return `CONSEILLER MODÈLE (exemple, non évalué) : ${e.text}`;
+      if (e.role === "manager") return `${M.name.toUpperCase()} (${M.role}) : ${e.text}`;
       k++;
-      return `ÉTUDIANT [R${k}] : ${e.text}`;
+      return `ÉTUDIANT [R${k}]${e.ctx === "manager" ? " (face au responsable)" : ""} : ${e.text}`;
     });
     return `Transcription complète de l'échange :\n\n${lines.join("\n\n")}\n\nL'étudiant a produit ${k} répliques : le champ "repliques" doit en contenir exactement ${k}, de R1 à R${k}.`;
   }
@@ -514,11 +649,11 @@ FORMAT : réponds UNIQUEMENT par un objet JSON valide, sans texte autour ni bali
     const grid = [1, 2, 3, 4, 5].map((m) => `<line x1="${L}" x2="${W - R}" y1="${y(m)}" y2="${y(m)}" class="mc-grid"/><text x="${L - 12}" y="${y(m) + 5}" text-anchor="end" class="mc-face">${MOODS[m - 1].face}</text>`).join("");
     const dots = pts.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.mood)}" r="${i >= hIdx && hIdx > -1 ? 5 : 3.5}" class="${i >= hIdx && hIdx > -1 ? "mc-dot" : "mc-dot mc-dot--model"}"/>`).join("");
     const marker = hx ? `<line x1="${hx}" x2="${hx}" y1="${T - 6}" y2="${H - B}" class="mc-hand"/><text x="${hx + 6}" y="${H - 10}" class="mc-label">Vous prenez la main</text>` : "";
-    return `<figure class="mood-chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution de l'humeur du client, de ${MOODS[pts[0].mood - 1].label} à ${MOODS[pts[pts.length - 1].mood - 1].label}">${grid}<polygon points="${area}" class="mc-area"/><polyline points="${line}" class="mc-line"/>${marker}${dots}</svg></figure>`;
+    return `<figure class="mood-chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution : ${esc(MOOD_TITLE)}, de ${MOODS[pts[0].mood - 1].label} à ${MOODS[pts[pts.length - 1].mood - 1].label}">${grid}<polygon points="${area}" class="mc-area"/><polyline points="${line}" class="mc-line"/>${marker}${dots}</svg></figure>`;
   }
 
   function renderDebrief(d, replay = null) {
-    const crit = list(d.criteres).slice(0, 4).map((c) => ({ nom: c.nom, note: clamp(c.note, 0, 5), commentaire: c.commentaire }));
+    const crit = list(d.criteres).slice(0, MAX_STARS).map((c) => ({ nom: c.nom, note: clamp(c.note, 0, 5), commentaire: c.commentaire }));
     const total = crit.reduce((s, c) => s + c.note, 0);
     const stars = toStars(total);
     const { mine, improved } = replay
@@ -528,11 +663,11 @@ FORMAT : réponds UNIQUEMENT par un objet JSON valide, sans texte autour ni bali
     const stored = replay ? true : storeBilan({
       id: state.simId, date: when.toISOString(), who: state.who, num: S.num, title: S.title,
       page: location.pathname.split("/").pop() || `chatbot-s${S.num}.html`, stars, d,
-      transcript: state.transcript.map((e) => ({ role: e.role, text: e.text, mood: e.mood })),
+      transcript: state.transcript.map((e) => ({ role: e.role, text: e.text, mood: e.mood, ctx: e.ctx })),
       moods: state.moods, handoverAt: state.handoverAt, mood: state.mood,
     });
-    const done = Object.keys(mine).length;
-    const cumul = Object.values(mine).reduce((a, b) => a + b, 0);
+    const done = Object.keys(core(mine)).length;
+    const cumul = Object.values(core(mine)).reduce((a, b) => a + b, 0);
     const verdicts = { fidelise: "Client fidélisé", mitige: "Résultat mitigé", perdu: "Client perdu" };
     const vKey = String(d.verdict || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
     const verdict = vKey.includes("fidel") ? "fidelise" : vKey.includes("perdu") ? "perdu" : "mitige";
@@ -543,7 +678,7 @@ FORMAT : réponds UNIQUEMENT par un objet JSON valide, sans texte autour ni bali
       const r = list(d.repliques).find((x) => Number(x.n) === i + 1) || {};
       const st = statusLabel[r.statut] ? r.statut : "a_revoir";
       return `<article class="reply">
-        <div class="reply-head"><span class="reply-n">R${i + 1}</span><span class="chip chip--${st}">${statusLabel[st]}</span></div>
+        <div class="reply-head"><span class="reply-n">R${i + 1}</span>${s.ctx === "manager" ? `<span class="reply-ctx">Face à ${esc(M.name)}</span>` : ""}<span class="chip chip--${st}">${statusLabel[st]}</span></div>
         <p class="reply-said"><b>Vous avez dit :</b> ${esc(s.text)}</p>
         ${r.commentaire ? `<p class="reply-comment">${esc(r.commentaire)}</p>` : ""}
         ${r.suggestion && st !== "bien" ? `<div class="reply-better"><b>Formulation plus efficace</b>${esc(r.suggestion)}</div>` : ""}
@@ -568,12 +703,13 @@ FORMAT : réponds UNIQUEMENT par un objet JSON valide, sans texte autour ni bali
       <p>${done < NB_SCENARIOS
         ? `${done} scénario${done > 1 ? "s" : ""} sur ${NB_SCENARIOS} réussi${done > 1 ? "s" : ""}. Terminez les ${NB_SCENARIOS} pour obtenir votre note globale : chaque étoile vaut un point sur 20.`
         : `Les ${NB_SCENARIOS} scénarios sont faits : votre note globale est de <b>${cumul}/20</b>. Rejouez un scénario pour améliorer votre total.`}
-      ${improved ? "" : " Votre meilleur score sur ce scénario reste celui d'une tentative précédente."}</p>
+      ${improved ? "" : " Votre meilleur score sur ce scénario reste celui d'une tentative précédente."}
+      ${S.bonus ? " Ce scénario bonus ne compte pas dans la note globale." : ""}</p>
     </div>
     <div class="db-progress-total"><span>${cumul}</span><small>/ ${NB_SCENARIOS * MAX_STARS} étoiles</small></div>
   </section>
 
-  <section class="db-block"><h2>L'humeur du client au fil de l'échange</h2>${moodChart()}</section>
+  <section class="db-block"><h2>${esc(MOOD_TITLE)} au fil de l'échange</h2>${moodChart()}</section>
 
   <section class="db-block"><h2>Votre grille</h2>
     ${crit.map((c) => `<div class="crit"><span class="crit-name">${esc(c.nom)}</span><div class="crit-bar"><i style="width:${c.note * 20}%"></i></div><span class="crit-note">${LEVELS[c.note]}</span>${c.commentaire ? `<p>${esc(c.commentaire)}</p>` : ""}</div>`).join("")}
@@ -626,7 +762,7 @@ FORMAT : réponds UNIQUEMENT par un objet JSON valide, sans texte autour ni bali
         }),
         humeur_finale: MOODS[state.mood - 1].label,
         transcription: state.transcript.map((e) =>
-          `${e.role === "client" ? S.clientName : e.role === "advisor" ? "Conseiller modèle" : whoLabel(state.who)} : ${e.text}`).join("\n\n"),
+          `${e.role === "client" ? S.clientName : e.role === "advisor" ? "Conseiller modèle" : e.role === "manager" ? M.name : whoLabel(state.who)} : ${e.text}`).join("\n\n"),
       });
     }
   }
@@ -686,7 +822,8 @@ FORMAT : réponds UNIQUEMENT par un objet JSON valide, sans texte autour ni bali
     state.phase = "model";
     updateProgress();
     await wait(400);
-    pushClient(`${S.firstMessage} [[humeur:1]]`);
+    if (M) { push({ role: "manager", text: M.briefing }); await wait(1200); }
+    pushClient(`${S.firstMessage} [[humeur:${START_MOOD}]]`);
     await wait(700);
     runModel();
   }
@@ -700,7 +837,7 @@ FORMAT : réponds UNIQUEMENT par un objet JSON valide, sans texte autour ni bali
     state.moods = rec.moods || [];
     state.handoverAt = rec.handoverAt;
     state.phase = "done";
-    updateMood(rec.mood || 1);
+    updateMood(rec.mood || START_MOOD);
     state.transcript.forEach(addBubble);
     $("intro").remove();
     $("phase").textContent = "Relecture d'un bilan";
@@ -712,7 +849,7 @@ FORMAT : réponds UNIQUEMENT par un objet JSON valide, sans texte autour ni bali
 
   function init() {
     render();
-    updateMood(1);
+    updateMood(START_MOOD);
     const savedId = new URLSearchParams(location.search).get("bilan");
     if (savedId && openSaved(savedId)) return;
     $("who").addEventListener("submit", start);
@@ -731,7 +868,9 @@ FORMAT : réponds UNIQUEMENT par un objet JSON valide, sans texte autour ni bali
       e.currentTarget.textContent = "Passage de relais…";
     });
     $("finish").addEventListener("click", () => {
-      if (state.studentCount >= MIN_REPLIES && !state.busy) endConversation();
+      if (state.busy) return;
+      if (state.phase === "student" && state.studentCount >= MIN_REPLIES) endConversation();
+      else if (state.phase === "manager" && state.managerCount >= MGR_MIN) endConversation();
     });
     const setBrief = (open) => {
       $("brief").classList.toggle("open", open);

@@ -306,3 +306,18 @@ body.is-debrief{overflow:hidden}
 .gauge-track i.on:nth-child(5){background:var(--or)}
 .db-advice{background:var(--ice);border-left:6px solid var(--cyan)}
 @media (max-width:720px){.intro::before{width:100vw;height:40%;opacity:.5}}
+
+/* ── Scénarios avec responsable : briefing, compte rendu, offres */
+.msg--manager{align-self:flex-start}
+.msg--manager .bubble{background:#FFF7E3;border:1.5px solid var(--or);color:var(--abyss);border-bottom-left-radius:6px}
+.msg--manager .msg-who::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--or);margin-right:6px;vertical-align:middle}
+.phase--manager{background:var(--or)!important;color:var(--abyss)!important}
+.memo{background:#FFF7E3;border-left:4px solid var(--or);border-radius:var(--r-md);padding:12px 14px}
+.memo p{font-size:.89rem;line-height:1.5}
+.offers{list-style:none;display:flex;flex-direction:column;gap:10px}
+.offers li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:.86rem;line-height:1.4;background:var(--ice);border-radius:var(--r-md);padding:10px 12px}
+.offers li strong{color:var(--abyss)}
+.offers .offer-price{font-weight:800;color:var(--cobalt);white-space:nowrap}
+.offers li span:last-child{grid-column:1/-1;color:var(--ink-2)}
+.intro-bonus{font-size:.88rem;font-weight:700;color:var(--abyss);background:#FFF7E3;border:1.5px solid var(--or);border-radius:var(--r-md);padding:8px 12px;margin-top:10px}
+.reply-ctx{font-size:.75rem;font-weight:800;color:var(--abyss);background:#FFF7E3;border:1px solid var(--or);border-radius:999px;padding:2px 10px}

@@ -155,6 +155,8 @@ footer a:hover{text-decoration:underline}
   .bub,.mood-pill{animation:none;opacity:1}
   .scn,.cta{transition:none}
 }
+.scn--bonus{border:1.5px dashed var(--or, #F7B731)}
+.lvl--bonus{background:#FFF7E3;border:1px solid #F7B731;color:#0B1F4D;border-radius:999px;padding:2px 10px;font-weight:800}
 </style>
 <style>
 /* ═══ Charte « Courbe de croissance » ═══ */
@@ -309,6 +311,17 @@ footer a:hover{text-decoration:underline}
       </div>
       <div class="scn-side"><span class="scn-stars" aria-hidden="true"></span><span class="scn-time">20 à 25 min</span><span class="go">Lancer</span></div>
     </a>
+
+    <a class="scn scn--bonus" href="chatbot-s6.html" style="--tone:#0B1F4D">
+      <div class="scn-tile" aria-hidden="true">📶</div>
+      <div>
+        <div class="scn-top"><h3>Objectif Premium : le bon produit ou le plus rentable ?</h3><span class="lvl lvl--bonus">Bonus</span></div>
+        <p class="scn-co">NéoBox, boutique de fournisseur d'accès internet</p>
+        <p class="scn-pitch">Votre responsable exige des ventes de l'offre Premium. Mme Garnier, retraitée au budget modeste, n'en a pas besoin. Conseillez-la, puis défendez votre choix face à votre responsable.</p>
+        <ul class="chips"><li>Vente conseil</li><li>Éthique commerciale</li><li>Pression managériale</li></ul>
+      </div>
+      <div class="scn-side"><span class="scn-stars" aria-hidden="true"></span><span class="scn-time">20 à 25 min</span><span class="go">Lancer</span></div>
+    </a>
   </div>
 </main>
 
@@ -337,8 +350,10 @@ footer a:hover{text-decoration:underline}
     if (n && slot) { slot.innerHTML = row(n); slot.setAttribute("aria-hidden", "false"); slot.setAttribute("aria-label", n + " étoile" + (n > 1 ? "s" : "") + " sur 4"); slot.setAttribute("role", "img"); }
   });
 
-  const done = Object.keys(mine).length;
-  const total = Object.values(mine).reduce((a, b) => a + b, 0);
+  // Seuls les 5 scénarios principaux comptent dans la note sur 20 (le scénario 6 est un bonus).
+  const core = Object.fromEntries(Object.entries(mine).filter(([k]) => Number(k.slice(1)) <= 5));
+  const done = Object.keys(core).length;
+  const total = Object.values(core).reduce((a, b) => a + b, 0);
   const el = document.getElementById("progress");
   const names = ["Colis", "Lave-linge", "Facture", "Hôtel", "Garage"];
   el.innerHTML =
