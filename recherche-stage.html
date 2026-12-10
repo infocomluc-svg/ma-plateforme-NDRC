@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trouver un stage par code APE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: outil de travail net, lisible par des élèves de 16 à 20 ans
+   IDEA: un tableau d'affichage de gare : on choisit une destination (activité + lieu), on lit les départs (entreprises)
+   PICTURE: le formulaire et la liste de résultats sont l'image
+   COLOUR and TYPE: blanc, noir, rouge signal ; Archivo large pour les titres
+   LAYOUT: bord gauche strict, navigation en index, sections numérotées */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#5b5b5b,#a8a8a8);--line:light-dark(#dcdcdc,#2c2c2c);--red:#e4002b;--soft:light-dark(#f4f4f4,#181818);--ok:light-dark(#0b6b3a,#5fd394)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-stretch:112%;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(24px,3vw,32px);margin-bottom:18px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+a{color:inherit}button,input,select{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{min-height:44px;padding:0 18px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-top:10px solid var(--red)}
+.retour{display:inline-block;margin:0 0 14px;padding:8px 0;font-weight:700;font-size:15px;text-decoration:none;border-bottom:2px solid var(--red)}
+.ecole{margin:0 0 12px;font-weight:700;font-size:17px;font-stretch:112%}
+.ecole span{color:var(--red);margin:0 4px}
+.lede{color:var(--mut);max-width:62ch;margin:14px 0 0}
+nav.index{display:flex;gap:6px 22px;flex-wrap:wrap;margin-top:22px;padding-top:14px;border-top:2px solid var(--ink)}
+nav.index a{text-decoration:none;font-weight:700;padding:8px 0}
+nav.index a span{color:var(--red);margin-right:6px}
+nav.index a:hover{text-decoration:underline}
+</style>
+<header class="band">
+  <a class="retour" href="index.html">← Plateforme BTS NDRC</a>
+  <p class="ecole">BTS NDRC <span>·</span> Lycée Jean Bart <span>·</span> Dunkerque</p>
+  <h1>Trouver un stage par code APE</h1>
+  <p class="lede">Choisissez une activité et un lieu : l'outil interroge le répertoire officiel des entreprises (INSEE / INPI, via l'API de l'État) et liste les établissements actifs. Ajoutez ceux qui vous intéressent à votre liste de prospection.</p>
+  <nav class="index" aria-label="Index">
+    <a href="#recherche"><span>1</span>Rechercher</a>
+    <a href="#liste"><span>2</span>Ma liste de prospection</a>
+    <a href="#codes"><span>3</span>Codes APE utiles</a>
+    <a href="#guide"><span>4</span>Mode d'emploi</a>
+  </nav>
+</header>
+
+<style>
+form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:end;background:var(--soft);padding:20px;border-left:6px solid var(--ink)}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.f input,.f select{width:100%;min-height:44px;padding:8px 10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0}
+.f small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.f.wide{grid-column:span 2}
+.chk{display:flex;gap:10px;align-items:center;font-weight:400;font-size:15px;margin:0}
+.chk input{width:22px;height:22px}
+@media(max-width:860px){form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}.f.wide{grid-column:auto}}
+</style>
+<section class="band" id="recherche">
+  <h2>1. Rechercher</h2>
+  <form id="form">
+    <div class="f wide">
+      <label for="preset">Activité recherchée</label>
+      <select id="preset"><option value="">Cliquez pour choisir une activité…</option></select>
+      <small>Les activités sont classées par secteur. Le code APE s'affiche devant chaque intitulé.</small>
+    </div>
+    <div class="f" id="apebox" hidden>
+      <label for="ape">Votre code APE</label>
+      <input id="ape" placeholder="ex. 47.71Z" autocomplete="off">
+      <small>Plusieurs codes : séparez par une virgule.</small>
+    </div>
+    <div class="f">
+      <label for="lieu">Code postal ou département</label>
+      <input id="lieu" placeholder="ex. 59140 ou 59" inputmode="numeric" autocomplete="off">
+      <small>5 chiffres = ville, 2 ou 3 = département.</small>
+    </div>
+    <div class="f">
+      <label for="eff">Taille minimale</label>
+      <select id="eff">
+        <option value="">Toutes tailles</option>
+        <option value="01" selected>Au moins 1 salarié</option>
+        <option value="03">Au moins 6 salariés</option>
+        <option value="11">Au moins 10 salariés</option>
+        <option value="12">Au moins 20 salariés</option>
+        <option value="21">Au moins 50 salariés</option>
+      </select>
+      <small>Il faut un tuteur : évitez « 0 salarié ».</small>
+    </div>
+    <div class="f">
+      <label for="mot">Mot-clé (facultatif)</label>
+      <input id="mot" placeholder="ex. Decathlon" autocomplete="off">
+    </div>
+    <div class="f">
+      <label class="chk"><input type="checkbox" id="actives" checked> Entreprises actives uniquement</label>
+    </div>
+    <div class="f"><button class="btn" type="submit" id="go" style="width:100%">Lancer la recherche</button></div>
+  </form>
+
+<style>
+.status{margin:22px 0 10px;font-weight:700;min-height:1.5em}
+.status.err{color:var(--red)}
+.res{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.res li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.res h3{margin:0;font-size:18px;line-height:1.25}
+.meta{color:var(--mut);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:13px;border:1px solid var(--line);padding:2px 8px;white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-top:6px}
+.add{align-self:start}
+.add[disabled]{background:transparent;color:var(--ok);border-color:var(--ok);cursor:default}
+.more{margin-top:16px}
+@media(max-width:600px){.res li{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <p class="status" id="status" aria-live="polite"></p>
+  <ul class="res" id="res"></ul>
+  <button class="btn ghost more" id="more" hidden>Afficher plus de résultats</button>
+</section>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;border-bottom:2px solid var(--ink);padding:8px 6px}
+td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
+td select,td input{width:100%;min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 6px}
+td.tel{min-width:11em}.find{display:block;font-size:13px;color:var(--mut);margin-top:4px}
+.x{background:none;border:0;color:var(--red);font-weight:700;cursor:pointer;min-height:40px}
+.empty{color:var(--mut)}
+tr.vide td{color:var(--mut);padding:18px 6px;padding-inline-start:6px!important;text-align:start}tr.vide td::before{content:none!important}
+@media(max-width:480px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<section class="band" id="liste">
+  <h2>2. Ma liste de prospection</h2>
+  <div class="bar">
+    <button class="btn" id="xlsx">Télécharger en Excel (.xlsx)</button>
+    <button class="btn ghost" id="csv">Télécharger en CSV</button>
+    <button class="btn ghost" id="copy">Copier</button>
+    <button class="btn ghost" id="clear">Vider la liste</button>
+    <span class="meta" id="copied" aria-live="polite" style="align-self:center"></span>
+  </div>
+  <p class="meta">La liste reste enregistrée dans ce navigateur, sur cet ordinateur. Téléchargez-la à la fin de chaque séance pour ne pas la perdre.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Entreprise</th><th>Adresse</th><th>Téléphone</th><th>Statut</th><th>Notes (contact, date…)</th><th></th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table></div>
+</section>
+
+<style>
+.codes{columns:2 320px;column-gap:40px}
+.codes .grp{break-inside:avoid;margin-bottom:18px}
+.codes h3{font-size:15px;margin:0 0 6px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.codes button{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 0;color:var(--ink);cursor:pointer;min-height:40px}
+.codes button b{flex:none;width:4.6em;font-variant-numeric:tabular-nums;color:var(--red)}
+.codes button:hover{background:var(--soft)}
+</style>
+<section class="band" id="codes">
+  <h2>3. Codes APE utiles pour un stage commercial</h2>
+  <p class="meta">Cliquez sur un code pour le placer dans le formulaire. Nomenclature complète : recherchez « nomenclature NAF rév. 2 » sur insee.fr.</p>
+  <div class="codes" id="codelist"></div>
+</section>
+
+<style>
+.guide ol{padding-left:1.3em;max-width:70ch}
+.guide li{margin-bottom:12px}
+.guide li::marker{font-weight:800;color:var(--red)}
+.note{border-left:6px solid var(--red);padding:10px 16px;background:var(--soft);max-width:70ch}
+footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
+</style>
+<section class="band guide" id="guide">
+  <h2>4. Mode d'emploi</h2>
+  <ol>
+    <li><strong>Choisir une activité.</strong> Cliquez sur le menu « Activité recherchée » et choisissez un secteur. Si votre activité n'y est pas, choisissez « Autre code » tout en bas, puis tapez le code APE (4 chiffres et 1 lettre, avec ou sans point : 4771Z ou 47.71Z).</li>
+    <li><strong>Choisir un lieu.</strong> Un code postal pour une ville, un numéro de département pour élargir. Les adresses affichées sont celles des établissements situés dans la zone : magasin, agence, point de vente. Ce n'est pas forcément le siège social.</li>
+    <li><strong>Filtrer par taille.</strong> Une entreprise sans salarié ne peut généralement pas vous encadrer. Les effectifs sont des tranches déclarées à l'INSEE : ils peuvent dater d'un ou deux ans.</li>
+    <li><strong>Vérifier chaque entreprise.</strong> Ouvrez la fiche officielle, puis cherchez le site web et le magasin sur une carte. Le code APE décrit l'activité principale déclarée : il y a parfois des surprises.</li>
+    <li><strong>Trouver le téléphone.</strong> Dans « Ma liste », cliquez sur « Google Maps » ou « PagesJaunes » sous la case Téléphone : la fiche de l'établissement s'ouvre, recopiez le numéro dans la case. Préférez le numéro du magasin ou de l'agence près de chez vous à celui du siège.</li>
+    <li><strong>Construire sa liste.</strong> Ajoutez les entreprises retenues, mettez à jour le statut après chaque contact et notez le nom de la personne et la date de relance.</li>
+    <li><strong>Exporter.</strong> « Télécharger en Excel » crée un fichier .xlsx avec filtres sur chaque colonne. « Télécharger en CSV » fonctionne même sans connexion et s'ouvre dans Excel, LibreOffice ou Google Sheets. « Copier » place la liste dans le presse-papiers.</li>
+  </ol>
+  <p class="note">Données publiques issues du répertoire Sirene (INSEE) et du RNE (INPI), servies par l'API Recherche d'entreprises (DINUM). Les entreprises qui ont demandé à ne pas être diffusées n'apparaissent pas. Ces données ne contiennent ni téléphone ni email : les liens de recherche vous mènent au numéro, mais trouver le bon interlocuteur reste votre travail de prospection.</p>
+</section>
+
+<footer class="band">
+  <p style="margin:0 0 8px;color:var(--ink)"><strong>Plate-forme créée par Luc Masson &amp; Claude.ai</strong>, IA référent Académique et Interlocuteur Académique au Numérique Éducatif (DRANE de Lille).</p>
+  <p style="margin:0">BTS NDRC, Lycée Jean Bart, Dunkerque. Outil pédagogique de recherche de stage. Source des données : recherche-entreprises.api.gouv.fr (données publiques ouvertes, gratuites, sans compte).</p>
+</footer>
+
+<script>
+{
+const API='https://recherche-entreprises.api.gouv.fr/search';
+const GROUPS=[
+ ['Grande distribution',[['47.11F','Hypermarchés'],['47.11D','Supermarchés'],['47.11C','Supérettes'],['47.11B','Commerce d\'alimentation générale'],['47.11E','Magasins multi-commerces'],['47.19A','Grands magasins'],['47.19B','Autres commerces en magasin non spécialisé']]],
+ ['Mode, beauté, santé',[['47.71Z','Habillement'],['47.72A','Chaussure'],['47.72B','Maroquinerie et articles de voyage'],['47.77Z','Horlogerie, bijouterie'],['47.75Z','Parfumerie et produits de beauté'],['47.78A','Optique'],['47.73Z','Pharmacie']]],
+ ['Maison, bricolage, jardin',[['47.52B','Bricolage (grandes surfaces)'],['47.52A','Quincaillerie, bricolage (petites surfaces)'],['47.53Z','Tapis, moquettes, revêtements'],['47.54Z','Électroménager'],['47.59A','Meubles'],['47.59B','Autres équipements du foyer'],['47.51Z','Textiles'],['47.76Z','Jardinerie, fleurs, animaux']]],
+ ['Culture, loisirs, high-tech',[['47.41Z','Informatique'],['47.42Z','Téléphonie, télécommunications'],['47.43Z','Audio et vidéo'],['47.64Z','Articles de sport'],['47.65Z','Jeux et jouets'],['47.61Z','Livres'],['47.62Z','Journaux et papeterie'],['47.78C','Autres commerces spécialisés divers']]],
+ ['Vente à distance et e-commerce',[['47.91A','Vente à distance, catalogue général'],['47.91B','Vente à distance, catalogue spécialisé']]],
+ ['Automobile et deux-roues',[['45.11Z','Commerce de voitures'],['45.19Z','Commerce d\'autres véhicules'],['45.20A','Entretien et réparation de voitures'],['45.32Z','Équipements automobiles'],['45.40Z','Motos et scooters'],['77.11A','Location courte durée de voitures']]],
+ ['Commerce de gros (vente aux professionnels)',[['46.90Z','Commerce de gros non spécialisé'],['46.39B','Commerce de gros alimentaire'],['46.73A','Bois et matériaux de construction'],['46.43Z','Électroménager et électronique'],['46.51Z','Ordinateurs et logiciels'],['46.19B','Intermédiaires du commerce']]],
+ ['Banque, assurance, immobilier',[['64.19Z','Banques'],['65.11Z','Assurance vie'],['65.12Z','Assurances (hors vie)'],['66.22Z','Agents et courtiers d\'assurances'],['66.19B','Autres services financiers'],['68.31Z','Agences immobilières']]],
+ ['Tourisme, restauration, loisirs',[['79.11Z','Agences de voyage'],['79.12Z','Voyagistes'],['55.10Z','Hôtels'],['56.10A','Restauration traditionnelle'],['56.10C','Restauration rapide'],['93.13Z','Salles de sport'],['93.29Z','Autres activités récréatives et de loisirs']]],
+ ['Services aux entreprises, communication, digital',[['73.11Z','Agences de publicité'],['73.12Z','Régies publicitaires'],['73.20Z','Études de marché et sondages'],['70.21Z','Relations publiques et communication'],['70.22Z','Conseil aux entreprises'],['82.20Z','Centres d\'appels'],['78.20Z','Travail temporaire (intérim)'],['61.20Z','Opérateurs de téléphonie mobile'],['62.02A','Conseil en informatique'],['58.29C','Édition de logiciels']]]
+];
+const EFF={NN:'Effectif inconnu','00':'0 salarié','01':'1 à 2 salariés','02':'3 à 5 salariés','03':'6 à 9 salariés','11':'10 à 19 salariés','12':'20 à 49 salariés','21':'50 à 99 salariés','22':'100 à 199 salariés','31':'200 à 249 salariés','32':'250 à 499 salariés','41':'500 à 999 salariés','42':'1 000 à 1 999 salariés','51':'2 000 à 4 999 salariés','52':'5 000 à 9 999 salariés','53':'10 000 salariés et plus'};
+const ORDER=['01','02','03','11','12','21','22','31','32','41','42','51','52','53'];
+const LIB={};GROUPS.forEach(g=>g[1].forEach(([c,l])=>LIB[c]=l));
+const STATUTS=['À contacter','Contactée','À relancer','Entretien prévu','Refus','Stage accepté'];
+const KEY='stageAPE.liste.v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Liste courte et codes
+$('preset').innerHTML+=GROUPS.map(([g,a])=>`<optgroup label="${esc(g)}">${a.map(([c,l])=>`<option value="${c}">${c} — ${esc(l)}</option>`).join('')}</optgroup>`).join('')+'<optgroup label="Autre"><option value="__autre">Autre code (je le tape moi-même)</option></optgroup>';
+function setPreset(v){
+  $('preset').value=v;
+  const autre=v==='__autre';
+  $('apebox').hidden=!autre;
+  if(autre){$('ape').value='';$('ape').focus()}else{$('ape').value=v}
+}
+$('preset').addEventListener('change',e=>setPreset(e.target.value));
+$('codelist').innerHTML=GROUPS.map(([g,a])=>`<div class="grp"><h3>${esc(g)}</h3>${a.map(([c,l])=>`<button type="button" data-c="${c}"><b>${c}</b>${esc(l)}</button>`).join('')}</div>`).join('');
+$('codelist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setPreset(b.dataset.c);location.hash='recherche';$('lieu').focus()});
+
+// Liste de prospection (stockée dans ce navigateur)
+let liste=[];
+try{liste=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){liste=[]}
+liste.forEach(x=>{x.tel=x.tel||'';x.ville=x.ville||''});
+const mapsUrl=x=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.nom+' '+x.adr);
+const pjUrl=x=>'https://www.pagesjaunes.fr/annuaire/chercherlespros?quoiqui='+encodeURIComponent(x.nom.split(' — ').pop())+'&ou='+encodeURIComponent(x.ville||x.adr);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(liste))}catch(e){}};
+function drawListe(){
+  $('tb').innerHTML=liste.length?'':'<tr class="vide"><td colspan="6">Aucune entreprise pour l\'instant. Lancez une recherche, puis cliquez sur « Ajouter à ma liste ».</td></tr>';
+  if(liste.length)$('tb').innerHTML=liste.map((x,i)=>`<tr>
+    <td data-l="Entreprise"><strong>${esc(x.nom)}</strong><br><span class="meta">${esc(x.ape)} · ${esc(x.eff)}</span></td>
+    <td data-l="Adresse">${esc(x.adr)}</td>
+    <td class="tel" data-l="Téléphone"><input type="tel" data-i="${i}" data-k="tel" value="${esc(x.tel)}" placeholder="03 …" aria-label="Téléphone">
+      <span class="find">Chercher : <a href="${esc(mapsUrl(x))}" target="_blank" rel="noopener">Google Maps</a> · <a href="${esc(pjUrl(x))}" target="_blank" rel="noopener">PagesJaunes</a></span></td>
+    <td data-l="Statut"><select data-i="${i}" data-k="statut" aria-label="Statut">${STATUTS.map(s=>`<option${s===x.statut?' selected':''}>${s}</option>`).join('')}</select></td>
+    <td data-l="Notes"><input data-i="${i}" data-k="notes" value="${esc(x.notes)}" aria-label="Notes"></td>
+    <td data-l=""><button class="x" data-del="${i}" aria-label="Retirer">Retirer</button></td></tr>`).join('');
+}
+$('tb').addEventListener('change',e=>{const t=e.target;if(t.dataset.k){liste[+t.dataset.i][t.dataset.k]=t.value;save()}});
+$('tb').addEventListener('input',e=>{const t=e.target;if(t.dataset.k==='notes'||t.dataset.k==='tel'){liste[+t.dataset.i][t.dataset.k]=t.value;save()}});
+$('tb').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!==undefined){liste.splice(+d,1);save();drawListe();refreshAdd()}});
+$('clear').addEventListener('click',()=>{if(!liste.length)return;if($('clear').dataset.sure){liste=[];save();drawListe();refreshAdd();$('clear').textContent='Vider la liste';delete $('clear').dataset.sure}else{$('clear').dataset.sure=1;$('clear').textContent='Confirmer : tout effacer ?';setTimeout(()=>{$('clear').textContent='Vider la liste';delete $('clear').dataset.sure},4000)}});
+const tableRows=()=>[['Entreprise','SIRET','Code APE','Effectif','Adresse','Téléphone','Statut','Notes','Fiche officielle']].concat(liste.map(x=>[x.nom,x.siret,x.ape,x.eff,x.adr,x.tel,x.statut,x.notes,x.url].map(v=>String(v??''))));
+const fileName=ext=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `prospection-stage-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.${ext}`};
+const msg=t=>{$('copied').textContent=t};
+const needList=()=>{if(liste.length)return true;msg('Votre liste est vide : ajoutez d\'abord des entreprises.');return false};
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function exportCsv(){
+  // Point-virgule + BOM UTF-8 : s'ouvre directement avec les accents dans Excel en français
+  const txt=tableRows().map(r=>r.map(v=>'"'+v.replace(/"/g,'""').replace(/\r?\n/g,' ')+'"').join(';')).join('\r\n');
+  download(new Blob(['﻿'+txt],{type:'text/csv;charset=utf-8'}),fileName('csv'));
+}
+let xlsxLib=null;
+const loadXlsx=()=>xlsxLib||(xlsxLib=new Promise((ok,ko)=>{if(window.XLSX)return ok(window.XLSX);const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=()=>window.XLSX?ok(window.XLSX):ko();s.onerror=()=>{xlsxLib=null;ko()};document.head.appendChild(s)}));
+$('xlsx').addEventListener('click',async()=>{
+  if(!needList())return;msg('Préparation du fichier Excel…');
+  try{
+    const X=await loadXlsx();const rows=tableRows();
+    const ws=X.utils.aoa_to_sheet(rows);
+    ws['!cols']=[32,16,10,20,40,16,16,40,50].map(w=>({wch:w}));
+    ws['!autofilter']={ref:'A1:I'+rows.length};
+    const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'Prospection stage');
+    X.writeFile(wb,fileName('xlsx'));msg('Fichier Excel téléchargé.');
+  }catch(e){exportCsv();msg('Excel indisponible (connexion) : la liste a été téléchargée en CSV, qui s\'ouvre aussi dans Excel.')}
+});
+$('csv').addEventListener('click',()=>{if(!needList())return;exportCsv();msg('Fichier CSV téléchargé : il s\'ouvre dans Excel, LibreOffice ou Google Sheets.')});
+$('copy').addEventListener('click',async()=>{
+  if(!needList())return;
+  const txt=tableRows().map(r=>r.map(v=>v.replace(/[\t\n]/g,' ')).join('\t')).join('\n');
+  try{await navigator.clipboard.writeText(txt);msg('Copié : collez dans votre tableur.')}catch(e){msg('Copie impossible dans ce navigateur : utilisez un des boutons de téléchargement.')}
+});
+
+// Recherche
+let page=1,last=null,results=[],crit={codes:[],minIdx:-1},seen=0;
+// L'API filtre sur l'entreprise entière : on revérifie chaque établissement local
+const keepEtab=e=>{
+  if(crit.codes.length&&!crit.codes.includes(e.activite_principale)&&!crit.codes.includes(e.activite_principale_naf25))return false;
+  const t=e.tranche_effectif_salarie;
+  if(crit.minIdx>=0&&t&&t!=='NN'&&ORDER.indexOf(t)<crit.minIdx)return false;
+  return true;
+};
+const normApe=v=>v.split(/[,;\s]+/).filter(Boolean).map(c=>{c=c.toUpperCase().replace(/[^0-9A-Z]/g,'');return /^\d{4}[A-Z]$/.test(c)?c.slice(0,2)+'.'+c.slice(2):null});
+function params(p){
+  const q=new URLSearchParams({page:p,per_page:25});
+  const codes=normApe($('ape').value);
+  if(codes.some(c=>!c))throw new Error('Code APE non reconnu : il faut 4 chiffres et une lettre, par exemple 47.71Z.');
+  if(codes.length)q.set('activite_principale',codes.join(','));
+  const lieu=$('lieu').value.trim().toUpperCase();
+  if(/^\d{5}$/.test(lieu))q.set('code_postal',lieu);
+  else if(/^(\d{2,3}|2A|2B)$/.test(lieu))q.set('departement',lieu);
+  else if(lieu)throw new Error('Lieu non reconnu : tapez un code postal (5 chiffres) ou un département (2 ou 3 caractères).');
+  const m=$('mot').value.trim();if(m)q.set('q',m);
+  const e=$('eff').value;if(e)q.set('tranche_effectif_salarie',ORDER.slice(ORDER.indexOf(e)).join(','));
+  if($('actives').checked)q.set('etat_administratif','A');
+  if(!codes.length&&!m)throw new Error('Indiquez au moins un code APE ou un mot-clé.');
+  if(!lieu)throw new Error('Indiquez un lieu pour que la liste reste utilisable.');
+  crit={codes,minIdx:e?ORDER.indexOf(e):-1};
+  return q;
+}
+function annuaireUrl(){
+  const q=new URLSearchParams();const c=normApe($('ape').value).filter(Boolean);
+  q.set('terme',$('mot').value.trim());if(c[0])q.set('activite_principale',c[0]);
+  q.set('cp_dep',$('lieu').value.trim());q.set('etat_administratif','A');
+  return 'https://annuaire-entreprises.data.gouv.fr/rechercher?'+q;
+}
+function toItems(json){
+  const out=[];
+  for(const r of json.results||[]){
+    const ets=(r.matching_etablissements&&r.matching_etablissements.length)?r.matching_etablissements:[r.siege||{}];
+    seen+=ets.length;
+    for(const e of ets.filter(keepEtab)){
+      const enseigne=(e.liste_enseignes&&e.liste_enseignes[0])||e.nom_commercial||'';
+      const nom=r.nom_complet||r.nom_raison_sociale||'Entreprise';
+      out.push({
+        nom:enseigne&&!nom.toUpperCase().includes(enseigne.toUpperCase())?`${nom} — ${enseigne}`:nom,
+        siret:e.siret||'',siren:r.siren||'',
+        ape:e.activite_principale||r.activite_principale||'',
+        eff:EFF[e.tranche_effectif_salarie||r.tranche_effectif_salarie]||'Effectif inconnu',
+        adr:e.adresse||[e.code_postal,e.libelle_commune].filter(Boolean).join(' '),
+        ville:e.libelle_commune||'',
+        siege:!!e.est_siege
+      });
+    }
+  }
+  return out;
+}
+const inListe=it=>liste.some(x=>x.siret&&x.siret===it.siret);
+function card(it,i){
+  const fiche=it.siret?`https://annuaire-entreprises.data.gouv.fr/etablissement/${encodeURIComponent(it.siret)}`:`https://annuaire-entreprises.data.gouv.fr/entreprise/${encodeURIComponent(it.siren)}`;
+  const carte='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(it.nom+' '+it.adr);
+  const web='https://www.google.com/search?q='+encodeURIComponent(it.nom+' '+it.ville);
+  it.url=fiche;
+  const lib=LIB[it.ape]?` (${LIB[it.ape]})`:'';
+  return `<li><div><h3>${esc(it.nom)}</h3><div class="meta">${esc(it.adr)}</div>
+    <div class="tags"><span class="tag">${esc(it.ape)}${esc(lib)}</span><span class="tag">${esc(it.eff)}</span>${it.siege?'<span class="tag">Siège</span>':''}</div>
+    <div class="links"><a href="${esc(fiche)}" target="_blank" rel="noopener">Fiche officielle</a><a href="${esc(carte)}" target="_blank" rel="noopener">Sur la carte</a><a href="${esc(web)}" target="_blank" rel="noopener">Trouver le site web</a></div></div>
+    <button class="btn add" data-a="${i}"${inListe(it)?' disabled':''}>${inListe(it)?'Dans ma liste':'Ajouter à ma liste'}</button></li>`;
+}
+function refreshAdd(){document.querySelectorAll('[data-a]').forEach(b=>{const it=results[+b.dataset.a];const on=inListe(it);b.disabled=on;b.textContent=on?'Dans ma liste':'Ajouter à ma liste'})}
+$('res').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const it=results[+b.dataset.a];
+  if(!inListe(it)){liste.push({nom:it.nom,siret:it.siret,ape:it.ape,eff:it.eff,adr:it.adr,ville:it.ville,url:it.url,tel:'',statut:STATUTS[0],notes:''});save();drawListe();refreshAdd()}});
+async function run(p){
+  const st=$('status');st.className='status';
+  let q;try{q=params(p)}catch(err){st.className='status err';st.textContent=err.message;return}
+  st.textContent='Recherche en cours…';$('go').disabled=true;$('more').hidden=true;
+  try{
+    const r=await fetch(API+'?'+q);
+    if(r.status===429)throw new Error('Trop de recherches d\'un coup : attendez quelques secondes et relancez.');
+    if(!r.ok)throw new Error('Le service a répondu avec une erreur ('+r.status+').');
+    const json=await r.json();last=json;page=p;
+    if(p===1){results=[];seen=0;$('res').innerHTML=''}
+    const items=toItems(json);
+    const start=results.length;results=results.concat(items);
+    $('res').insertAdjacentHTML('beforeend',items.map((it,k)=>card(it,start+k)).join(''));
+    const tot=json.total_results||0;
+    const plus=json.total_pages&&p<json.total_pages;
+    const n=results.length,s=n>1?'s':'';
+    st.textContent=!tot?'Aucune entreprise ne correspond. Essayez le département entier ou une taille minimale plus petite.'
+      :`${n} établissement${s} correspondant${s} à vos critères (${seen} vérifiés sur ${tot.toLocaleString('fr-FR')} entreprise${tot>1?'s':''} trouvée${tot>1?'s':''})`+(n?'':plus?'. Cliquez sur « Afficher plus » pour continuer.':'. Essayez une taille minimale plus petite.');
+    $('more').hidden=!plus;
+  }catch(err){
+    st.className='status err';
+    st.innerHTML=esc(err.message&&!/fetch|network|Load failed/i.test(err.message)?err.message:'Le service n\'a pas pu être joint (connexion, ou navigateur qui bloque la requête).')+` <a href="${esc(annuaireUrl())}" target="_blank" rel="noopener">Faire la même recherche sur l'Annuaire des Entreprises</a>`;
+  }finally{$('go').disabled=false}
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();run(1)});
+$('more').addEventListener('click',()=>run(page+1));
+drawListe();
+}
+</script>
+</body>
+</html>

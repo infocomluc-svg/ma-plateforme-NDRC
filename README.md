@@ -12,3 +12,4 @@ PLATEFORME DE FORMATION ET TRAVAUX PRATIQUES BLOC 1 NDRC
 7. `cours-marketing-strategique.html` : cours détaillé du chapitre I bis (diagnostic, PESTEL, SWOT, segmentation, typologie, ciblage, positionnement, traduction commerciale).
 8. `quiz-marketing-strategique.html` : questionnaires du chapitre I bis (QCM par thème, examen blanc, classement SWOT, exercices rédigés corrigés par l'IA). Les questions sont dans `quiz-marketing-data.js` (la première option de chaque question est la bonne réponse) ; le moteur est `quiz-marketing.js`.
 9. `fiche-base.css` : mise en page commune des nouvelles pages de cours.
+10. `recherche-stage.html` : outil autonome de recherche de stage par code APE (API Recherche d'entreprises de l'État), avec liste de prospection, statuts, téléphone et export Excel ou CSV.
