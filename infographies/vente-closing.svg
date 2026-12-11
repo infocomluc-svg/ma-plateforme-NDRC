@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1290" role="img" aria-labelledby="t d" font-family="Nunito, 'Segoe UI', Arial, sans-serif">
+  <title id="t">Signaux d'achat et techniques de closing</title>
+  <desc id="d">Le closing intervient au bon moment : après la levée des objections majeures. Trop tôt, il échoue ; trop tard, le client se ravise. Quatre signaux d'achat : le client pose des questions sur la livraison, la garantie ou le paiement ; il imagine déjà l'utilisation ; son ton se détend, il sourit, il se penche en avant ; il répète les avantages qui l'ont convaincu. Cinq techniques : la reformulation positive, résumer les accords et conclure ; l'alternative, un choix entre deux options positives, jamais entre oui et non ; l'urgence réelle, une vraie contrainte de disponibilité ou de prix, jamais inventée ; la concession finale, un geste symbolique conditionné à la décision immédiate ; la projection, faire imaginer le client déjà propriétaire : « Quand vous l'utiliserez, vous verrez que… ».</desc>
+
+  <rect width="600" height="1290" fill="#ffffff"/>
+  <rect width="600" height="150" fill="#0e7490"/>
+  <text x="30" y="40" fill="#e0f2fe" font-size="16" font-weight="700" letter-spacing="1">BTS NDRC · VENTE</text>
+  <text x="30" y="88" fill="#ffffff" font-size="38" font-weight="800">Conclure la vente</text>
+  <text x="30" y="124" fill="#e0f2fe" font-size="20">Repérer les signaux, choisir le bon moment</text>
+
+  <!-- Le bon moment -->
+  <text x="30" y="194" font-size="24" font-weight="800" fill="#1a1a2e">Le bon moment</text>
+  <g font-size="16" text-anchor="middle">
+    <rect x="30" y="212" width="150" height="92" rx="12" fill="#fff1f1"/>
+    <text x="105" y="248" font-weight="800" fill="#b42318">Trop tôt</text>
+    <text x="105" y="276" fill="#2d3748">échec</text>
+    <rect x="190" y="212" width="220" height="92" rx="12" fill="#0e7490"/>
+    <text x="300" y="244" font-size="18" font-weight="800" fill="#fff">Le bon moment</text>
+    <text x="300" y="268" fill="#e0f2fe">après la levée des</text>
+    <text x="300" y="288" fill="#e0f2fe">objections majeures</text>
+    <rect x="420" y="212" width="150" height="92" rx="12" fill="#fff1f1"/>
+    <text x="495" y="248" font-weight="800" fill="#b42318">Trop tard</text>
+    <text x="495" y="276" fill="#2d3748">il se ravise</text>
+  </g>
+
+  <!-- Signaux -->
+  <text x="30" y="362" font-size="24" font-weight="800" fill="#1a1a2e">4 signaux d'achat</text>
+  <g font-size="17" fill="#2d3748">
+    <g transform="translate(30 380)"><rect width="540" height="58" rx="12" fill="#e0f2fe"/><text x="20" y="36">Questions sur la <tspan font-weight="800">livraison, la garantie, le paiement</tspan></text></g>
+    <g transform="translate(30 446)"><rect width="540" height="58" rx="12" fill="#e0f2fe"/><text x="20" y="36">Il <tspan font-weight="800">imagine déjà l'utilisation</tspan> : « Et si j'ajoutais… »</text></g>
+    <g transform="translate(30 512)"><rect width="540" height="58" rx="12" fill="#e0f2fe"/><text x="20" y="36">Ton détendu, <tspan font-weight="800">sourire</tspan>, buste penché en avant</text></g>
+    <g transform="translate(30 578)"><rect width="540" height="58" rx="12" fill="#e0f2fe"/><text x="20" y="36">Il <tspan font-weight="800">répète les avantages</tspan> qui l'ont convaincu</text></g>
+  </g>
+
+  <!-- Techniques -->
+  <rect x="0" y="666" width="600" height="624" fill="#1a1a2e"/>
+  <text x="30" y="712" font-size="24" font-weight="800" fill="#ffffff">5 techniques de closing</text>
+  <g font-size="17" fill="#e0f2fe">
+    <g transform="translate(30 730)">
+      <rect width="540" height="96" rx="12" fill="#22304a"/>
+      <text x="20" y="34" font-size="20" font-weight="800" fill="#7dd3fc">Reformulation positive</text>
+      <text x="20" y="62">Résumer les points d'accord</text>
+      <text x="20" y="84">et conclure naturellement</text>
+    </g>
+    <g transform="translate(30 836)">
+      <rect width="540" height="96" rx="12" fill="#22304a"/>
+      <text x="20" y="34" font-size="20" font-weight="800" fill="#7dd3fc">Alternative</text>
+      <text x="20" y="62">Deux options positives,</text>
+      <text x="20" y="84" font-weight="800" fill="#ffffff">jamais « oui ou non »</text>
+    </g>
+    <g transform="translate(30 942)">
+      <rect width="540" height="96" rx="12" fill="#22304a"/>
+      <text x="20" y="34" font-size="20" font-weight="800" fill="#7dd3fc">Urgence réelle</text>
+      <text x="20" y="62">Une vraie contrainte de disponibilité ou de prix,</text>
+      <text x="20" y="84" font-weight="800" fill="#ffffff">jamais inventée</text>
+    </g>
+    <g transform="translate(30 1048)">
+      <rect width="540" height="96" rx="12" fill="#22304a"/>
+      <text x="20" y="34" font-size="20" font-weight="800" fill="#7dd3fc">Concession finale</text>
+      <text x="20" y="62">Un geste symbolique, conditionné</text>
+      <text x="20" y="84">à la décision immédiate</text>
+    </g>
+    <g transform="translate(30 1154)">
+      <rect width="540" height="96" rx="12" fill="#22304a"/>
+      <text x="20" y="34" font-size="20" font-weight="800" fill="#7dd3fc">Projection</text>
+      <text x="20" y="62" font-style="italic">« Quand vous l'utiliserez,</text>
+      <text x="20" y="84" font-style="italic">vous verrez que… »</text>
+    </g>
+  </g>
+</svg>

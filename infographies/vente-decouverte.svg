@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1250" role="img" aria-labelledby="t d" font-family="Nunito, 'Segoe UI', Arial, sans-serif">
+  <title id="t">La découverte des besoins : questions, écoute active, besoin réel</title>
+  <desc id="d">La découverte est la phase la plus importante de la vente. Quatre types de questions. Ouverte, pour faire parler : « Quels sont vos usages principaux ? ». Fermée, pour valider une information : « Vous avez bien 3 salariés ? ». Reformulation, pour vérifier la compréhension : « Si je comprends bien, vous cherchez… ? ». Alternative, pour orienter et engager : « Vous préférez X ou Y ? ». L'écoute active : contact visuel et signes d'intérêt ; notes visibles ; ne pas interrompre et laisser les silences ; reformuler régulièrement. Besoin exprimé et besoin réel : le client dit « Je veux un logiciel pas cher » ; le besoin exprimé est d'économiser ; le besoin réel est de simplifier sa gestion et de gagner du temps. La bonne solution n'est pas forcément la moins chère, mais la plus efficace.</desc>
+
+  <rect width="600" height="1250" fill="#ffffff"/>
+  <rect width="600" height="150" fill="#0e7490"/>
+  <text x="30" y="40" fill="#e0f2fe" font-size="16" font-weight="700" letter-spacing="1">BTS NDRC · VENTE</text>
+  <text x="30" y="88" fill="#ffffff" font-size="38" font-weight="800">La découverte des besoins</text>
+  <text x="30" y="124" fill="#e0f2fe" font-size="20">La phase la plus importante de la vente</text>
+
+  <text x="30" y="194" font-size="24" font-weight="800" fill="#1a1a2e">4 types de questions</text>
+  <g font-size="16" fill="#2d3748">
+    <g transform="translate(30 212)">
+      <rect width="262" height="150" rx="12" fill="#e0f2fe"/>
+      <text x="18" y="36" font-size="21" font-weight="800" fill="#0e7490">Ouverte</text>
+      <text x="18" y="62" font-weight="700">Faire parler, recueillir</text>
+      <text x="18" y="104" font-style="italic">« Quels sont vos usages</text>
+      <text x="18" y="126" font-style="italic">principaux ? »</text>
+    </g>
+    <g transform="translate(308 212)">
+      <rect width="262" height="150" rx="12" fill="#e0f2fe"/>
+      <text x="18" y="36" font-size="21" font-weight="800" fill="#0e7490">Fermée</text>
+      <text x="18" y="62" font-weight="700">Valider, confirmer</text>
+      <text x="18" y="104" font-style="italic">« Vous avez bien</text>
+      <text x="18" y="126" font-style="italic">3 salariés ? »</text>
+    </g>
+    <g transform="translate(30 374)">
+      <rect width="262" height="150" rx="12" fill="#e0f2fe"/>
+      <text x="18" y="36" font-size="21" font-weight="800" fill="#0e7490">Reformulation</text>
+      <text x="18" y="62" font-weight="700">Vérifier la compréhension</text>
+      <text x="18" y="104" font-style="italic">« Si je comprends bien,</text>
+      <text x="18" y="126" font-style="italic">vous cherchez… ? »</text>
+    </g>
+    <g transform="translate(308 374)">
+      <rect width="262" height="150" rx="12" fill="#e0f2fe"/>
+      <text x="18" y="36" font-size="21" font-weight="800" fill="#0e7490">Alternative</text>
+      <text x="18" y="62" font-weight="700">Orienter, engager</text>
+      <text x="18" y="104" font-style="italic">« Vous préférez</text>
+      <text x="18" y="126" font-style="italic">X ou Y ? »</text>
+    </g>
+  </g>
+
+  <text x="30" y="582" font-size="24" font-weight="800" fill="#1a1a2e">L'écoute active</text>
+  <g font-size="18" fill="#2d3748">
+    <g transform="translate(30 600)"><circle cx="13" cy="13" r="13" fill="#0e7490"/><path d="M7 13 l4 4 l8 -9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="19">Contact visuel, signes d'intérêt</text></g>
+    <g transform="translate(30 638)"><circle cx="13" cy="13" r="13" fill="#0e7490"/><path d="M7 13 l4 4 l8 -9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="19">Des notes visibles : elles valorisent le client</text></g>
+    <g transform="translate(30 676)"><circle cx="13" cy="13" r="13" fill="#0e7490"/><path d="M7 13 l4 4 l8 -9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="19">Ne pas interrompre, laisser les silences</text></g>
+    <g transform="translate(30 714)"><circle cx="13" cy="13" r="13" fill="#0e7490"/><path d="M7 13 l4 4 l8 -9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="19">Reformuler : « Ce que vous me dites, c'est que… »</text></g>
+  </g>
+
+  <text x="30" y="800" font-size="24" font-weight="800" fill="#1a1a2e">Besoin exprimé ou besoin réel ?</text>
+  <g font-size="18">
+    <rect x="30" y="818" width="540" height="62" rx="12" fill="#f1f3f5"/>
+    <text x="300" y="857" text-anchor="middle" font-style="italic" fill="#1a1a2e">Le client : « Je veux un logiciel pas cher. »</text>
+    <path d="M190 886 v22 m-8 -8 l8 8 l8 -8" fill="none" stroke="#6c757d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M410 886 v22 m-8 -8 l8 8 l8 -8" fill="none" stroke="#0e7490" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="30" y="914" width="262" height="112" rx="12" fill="#fff4e8"/>
+    <text x="48" y="948" font-weight="800" fill="#b5410b">Besoin exprimé</text>
+    <text x="48" y="978" fill="#2d3748">Économiser</text>
+    <rect x="308" y="914" width="262" height="112" rx="12" fill="#0e7490"/>
+    <text x="326" y="948" font-weight="800" fill="#ffffff">Besoin réel</text>
+    <text x="326" y="978" fill="#e0f2fe">Simplifier sa gestion,</text>
+    <text x="326" y="1004" fill="#e0f2fe">gagner du temps</text>
+  </g>
+
+  <rect x="0" y="1058" width="600" height="192" fill="#1a1a2e"/>
+  <g font-size="18" fill="#e0f2fe">
+    <text x="30" y="1100" font-size="20" font-weight="800" fill="#7dd3fc">La bonne solution n'est pas la moins chère,</text>
+    <text x="30" y="1126" font-size="20" font-weight="800" fill="#7dd3fc">mais la plus efficace.</text>
+    <text x="30" y="1170">Une découverte approfondie révèle la vraie valeur</text>
+    <text x="30" y="1194">à apporter, et réduit les objections plus tard.</text>
+  </g>
+</svg>

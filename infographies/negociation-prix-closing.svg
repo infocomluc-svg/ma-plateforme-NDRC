@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1260" role="img" aria-labelledby="t d" font-family="Nunito, 'Segoe UI', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1366" role="img" aria-labelledby="t d" font-family="Nunito, 'Segoe UI', Arial, sans-serif">
   <title id="t">Négocier le prix et conclure</title>
-  <desc id="d">La marge de manœuvre est l'espace entre le prix initial proposé et le prix plancher, défini en amont avec la direction commerciale. Descendre sous le plancher sans autorisation est une faute professionnelle. Trois règles : jamais de concession sans contrepartie, par exemple un volume, une durée, un paiement comptant ou une référence ; défendre la valeur avant le prix ; raisonner en coût total sur la durée, avec maintenance, formation et support. Quatre techniques de closing : la reformulation positive, « Si je résume, vous avez validé ceci et cela, je vous prépare le contrat ? » ; l'alternative, « Vous préférez un démarrage le 1er mars ou le 1er avril ? » ; l'urgence réelle, une contrainte de disponibilité qui doit être vraie ; la concession finale, un geste symbolique comme la livraison offerte ou le premier mois gratuit.</desc>
+  <desc id="d">La marge de manœuvre est l'espace entre le prix initial proposé et le prix plancher, défini en amont avec la direction commerciale. Descendre sous le plancher sans autorisation est une faute professionnelle. Trois règles : jamais de concession sans contrepartie, par exemple un volume, une durée, un paiement comptant ou une référence ; défendre la valeur avant le prix ; raisonner en coût total sur la durée, avec maintenance, formation et support. Cinq techniques de closing : la reformulation positive, « Si je résume, vous avez validé ceci et cela, je vous prépare le contrat ? » ; l'alternative, « Vous préférez un démarrage le 1er mars ou le 1er avril ? » ; l'urgence réelle, une contrainte de disponibilité qui doit être vraie ; la concession finale, un geste symbolique comme la livraison offerte ou le premier mois gratuit ; la projection, « Quand vous l'utiliserez, vous verrez que… ».</desc>
 
-  <rect width="600" height="1260" fill="#ffffff"/>
+  <rect width="600" height="1366" fill="#ffffff"/>
   <rect width="600" height="150" fill="#c2410c"/>
   <text x="30" y="40" fill="#fff3e8" font-size="16" font-weight="700" letter-spacing="1">BTS NDRC · NÉGOCIATION</text>
   <text x="30" y="88" fill="#ffffff" font-size="36" font-weight="800">Négocier le prix et conclure</text>
@@ -48,8 +48,8 @@
   </g>
 
   <!-- Closing -->
-  <rect x="0" y="752" width="600" height="508" fill="#1a1a2e"/>
-  <text x="30" y="798" font-size="24" font-weight="800" fill="#ffffff">4 techniques de closing</text>
+  <rect x="0" y="752" width="600" height="614" fill="#1a1a2e"/>
+  <text x="30" y="798" font-size="24" font-weight="800" fill="#ffffff">5 techniques de closing</text>
   <g font-size="17" fill="#fff3e8">
     <g transform="translate(30 818)">
       <rect width="540" height="96" rx="12" fill="#2a2f4a"/>
@@ -74,6 +74,12 @@
       <text x="20" y="34" font-size="20" font-weight="800" fill="#ffa955">Concession finale</text>
       <text x="20" y="62">Un geste symbolique : livraison offerte,</text>
       <text x="20" y="84">1er mois gratuit, formation incluse</text>
+    </g>
+    <g transform="translate(30 1242)">
+      <rect width="540" height="96" rx="12" fill="#2a2f4a"/>
+      <text x="20" y="34" font-size="20" font-weight="800" fill="#ffa955">Projection</text>
+      <text x="20" y="62" font-style="italic">« Quand vous l'utiliserez,</text>
+      <text x="20" y="84" font-style="italic">vous verrez que… »</text>
     </g>
   </g>
 </svg>

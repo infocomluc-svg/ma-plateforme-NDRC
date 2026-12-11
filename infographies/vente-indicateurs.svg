@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1330" role="img" aria-labelledby="t d" font-family="Nunito, 'Segoe UI', Arial, sans-serif">
+  <title id="t">Mesurer la relation client : NPS, CSAT, LTV et churn</title>
+  <desc id="d">NPS, Net Promoter Score : on demande au client, sur une échelle de 0 à 10, s'il recommanderait l'entreprise. De 0 à 6, ce sont des détracteurs ; 7 ou 8, des passifs ; 9 ou 10, des promoteurs. NPS égale pourcentage de promoteurs moins pourcentage de détracteurs ; il va de moins 100 à plus 100. Exemple : 50 % de promoteurs et 20 % de détracteurs donnent un NPS de plus 30. CSAT, Customer Satisfaction Score : la satisfaction après une interaction, par exemple 4,2 sur 5 ; rapide et actionnable. LTV, valeur vie client : la valeur totale générée par un client sur toute la relation ; LTV égale panier moyen fois fréquence fois durée. Exemple : 500 euros fois 2 achats par an fois 5 ans égale 5 000 euros ; avec un coût d'acquisition de 150 euros, le ratio LTV sur CAC est d'environ 33. Churn, taux d'attrition : le pourcentage de clients perdus sur une période ; élevé, il signale une faible fidélité.</desc>
+
+  <rect width="600" height="1330" fill="#ffffff"/>
+  <rect width="600" height="150" fill="#0e7490"/>
+  <text x="30" y="40" fill="#e0f2fe" font-size="16" font-weight="700" letter-spacing="1">BTS NDRC · VENTE</text>
+  <text x="30" y="88" fill="#ffffff" font-size="36" font-weight="800">Mesurer la relation client</text>
+  <text x="30" y="124" fill="#e0f2fe" font-size="20">4 indicateurs : NPS, CSAT, LTV, churn</text>
+
+  <!-- NPS -->
+  <g font-size="17" fill="#2d3748">
+    <rect x="30" y="176" width="540" height="350" rx="14" fill="#e0f2fe"/>
+    <text x="52" y="216" font-size="26" font-weight="800" fill="#0e7490">NPS</text>
+    <text x="118" y="216" font-size="17" fill="#2d3748">Net Promoter Score</text>
+    <text x="52" y="248">« Nous recommanderiez-vous ? » de 0 à 10</text>
+    <!-- échelle -->
+    <g font-size="15" font-weight="800" text-anchor="middle" fill="#fff">
+      <rect x="52" y="266" width="308" height="44" rx="8" fill="#d14343"/>
+      <text x="74" y="294">0</text><text x="118" y="294">1</text><text x="162" y="294">2</text><text x="206" y="294">3</text><text x="250" y="294">4</text><text x="294" y="294">5</text><text x="338" y="294">6</text>
+      <rect x="364" y="266" width="84" height="44" rx="8" fill="#9aa3ad"/>
+      <text x="385" y="294">7</text><text x="427" y="294">8</text>
+      <rect x="452" y="266" width="96" height="44" rx="8" fill="#1a7a4a"/>
+      <text x="476" y="294">9</text><text x="524" y="294">10</text>
+    </g>
+    <g font-size="15" font-weight="700" text-anchor="middle">
+      <text x="206" y="332" fill="#b42318">Détracteurs</text>
+      <text x="406" y="332" fill="#5b6470">Passifs</text>
+      <text x="500" y="332" fill="#1a7a4a">Promoteurs</text>
+    </g>
+    <rect x="52" y="352" width="496" height="54" rx="10" fill="#ffffff"/>
+    <text x="300" y="386" text-anchor="middle" font-size="19" font-weight="800" fill="#1a1a2e">NPS = % promoteurs − % détracteurs</text>
+    <text x="52" y="440" fill="#6c757d">De −100 à +100.</text>
+    <text x="52" y="472" font-style="italic">Ex. : 50 % de promoteurs, 20 % de détracteurs</text>
+    <text x="52" y="500" font-weight="800" fill="#0e7490">→ NPS = 50 − 20 = +30</text>
+  </g>
+
+  <!-- CSAT -->
+  <g font-size="17" fill="#2d3748">
+    <rect x="30" y="542" width="540" height="124" rx="14" fill="#f1f3f5"/>
+    <text x="52" y="582" font-size="26" font-weight="800" fill="#0e7490">CSAT</text>
+    <text x="136" y="582">Customer Satisfaction Score</text>
+    <text x="52" y="614">La satisfaction après une interaction</text>
+    <text x="52" y="642">Ex. : <tspan font-weight="800">4,2 / 5</tspan>. Rapide et actionnable.</text>
+  </g>
+
+  <!-- LTV -->
+  <g font-size="17" fill="#2d3748">
+    <rect x="30" y="682" width="540" height="296" rx="14" fill="#fff4e8"/>
+    <text x="52" y="722" font-size="26" font-weight="800" fill="#c2410c">LTV</text>
+    <text x="114" y="722">Lifetime Value, valeur vie client</text>
+    <text x="52" y="754">La valeur générée par un client sur toute la relation</text>
+    <rect x="52" y="772" width="496" height="54" rx="10" fill="#ffffff"/>
+    <text x="300" y="806" text-anchor="middle" font-size="19" font-weight="800" fill="#1a1a2e">LTV = panier × fréquence × durée</text>
+    <text x="52" y="860" font-style="italic">Ex. : 500 € × 2 achats par an × 5 ans</text>
+    <text x="52" y="890" font-weight="800" fill="#c2410c">→ LTV = 5 000 €</text>
+    <text x="52" y="928">Coût d'acquisition (CAC) : 150 €</text>
+    <text x="52" y="956" font-weight="800" fill="#c2410c">→ LTV / CAC = 5 000 ÷ 150 ≈ 33 : excellent</text>
+  </g>
+
+  <!-- Churn -->
+  <g font-size="17" fill="#2d3748">
+    <rect x="30" y="994" width="540" height="124" rx="14" fill="#fff1f1"/>
+    <text x="52" y="1034" font-size="26" font-weight="800" fill="#b42318">Churn</text>
+    <text x="140" y="1034">Taux d'attrition</text>
+    <text x="52" y="1066">% de clients perdus sur une période</text>
+    <text x="52" y="1094">Élevé : signe d'une <tspan font-weight="800">faible fidélité</tspan></text>
+  </g>
+
+  <rect x="0" y="1148" width="600" height="182" fill="#1a1a2e"/>
+  <g font-size="18" fill="#e0f2fe">
+    <text x="30" y="1190" font-size="20" font-weight="800" fill="#7dd3fc">Satisfaction ≠ recommandation ≠ valeur</text>
+    <text x="30" y="1226">CSAT mesure une interaction, NPS la relation,</text>
+    <text x="30" y="1250">LTV la valeur. Le ratio LTV/CAC dit s'il est</text>
+    <text x="30" y="1274">rentable d'investir dans la fidélisation.</text>
+  </g>
+</svg>

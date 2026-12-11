@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1170" role="img" aria-labelledby="t d" font-family="Nunito, 'Segoe UI', Arial, sans-serif">
+  <title id="t">Le suivi post-vente, de J+1 à J+90, et les leviers de fidélisation</title>
+  <desc id="d">La vente ne s'arrête pas à la signature. Plan de suivi type. J+1 : email de confirmation et coordonnées utiles, pour rassurer et conforter la décision. J+3 : appel de courtoisie, pour vérifier la satisfaction initiale. À la livraison ou l'installation : présentation complète, pour valider la bonne prise en main. J+15 : enquête de satisfaction CSAT, pour mesurer et détecter un problème. J+30 : appel de suivi et proposition complémentaire, pour fidéliser par la vente croisée ou la montée en gamme. J+90 : contact de réactivation et veille sur le compte, pour anticiper le renouvellement. Quatre leviers de fidélisation : programme de fidélité ; personnalisation ; parrainage ; événements clients.</desc>
+
+  <rect width="600" height="1170" fill="#ffffff"/>
+  <rect width="600" height="150" fill="#0e7490"/>
+  <text x="30" y="40" fill="#e0f2fe" font-size="16" font-weight="700" letter-spacing="1">BTS NDRC · VENTE</text>
+  <text x="30" y="88" fill="#ffffff" font-size="38" font-weight="800">Le suivi post-vente</text>
+  <text x="30" y="124" fill="#e0f2fe" font-size="20">La vente ne s'arrête pas à la signature</text>
+
+  <line x1="80" y1="196" x2="80" y2="722" stroke="#bae6fd" stroke-width="6" stroke-linecap="round"/>
+  <g font-size="17" fill="#2d3748">
+    <g transform="translate(30 176)">
+      <rect width="100" height="40" rx="20" fill="#0e7490"/><text x="50" y="27" text-anchor="middle" font-weight="800" fill="#fff">J+1</text>
+      <text x="124" y="20" font-size="19" font-weight="800" fill="#1a1a2e">Email de confirmation</text>
+      <text x="124" y="46" fill="#0e7490" font-weight="700">→ rassurer, conforter la décision</text>
+    </g>
+    <g transform="translate(30 266)">
+      <rect width="100" height="40" rx="20" fill="#0e7490"/><text x="50" y="27" text-anchor="middle" font-weight="800" fill="#fff">J+3</text>
+      <text x="124" y="20" font-size="19" font-weight="800" fill="#1a1a2e">Appel de courtoisie</text>
+      <text x="124" y="46" fill="#0e7490" font-weight="700">→ vérifier la satisfaction initiale</text>
+    </g>
+    <g transform="translate(30 356)">
+      <rect width="100" height="40" rx="20" fill="#0e7490"/><text x="50" y="27" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">Livraison</text>
+      <text x="124" y="20" font-size="19" font-weight="800" fill="#1a1a2e">Présentation complète</text>
+      <text x="124" y="46" fill="#0e7490" font-weight="700">→ valider la bonne prise en main</text>
+    </g>
+    <g transform="translate(30 446)">
+      <rect width="100" height="40" rx="20" fill="#0e7490"/><text x="50" y="27" text-anchor="middle" font-weight="800" fill="#fff">J+15</text>
+      <text x="124" y="20" font-size="19" font-weight="800" fill="#1a1a2e">Enquête de satisfaction CSAT</text>
+      <text x="124" y="46" fill="#0e7490" font-weight="700">→ mesurer, détecter un problème</text>
+    </g>
+    <g transform="translate(30 536)">
+      <rect width="100" height="40" rx="20" fill="#f47c20"/><text x="50" y="27" text-anchor="middle" font-weight="800" fill="#fff">J+30</text>
+      <text x="124" y="20" font-size="19" font-weight="800" fill="#1a1a2e">Appel + offre complémentaire</text>
+      <text x="124" y="46" fill="#0e7490" font-weight="700">→ fidéliser : vente croisée,</text>
+      <text x="124" y="68" fill="#0e7490" font-weight="700">montée en gamme</text>
+    </g>
+    <g transform="translate(30 646)">
+      <rect width="100" height="40" rx="20" fill="#1a7a4a"/><text x="50" y="27" text-anchor="middle" font-weight="800" fill="#fff">J+90</text>
+      <text x="124" y="20" font-size="19" font-weight="800" fill="#1a1a2e">Réactivation, veille du compte</text>
+      <text x="124" y="46" fill="#0e7490" font-weight="700">→ anticiper le renouvellement</text>
+    </g>
+  </g>
+
+  <rect x="0" y="760" width="600" height="410" fill="#1a1a2e"/>
+  <text x="30" y="806" font-size="24" font-weight="800" fill="#ffffff">4 leviers de fidélisation</text>
+  <g font-size="16" fill="#e0f2fe">
+    <g transform="translate(30 826)">
+      <rect width="262" height="148" rx="12" fill="#22304a"/>
+      <text x="18" y="36" font-size="19" font-weight="800" fill="#7dd3fc">Programme</text>
+      <text x="18" y="60" font-size="19" font-weight="800" fill="#7dd3fc">de fidélité</text>
+      <text x="18" y="94">Récompenser les achats</text>
+      <text x="18" y="116">répétés : points, avantages</text>
+    </g>
+    <g transform="translate(308 826)">
+      <rect width="262" height="148" rx="12" fill="#22304a"/>
+      <text x="18" y="36" font-size="19" font-weight="800" fill="#7dd3fc">Personnalisation</text>
+      <text x="18" y="70">Offres et messages adaptés</text>
+      <text x="18" y="92">à l'historique du client</text>
+    </g>
+    <g transform="translate(30 986)">
+      <rect width="262" height="148" rx="12" fill="#22304a"/>
+      <text x="18" y="36" font-size="19" font-weight="800" fill="#7dd3fc">Parrainage</text>
+      <text x="18" y="70">Transformer les clients</text>
+      <text x="18" y="92">satisfaits en prescripteurs</text>
+    </g>
+    <g transform="translate(308 986)">
+      <rect width="262" height="148" rx="12" fill="#22304a"/>
+      <text x="18" y="36" font-size="19" font-weight="800" fill="#7dd3fc">Événements clients</text>
+      <text x="18" y="70">Invitations exclusives,</text>
+      <text x="18" y="92">avant-premières, formations</text>
+    </g>
+  </g>
+</svg>

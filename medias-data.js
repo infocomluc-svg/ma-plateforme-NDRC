@@ -112,7 +112,7 @@ window.MEDIAS_NDRC = [
     module: "Négociation",
     bloc: "Bloc 1 · Compétence 2 · Négocier",
     src: "infographies/negociation-prix-closing.svg",
-    alt: "La marge de manœuvre est l'espace entre le prix initial proposé et le prix plancher, défini en amont avec la direction commerciale. Descendre sous le plancher sans autorisation est une faute professionnelle. Trois règles : jamais de concession sans contrepartie, par exemple un volume, une durée, un paiement comptant ou une référence ; défendre la valeur avant le prix ; raisonner en coût total sur la durée. Quatre techniques de closing : la reformulation positive ; l'alternative ; l'urgence réelle, qui doit être vraie ; la concession finale, un geste symbolique comme la livraison offerte.",
+    alt: "La marge de manœuvre est l'espace entre le prix initial proposé et le prix plancher, défini en amont avec la direction commerciale. Descendre sous le plancher sans autorisation est une faute professionnelle. Trois règles : jamais de concession sans contrepartie, par exemple un volume, une durée, un paiement comptant ou une référence ; défendre la valeur avant le prix ; raisonner en coût total sur la durée. Cinq techniques de closing : la reformulation positive ; l'alternative ; l'urgence réelle, qui doit être vraie ; la concession finale, un geste symbolique comme la livraison offerte ; la projection.",
     retenir: "Chaque remise s'échange contre un engagement du client, jamais sous le prix plancher."
   },
   {
@@ -158,6 +158,72 @@ window.MEDIAS_NDRC = [
     src: "infographies/negociation-litiges.svg",
     alt: "Bien géré, un litige peut renforcer la confiance du client. Six étapes : écouter avec empathie, sans interrompre ; reconnaître le problème, sans le minimiser ni rejeter la responsabilité ; reformuler pour vérifier la compréhension ; enquêter sur les causes réelles en interne ; proposer une solution avec un engagement de délai clair ; suivre et clôturer, en vérifiant la satisfaction et en traçant le litige dans le CRM. Bonnes pratiques : ne jamais promettre ce que l'on ne peut pas tenir ; tout documenter dans le CRM ; proposer un geste commercial proportionné sans en faire un précédent ; utiliser le litige comme donnée de veille.",
     retenir: "On reconnaît le problème avant de le résoudre, et on ne promet qu'un délai que l'on peut tenir."
+  },
+  {
+    id: "vente-entretien-6-phases",
+    type: "infographie",
+    titre: "L'entretien de vente en 6 phases",
+    notions: ["vente.entretien"],
+    module: "Vente",
+    bloc: "Bloc 1 · Compétence 2 · Vendre",
+    src: "infographies/vente-entretien-6-phases.svg",
+    alt: "Un entretien de vente suit six phases ; chacune prépare la suivante. Un, prise de contact et accueil : créer un climat de confiance, avec la règle des 4 fois 20 : les 20 premières secondes, les 20 premiers gestes, les 20 premiers mots, les 20 premiers centimètres. Deux, découverte des besoins : questionner, écouter, reformuler pour trouver le besoin réel et la motivation SONCAS. Trois, argumentation : présenter l'offre avec la méthode CAP. Quatre, traitement des objections : écouter, valider, creuser, répondre, vérifier. Cinq, négociation et closing : finaliser les conditions et conclure. Six, prise de congé et suivi : confirmer les engagements, remercier, planifier le suivi et mettre à jour le CRM. Court-circuiter une phase fragilise toute la vente. C'est la compétence centrale évaluée à l'épreuve E4.",
+    retenir: "Pas d'argument avant d'avoir découvert le besoin : chaque phase prépare la suivante."
+  },
+  {
+    id: "vente-decouverte",
+    type: "infographie",
+    titre: "La découverte des besoins",
+    notions: ["vente.decouverte"],
+    module: "Vente",
+    bloc: "Bloc 1 · Compétence 2 · Vendre",
+    src: "infographies/vente-decouverte.svg",
+    alt: "La découverte est la phase la plus importante de la vente. Quatre types de questions. Ouverte, pour faire parler : « Quels sont vos usages principaux ? ». Fermée, pour valider une information : « Vous avez bien 3 salariés ? ». Reformulation, pour vérifier la compréhension : « Si je comprends bien, vous cherchez… ? ». Alternative, pour orienter et engager : « Vous préférez X ou Y ? ». L'écoute active : contact visuel et signes d'intérêt ; notes visibles ; ne pas interrompre et laisser les silences ; reformuler régulièrement. Besoin exprimé et besoin réel : le client dit « Je veux un logiciel pas cher » ; le besoin exprimé est d'économiser ; le besoin réel est de simplifier sa gestion et de gagner du temps. La bonne solution n'est pas forcément la moins chère, mais la plus efficace.",
+    retenir: "Questionnez pour trouver le besoin réel, pas seulement le besoin exprimé."
+  },
+  {
+    id: "vente-closing",
+    type: "infographie",
+    titre: "Signaux d'achat et techniques de closing",
+    notions: ["vente.closing"],
+    module: "Vente",
+    bloc: "Bloc 1 · Compétence 2 · Vendre",
+    src: "infographies/vente-closing.svg",
+    alt: "Le closing intervient au bon moment : après la levée des objections majeures. Trop tôt, il échoue ; trop tard, le client se ravise. Quatre signaux d'achat : le client pose des questions sur la livraison, la garantie ou le paiement ; il imagine déjà l'utilisation ; son ton se détend, il sourit, il se penche en avant ; il répète les avantages qui l'ont convaincu. Cinq techniques : la reformulation positive, résumer les accords et conclure ; l'alternative, un choix entre deux options positives, jamais entre oui et non ; l'urgence réelle, une vraie contrainte de disponibilité ou de prix, jamais inventée ; la concession finale, un geste symbolique conditionné à la décision immédiate ; la projection, faire imaginer le client déjà propriétaire : « Quand vous l'utiliserez, vous verrez que… ».",
+    retenir: "On conclut après la levée des objections majeures, quand les signaux d'achat apparaissent."
+  },
+  {
+    id: "vente-suivi-post-vente",
+    type: "infographie",
+    titre: "Le suivi post-vente, de J+1 à J+90",
+    notions: ["vente.suivi", "vente.fidelisation"],
+    module: "Vente",
+    bloc: "Bloc 1 · Relation client durable",
+    src: "infographies/vente-suivi-post-vente.svg",
+    alt: "La vente ne s'arrête pas à la signature. Plan de suivi type. J+1 : email de confirmation et coordonnées utiles, pour rassurer et conforter la décision. J+3 : appel de courtoisie, pour vérifier la satisfaction initiale. À la livraison ou l'installation : présentation complète, pour valider la bonne prise en main. J+15 : enquête de satisfaction CSAT, pour mesurer et détecter un problème. J+30 : appel de suivi et proposition complémentaire, pour fidéliser par la vente croisée ou la montée en gamme. J+90 : contact de réactivation et veille sur le compte, pour anticiper le renouvellement. Quatre leviers de fidélisation : programme de fidélité ; personnalisation ; parrainage ; événements clients.",
+    retenir: "La fidélisation se prépare dès le lendemain de la vente, avec un suivi planifié."
+  },
+  {
+    id: "vente-indicateurs",
+    type: "infographie",
+    titre: "Mesurer la relation client : NPS, CSAT, LTV, churn",
+    notions: ["vente.indicateurs", "vente.ltv"],
+    module: "Vente",
+    bloc: "Bloc 1 · Pilotage de la relation client",
+    src: "infographies/vente-indicateurs.svg",
+    alt: "NPS, Net Promoter Score : on demande au client, sur une échelle de 0 à 10, s'il recommanderait l'entreprise. De 0 à 6, ce sont des détracteurs ; 7 ou 8, des passifs ; 9 ou 10, des promoteurs. NPS égale pourcentage de promoteurs moins pourcentage de détracteurs ; il va de moins 100 à plus 100. Exemple : 50 % de promoteurs et 20 % de détracteurs donnent un NPS de plus 30. CSAT, Customer Satisfaction Score : la satisfaction après une interaction, par exemple 4,2 sur 5 ; rapide et actionnable. LTV, valeur vie client : la valeur totale générée par un client sur toute la relation ; LTV égale panier moyen fois fréquence fois durée. Exemple : 500 euros fois 2 achats par an fois 5 ans égale 5 000 euros ; avec un coût d'acquisition de 150 euros, le ratio LTV sur CAC est d'environ 33. Churn, taux d'attrition : le pourcentage de clients perdus sur une période ; élevé, il signale une faible fidélité.",
+    retenir: "Chaque indicateur mesure autre chose : une interaction, la relation, la valeur ou la perte de clients."
+  },
+  {
+    id: "vente-evenement",
+    type: "infographie",
+    titre: "Organiser un événement commercial",
+    notions: ["vente.evenement"],
+    module: "Vente",
+    bloc: "Bloc 1 · Compétence 3 · Animer",
+    src: "infographies/vente-evenement.svg",
+    alt: "Salon, journée portes ouvertes ou démonstration : trois temps. Avant, la préparation : fixer des objectifs SMART, comme le nombre de contacts qualifiés, de rendez-vous ou le chiffre d'affaires potentiel ; cibler et inviter les prospects et clients pertinents ; préparer les supports, les démonstrations et les offres exclusives ; briefer l'équipe sur les messages clés et les rôles. Pendant, l'animation : accueillir chaque visiteur avec une découverte rapide ; saisir systématiquement les coordonnées dans le CRM ; créer de l'expérience avec des démonstrations, des témoignages et des animations. Après, l'exploitation : un email de suivi personnalisé sous 48 heures ; des relances planifiées dans le CRM selon l'intérêt détecté ; un bilan quantitatif, avec le coût, les contacts, les rendez-vous, le chiffre d'affaires et le retour sur investissement, et un bilan qualitatif, avec l'image, la notoriété et les retours du terrain.",
+    retenir: "Un événement se prépare avec des objectifs SMART et se gagne par les relances sous 48 h."
   }
 ];
 
@@ -188,5 +254,11 @@ window.MEDIAS_NDRC_ERREURS = {
   "quiz-ciblage": "marketing.ciblage",
   "quiz-positionnement": "marketing.positionnement",
   "exercice-o1": "marketing.positionnement",
-  "exercice-o3": "marketing.ciblage"
+  "exercice-o3": "marketing.ciblage",
+  "cas-v-1": "vente.decouverte",
+  "cas-v-2": "negociation.objections",
+  "cas-v-3": "vente.suivi",
+  "cas-v-4": "vente.indicateurs",
+  "cas-v-5": "vente.evenement",
+  "cas-v-6": "vente.ltv"
 };

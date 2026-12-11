@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1216" role="img" aria-labelledby="t d" font-family="Nunito, 'Segoe UI', Arial, sans-serif">
+  <title id="t">Organiser un événement commercial : avant, pendant, après</title>
+  <desc id="d">Salon, journée portes ouvertes ou démonstration : trois temps. Avant, la préparation : fixer des objectifs SMART, comme le nombre de contacts qualifiés, de rendez-vous ou le chiffre d'affaires potentiel ; cibler et inviter les prospects et clients pertinents ; préparer les supports, les démonstrations et les offres exclusives ; briefer l'équipe sur les messages clés et les rôles. Pendant, l'animation : accueillir chaque visiteur avec une découverte rapide ; saisir systématiquement les coordonnées dans le CRM ; créer de l'expérience avec des démonstrations, des témoignages et des animations. Après, l'exploitation : un email de suivi personnalisé sous 48 heures ; des relances planifiées dans le CRM selon l'intérêt détecté ; un bilan quantitatif, avec le coût, les contacts, les rendez-vous, le chiffre d'affaires et le retour sur investissement, et un bilan qualitatif, avec l'image, la notoriété et les retours du terrain.</desc>
+
+  <rect width="600" height="1216" fill="#ffffff"/>
+  <rect width="600" height="150" fill="#0e7490"/>
+  <text x="30" y="40" fill="#e0f2fe" font-size="16" font-weight="700" letter-spacing="1">BTS NDRC · VENTE</text>
+  <text x="30" y="88" fill="#ffffff" font-size="38" font-weight="800">L'événement commercial</text>
+  <text x="30" y="124" fill="#e0f2fe" font-size="20">Salon, portes ouvertes, démonstration</text>
+
+  <g font-size="17" fill="#2d3748">
+    <!-- AVANT -->
+    <rect x="30" y="176" width="540" height="304" rx="14" fill="#e0f2fe"/>
+    <rect x="30" y="176" width="150" height="40" rx="14" fill="#0e7490"/><rect x="30" y="196" width="150" height="20" fill="#0e7490"/>
+    <text x="105" y="203" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" letter-spacing="1">1 · AVANT</text>
+    <text x="200" y="203" font-size="19" font-weight="800" fill="#0e7490">Préparer</text>
+    <text x="52" y="250" font-weight="800" fill="#1a1a2e">Des objectifs SMART</text>
+    <text x="52" y="274">contacts qualifiés, RDV, CA potentiel</text>
+    <text x="52" y="312" font-weight="800" fill="#1a1a2e">Cibler et inviter</text>
+    <text x="52" y="336">les prospects et clients pertinents</text>
+    <text x="52" y="374" font-weight="800" fill="#1a1a2e">Préparer les supports</text>
+    <text x="52" y="398">argumentaires, démos, offres de l'événement</text>
+    <text x="52" y="436" font-weight="800" fill="#1a1a2e">Briefer l'équipe</text>
+    <text x="52" y="460">messages clés et rôles de chacun</text>
+
+    <!-- PENDANT -->
+    <rect x="30" y="496" width="540" height="242" rx="14" fill="#fff4e8"/>
+    <rect x="30" y="496" width="170" height="40" rx="14" fill="#f47c20"/><rect x="30" y="516" width="170" height="20" fill="#f47c20"/>
+    <text x="115" y="523" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" letter-spacing="1">2 · PENDANT</text>
+    <text x="220" y="523" font-size="19" font-weight="800" fill="#c2410c">Animer</text>
+    <text x="52" y="570" font-weight="800" fill="#1a1a2e">Un accueil personnalisé</text>
+    <text x="52" y="594">une découverte rapide de chaque visiteur</text>
+    <text x="52" y="632" font-weight="800" fill="#1a1a2e">Tout saisir dans le CRM</text>
+    <text x="52" y="656">coordonnées et intérêt, sur mobile ou tablette</text>
+    <text x="52" y="694" font-weight="800" fill="#1a1a2e">Créer de l'expérience</text>
+    <text x="52" y="718">démonstrations, témoignages, animations</text>
+
+    <!-- APRÈS -->
+    <rect x="30" y="754" width="540" height="268" rx="14" fill="#e8f7ef"/>
+    <rect x="30" y="754" width="150" height="40" rx="14" fill="#1a7a4a"/><rect x="30" y="774" width="150" height="20" fill="#1a7a4a"/>
+    <text x="105" y="781" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" letter-spacing="1">3 · APRÈS</text>
+    <text x="200" y="781" font-size="19" font-weight="800" fill="#1a7a4a">Exploiter</text>
+    <text x="52" y="828" font-weight="800" fill="#1a1a2e">Un email personnalisé sous 48 h</text>
+    <text x="52" y="852">à chaque contact</text>
+    <text x="52" y="890" font-weight="800" fill="#1a1a2e">Des relances planifiées</text>
+    <text x="52" y="914">dans le CRM, selon l'intérêt détecté</text>
+    <text x="52" y="952" font-weight="800" fill="#1a1a2e">Un double bilan</text>
+    <text x="52" y="976">Quantitatif : coût, contacts, RDV, CA, ROI</text>
+    <text x="52" y="1000">Qualitatif : image, notoriété, retours terrain</text>
+  </g>
+
+  <rect x="0" y="1052" width="600" height="164" fill="#1a1a2e"/>
+  <g font-size="18" fill="#e0f2fe">
+    <text x="30" y="1094" font-size="20" font-weight="800" fill="#7dd3fc">Un salon se gagne après le salon</text>
+    <text x="30" y="1130">Sans relance sous 48 h, les contacts collectés</text>
+    <text x="30" y="1154">refroidissent : le CRM transforme l'événement</text>
+    <text x="30" y="1178">en rendez-vous.</text>
+  </g>
+</svg>

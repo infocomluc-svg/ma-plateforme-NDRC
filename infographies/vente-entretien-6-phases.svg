@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1220" role="img" aria-labelledby="t d" font-family="Nunito, 'Segoe UI', Arial, sans-serif">
+  <title id="t">L'entretien de vente en 6 phases</title>
+  <desc id="d">Un entretien de vente suit six phases ; chacune prépare la suivante. Un, prise de contact et accueil : créer un climat de confiance, avec la règle des 4 fois 20 : les 20 premières secondes, les 20 premiers gestes, les 20 premiers mots, les 20 premiers centimètres. Deux, découverte des besoins : questionner, écouter, reformuler pour trouver le besoin réel et la motivation SONCAS. Trois, argumentation : présenter l'offre avec la méthode CAP. Quatre, traitement des objections : écouter, valider, creuser, répondre, vérifier. Cinq, négociation et closing : finaliser les conditions et conclure. Six, prise de congé et suivi : confirmer les engagements, remercier, planifier le suivi et mettre à jour le CRM. Court-circuiter une phase fragilise toute la vente. C'est la compétence centrale évaluée à l'épreuve E4.</desc>
+
+  <rect width="600" height="1220" fill="#ffffff"/>
+  <rect width="600" height="150" fill="#0e7490"/>
+  <text x="30" y="40" fill="#e0f2fe" font-size="16" font-weight="700" letter-spacing="1">BTS NDRC · VENTE</text>
+  <text x="30" y="88" fill="#ffffff" font-size="38" font-weight="800">L'entretien de vente</text>
+  <text x="30" y="124" fill="#e0f2fe" font-size="20">6 phases : chacune prépare la suivante</text>
+
+  <line x1="58" y1="200" x2="58" y2="790" stroke="#bae6fd" stroke-width="6" stroke-linecap="round"/>
+  <g font-size="17" fill="#2d3748">
+    <g transform="translate(30 176)">
+      <circle cx="28" cy="32" r="26" fill="#0e7490"/><text x="28" y="41" text-anchor="middle" font-size="23" font-weight="800" fill="#fff">1</text>
+      <text x="72" y="26" font-size="20" font-weight="800" fill="#1a1a2e">Prise de contact et accueil</text>
+      <text x="72" y="52">Créer un climat de confiance</text>
+      <text x="72" y="76" font-weight="700" fill="#0e7490">→ règle des 4 × 20 (ci-dessous)</text>
+    </g>
+    <g transform="translate(30 280)">
+      <circle cx="28" cy="32" r="26" fill="#0e7490"/><text x="28" y="41" text-anchor="middle" font-size="23" font-weight="800" fill="#fff">2</text>
+      <text x="72" y="26" font-size="20" font-weight="800" fill="#1a1a2e">Découverte des besoins</text>
+      <text x="72" y="52">Questionner, écouter, reformuler</text>
+      <text x="72" y="76" font-weight="700" fill="#0e7490">→ besoin réel et motivation SONCAS</text>
+    </g>
+    <g transform="translate(30 384)">
+      <circle cx="28" cy="32" r="26" fill="#0e7490"/><text x="28" y="41" text-anchor="middle" font-size="23" font-weight="800" fill="#fff">3</text>
+      <text x="72" y="26" font-size="20" font-weight="800" fill="#1a1a2e">Argumentation</text>
+      <text x="72" y="52">Présenter l'offre adaptée au besoin</text>
+      <text x="72" y="76" font-weight="700" fill="#0e7490">→ méthode CAP</text>
+    </g>
+    <g transform="translate(30 488)">
+      <circle cx="28" cy="32" r="26" fill="#0e7490"/><text x="28" y="41" text-anchor="middle" font-size="23" font-weight="800" fill="#fff">4</text>
+      <text x="72" y="26" font-size="20" font-weight="800" fill="#1a1a2e">Traitement des objections</text>
+      <text x="72" y="52">Une objection est un signal d'intérêt</text>
+      <text x="72" y="76" font-weight="700" fill="#0e7490">→ écouter, valider, creuser, répondre, vérifier</text>
+    </g>
+    <g transform="translate(30 592)">
+      <circle cx="28" cy="32" r="26" fill="#f47c20"/><text x="28" y="41" text-anchor="middle" font-size="23" font-weight="800" fill="#fff">5</text>
+      <text x="72" y="26" font-size="20" font-weight="800" fill="#1a1a2e">Négociation et closing</text>
+      <text x="72" y="52">Prix, délai, garanties, puis conclusion</text>
+      <text x="72" y="76" font-weight="700" fill="#0e7490">→ techniques de closing</text>
+    </g>
+    <g transform="translate(30 696)">
+      <circle cx="28" cy="32" r="26" fill="#1a7a4a"/><text x="28" y="41" text-anchor="middle" font-size="23" font-weight="800" fill="#fff">6</text>
+      <text x="72" y="26" font-size="20" font-weight="800" fill="#1a1a2e">Prise de congé et suivi</text>
+      <text x="72" y="52">Confirmer les engagements, remercier</text>
+      <text x="72" y="76" font-weight="700" fill="#0e7490">→ planifier le suivi, mettre à jour le CRM</text>
+    </g>
+  </g>
+
+  <!-- 4 x 20 -->
+  <text x="30" y="850" font-size="24" font-weight="800" fill="#1a1a2e">La règle des 4 × 20 à l'accueil</text>
+  <g text-anchor="middle">
+    <g transform="translate(30 868)"><rect width="126" height="104" rx="12" fill="#e0f2fe"/><text x="63" y="50" font-size="34" font-weight="800" fill="#0e7490">20</text><text x="63" y="80" font-size="17" font-weight="700" fill="#1a1a2e">secondes</text></g>
+    <g transform="translate(168 868)"><rect width="126" height="104" rx="12" fill="#e0f2fe"/><text x="63" y="50" font-size="34" font-weight="800" fill="#0e7490">20</text><text x="63" y="80" font-size="17" font-weight="700" fill="#1a1a2e">gestes</text></g>
+    <g transform="translate(306 868)"><rect width="126" height="104" rx="12" fill="#e0f2fe"/><text x="63" y="50" font-size="34" font-weight="800" fill="#0e7490">20</text><text x="63" y="80" font-size="17" font-weight="700" fill="#1a1a2e">mots</text></g>
+    <g transform="translate(444 868)"><rect width="126" height="104" rx="12" fill="#e0f2fe"/><text x="63" y="50" font-size="34" font-weight="800" fill="#0e7490">20</text><text x="63" y="80" font-size="17" font-weight="700" fill="#1a1a2e">centimètres</text></g>
+  </g>
+  <text x="300" y="1004" text-anchor="middle" font-size="17" fill="#6c757d">Les premiers instants font la première impression.</text>
+
+  <rect x="0" y="1040" width="600" height="180" fill="#1a1a2e"/>
+  <text x="30" y="1084" font-size="20" font-weight="800" fill="#7dd3fc">À l'épreuve E4</text>
+  <g font-size="18" fill="#e0f2fe">
+    <text x="30" y="1118">L'entretien structuré est la compétence centrale</text>
+    <text x="30" y="1142">évaluée. Sauter une phase fragilise toute la vente :</text>
+    <text x="30" y="1166">pas d'argument avant d'avoir découvert le besoin.</text>
+  </g>
+</svg>
