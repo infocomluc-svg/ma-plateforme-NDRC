@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1330" role="img" aria-labelledby="t d" font-family="Nunito, 'Segoe UI', Arial, sans-serif">
+  <title id="t">Segmenter le marché : critères BtoC et BtoB, grille de pertinence, typologie et persona</title>
+  <desc id="d">Segmenter, c'est regrouper les clients en ensembles aux caractéristiques communes. Critères BtoC : géographiques, comme la région ou la distance ; démographiques, comme l'âge ou le foyer ; socio-économiques, comme les revenus ou la profession ; psychographiques, comme les valeurs ou le mode de vie ; comportementaux, comme la fréquence, l'usage ou la fidélité. Critères BtoB : secteur d'activité ; taille, de la TPE au grand compte ; localisation ; organisation des achats ; volume et fréquence ; usage recherché ; contraintes comme le délai, la compatibilité ou la maintenance. Il faut combiner les critères : « 18-25 ans » seul ne suffit pas. Un bon segment répond à six questions : peut-on l'identifier ? estimer son potentiel ? ses membres ont-ils des besoins proches ? est-il différent des autres groupes ? est-il atteignable par des canaux adaptés ? l'entreprise peut-elle y répondre de façon réaliste ? La segmentation structure le marché ; la typologie décrit des profils récurrents, comme le pressé, le comparateur, le prudent, l'expert ou l'indécis ; le persona est un client type construit sur des informations réelles.</desc>
+
+  <rect width="600" height="1330" fill="#ffffff"/>
+  <rect width="600" height="150" fill="#7c3aed"/>
+  <text x="30" y="40" fill="#ede9fe" font-size="16" font-weight="700" letter-spacing="1">BTS NDRC · MARKETING</text>
+  <text x="30" y="88" fill="#ffffff" font-size="40" font-weight="800">Segmenter le marché</text>
+  <text x="30" y="124" fill="#ede9fe" font-size="20">Regrouper les clients qui se ressemblent</text>
+
+  <!-- BtoC / BtoB -->
+  <g font-size="16" fill="#2d3748">
+    <g transform="translate(30 176)">
+      <rect width="262" height="400" rx="12" fill="#f5f3ff"/>
+      <rect width="262" height="48" rx="12" fill="#7c3aed"/><rect y="30" width="262" height="18" fill="#7c3aed"/>
+      <text x="131" y="32" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">BtoC (particuliers)</text>
+      <text x="18" y="86" font-size="18" font-weight="800" fill="#1a1a2e">Géographiques</text><text x="18" y="108">région, distance</text>
+      <text x="18" y="148" font-size="18" font-weight="800" fill="#1a1a2e">Démographiques</text><text x="18" y="170">âge, foyer</text>
+      <text x="18" y="210" font-size="18" font-weight="800" fill="#1a1a2e">Socio-économiques</text><text x="18" y="232">revenus, profession</text>
+      <text x="18" y="272" font-size="18" font-weight="800" fill="#1a1a2e">Psychographiques</text><text x="18" y="294">valeurs, mode de vie</text>
+      <text x="18" y="334" font-size="18" font-weight="800" fill="#1a1a2e">Comportementaux</text><text x="18" y="356">fréquence, usage, fidélité,</text><text x="18" y="376">avantage recherché</text>
+    </g>
+    <g transform="translate(308 176)">
+      <rect width="262" height="400" rx="12" fill="#fff4e8"/>
+      <rect width="262" height="48" rx="12" fill="#f47c20"/><rect y="30" width="262" height="18" fill="#f47c20"/>
+      <text x="131" y="32" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">BtoB (entreprises)</text>
+      <text x="18" y="86" font-size="18" font-weight="800" fill="#1a1a2e">Secteur d'activité</text>
+      <text x="18" y="124" font-size="18" font-weight="800" fill="#1a1a2e">Taille</text><text x="18" y="146">TPE, PME, grand compte</text>
+      <text x="18" y="186" font-size="18" font-weight="800" fill="#1a1a2e">Localisation</text>
+      <text x="18" y="224" font-size="18" font-weight="800" fill="#1a1a2e">Organisation des achats</text>
+      <text x="18" y="262" font-size="18" font-weight="800" fill="#1a1a2e">Volume et fréquence</text>
+      <text x="18" y="300" font-size="18" font-weight="800" fill="#1a1a2e">Usage recherché</text>
+      <text x="18" y="338" font-size="18" font-weight="800" fill="#1a1a2e">Contraintes</text><text x="18" y="360">délai, compatibilité,</text><text x="18" y="380">maintenance</text>
+    </g>
+  </g>
+
+  <!-- Combiner -->
+  <text x="30" y="634" font-size="24" font-weight="800" fill="#1a1a2e">Combinez les critères</text>
+  <g font-size="18">
+    <rect x="30" y="652" width="540" height="56" rx="12" fill="#fff1f1"/>
+    <text x="52" y="688" font-size="22" font-weight="800" fill="#e45656">✕</text>
+    <text x="84" y="687" fill="#2d3748">« 18-25 ans » seul : trop vague</text>
+    <rect x="30" y="718" width="540" height="80" rx="12" fill="#e8f7ef"/>
+    <text x="52" y="766" font-size="22" font-weight="800" fill="#1a7a4a">✓</text>
+    <text x="84" y="750" fill="#2d3748">Âge + mode de vie + usage, relié à</text>
+    <text x="84" y="776" fill="#2d3748">un <tspan font-weight="800">besoin identifiable</tspan> et <tspan font-weight="800">atteignable</tspan></text>
+  </g>
+
+  <!-- Grille -->
+  <text x="30" y="856" font-size="24" font-weight="800" fill="#1a1a2e">Un bon segment : 6 questions</text>
+  <g font-size="18" fill="#2d3748">
+    <g transform="translate(30 874)"><rect width="26" height="26" rx="6" fill="#7c3aed"/><path d="M6 13 l5 5 l9 -10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="20">Peut-on l'identifier ?</text></g>
+    <g transform="translate(30 912)"><rect width="26" height="26" rx="6" fill="#7c3aed"/><path d="M6 13 l5 5 l9 -10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="20">Peut-on estimer son potentiel ?</text></g>
+    <g transform="translate(30 950)"><rect width="26" height="26" rx="6" fill="#7c3aed"/><path d="M6 13 l5 5 l9 -10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="20">Des besoins proches à l'intérieur ?</text></g>
+    <g transform="translate(30 988)"><rect width="26" height="26" rx="6" fill="#7c3aed"/><path d="M6 13 l5 5 l9 -10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="20">Différent des autres groupes ?</text></g>
+    <g transform="translate(30 1026)"><rect width="26" height="26" rx="6" fill="#7c3aed"/><path d="M6 13 l5 5 l9 -10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="20">Atteignable par des canaux adaptés ?</text></g>
+    <g transform="translate(30 1064)"><rect width="26" height="26" rx="6" fill="#7c3aed"/><path d="M6 13 l5 5 l9 -10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="20">L'entreprise peut-elle y répondre ?</text></g>
+  </g>
+
+  <!-- Segmentation, typologie, persona -->
+  <rect x="0" y="1118" width="600" height="212" fill="#1a1a2e"/>
+  <g font-size="17" fill="#ede9fe">
+    <text x="30" y="1156"><tspan font-weight="800" fill="#c4b5fd">Segmentation</tspan> : structure le marché pour choisir.</text>
+    <text x="30" y="1194"><tspan font-weight="800" fill="#c4b5fd">Typologie</tspan> : des profils récurrents pour adapter</text>
+    <text x="30" y="1216">la relation : pressé, comparateur, prudent, expert…</text>
+    <text x="30" y="1254"><tspan font-weight="800" fill="#c4b5fd">Persona</tspan> : un client type fondé sur des</text>
+    <text x="30" y="1276">informations réelles. La découverte reste</text>
+    <text x="30" y="1298">nécessaire : un profil n'est pas une étiquette.</text>
+  </g>
+</svg>

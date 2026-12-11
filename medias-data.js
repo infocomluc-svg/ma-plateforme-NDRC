@@ -114,6 +114,50 @@ window.MEDIAS_NDRC = [
     src: "infographies/negociation-prix-closing.svg",
     alt: "La marge de manœuvre est l'espace entre le prix initial proposé et le prix plancher, défini en amont avec la direction commerciale. Descendre sous le plancher sans autorisation est une faute professionnelle. Trois règles : jamais de concession sans contrepartie, par exemple un volume, une durée, un paiement comptant ou une référence ; défendre la valeur avant le prix ; raisonner en coût total sur la durée. Quatre techniques de closing : la reformulation positive ; l'alternative ; l'urgence réelle, qui doit être vraie ; la concession finale, un geste symbolique comme la livraison offerte.",
     retenir: "Chaque remise s'échange contre un engagement du client, jamais sous le prix plancher."
+  },
+  {
+    id: "marketing-segmentation",
+    type: "infographie",
+    titre: "Segmenter le marché",
+    notions: ["marketing.segmentation", "marketing.typologie"],
+    module: "Marketing",
+    bloc: "Bloc 1 · Marketing stratégique",
+    src: "infographies/marketing-segmentation.svg",
+    alt: "Segmenter, c'est regrouper les clients en ensembles aux caractéristiques communes. Critères BtoC : géographiques ; démographiques ; socio-économiques ; psychographiques ; comportementaux, comme la fréquence, l'usage ou la fidélité. Critères BtoB : secteur d'activité ; taille ; localisation ; organisation des achats ; volume et fréquence ; usage recherché ; contraintes comme le délai, la compatibilité ou la maintenance. Il faut combiner les critères : « 18-25 ans » seul ne suffit pas. Un bon segment répond à six questions : identifiable, potentiel estimable, besoins proches à l'intérieur, différent des autres groupes, atteignable par des canaux adaptés, réponse réaliste de l'entreprise. La typologie décrit des profils récurrents ; le persona est un client type construit sur des informations réelles.",
+    retenir: "Un segment n'a de valeur que s'il combine plusieurs critères et reste atteignable."
+  },
+  {
+    id: "marketing-ciblage",
+    type: "infographie",
+    titre: "Le ciblage : choisir les segments à servir",
+    notions: ["marketing.ciblage"],
+    module: "Marketing",
+    bloc: "Bloc 1 · Marketing stratégique",
+    src: "infographies/marketing-ciblage.svg",
+    alt: "Segmenter, c'est identifier les groupes ; cibler, c'est décider lesquels servir. Sept critères de choix : potentiel, dynamique, rentabilité, accessibilité, concurrence, adéquation avec les moyens, fidélisation. Quatre stratégies : indifférenciée, une réponse commune au marché ; différenciée, une offre adaptée à plusieurs segments, comme Decathlon et ses marques expertes ; concentrée, les ressources sur un segment précis ; individualisée, une réponse construite pour un client ou un compte. En prospection, le potentiel ne suffit pas : on tient compte des chances de réussite et des ressources nécessaires.",
+    retenir: "Segmenter, c'est observer ; cibler, c'est choisir, en pesant le potentiel, l'accessibilité et vos moyens."
+  },
+  {
+    id: "marketing-positionnement",
+    type: "infographie",
+    titre: "Le positionnement : formuler, vérifier, cartographier",
+    notions: ["marketing.positionnement"],
+    module: "Marketing",
+    bloc: "Bloc 1 · Marketing stratégique",
+    src: "infographies/marketing-positionnement.svg",
+    alt: "Le positionnement est la place que l'entreprise veut donner à son offre dans l'esprit de la cible, par rapport aux concurrents. Formule : « Pour telle cible, notre offre permet tel bénéfice principal, grâce à telle preuve ». Cinq qualités : clair, pertinent, distinctif, crédible, cohérent. Le positionnement voulu, c'est ce que l'entreprise communique ; l'image perçue, c'est ce que les clients retiennent, à mesurer auprès d'eux. La carte perceptuelle place les offres sur deux axes importants pour la cible, comme le prix perçu et la technicité ; un espace vide n'est pas forcément une opportunité. Trois niveaux : enseigne, marque spécialisée, produit.",
+    retenir: "Un positionnement se formule en une phrase : cible, bénéfice, preuve. Puis on vérifie ce que les clients en perçoivent."
+  },
+  {
+    id: "negociation-litiges",
+    type: "infographie",
+    titre: "Traiter un litige client en 6 étapes",
+    notions: ["negociation.litiges"],
+    module: "Négociation",
+    bloc: "Bloc 1 · Relation client durable",
+    src: "infographies/negociation-litiges.svg",
+    alt: "Bien géré, un litige peut renforcer la confiance du client. Six étapes : écouter avec empathie, sans interrompre ; reconnaître le problème, sans le minimiser ni rejeter la responsabilité ; reformuler pour vérifier la compréhension ; enquêter sur les causes réelles en interne ; proposer une solution avec un engagement de délai clair ; suivre et clôturer, en vérifiant la satisfaction et en traçant le litige dans le CRM. Bonnes pratiques : ne jamais promettre ce que l'on ne peut pas tenir ; tout documenter dans le CRM ; proposer un geste commercial proportionné sans en faire un précédent ; utiliser le litige comme donnée de veille.",
+    retenir: "On reconnaît le problème avant de le résoudre, et on ne promet qu'un délai que l'on peut tenir."
   }
 ];
 
@@ -136,5 +180,13 @@ window.MEDIAS_NDRC_ERREURS = {
   "cas-n-1": "negociation.soncas",
   "cas-n-2": "negociation.cap",
   "cas-n-3": "negociation.objections",
-  "cas-n-4": "negociation.closing"
+  "cas-n-4": "negociation.closing",
+  "cas-n-5": "negociation.litiges",
+  "cas-m-1": "marketing.segmentation",
+  "quiz-segmentation": "marketing.segmentation",
+  "quiz-typologie": "marketing.segmentation",
+  "quiz-ciblage": "marketing.ciblage",
+  "quiz-positionnement": "marketing.positionnement",
+  "exercice-o1": "marketing.positionnement",
+  "exercice-o3": "marketing.ciblage"
 };

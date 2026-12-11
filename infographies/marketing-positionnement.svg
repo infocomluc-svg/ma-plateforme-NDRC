@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1310" role="img" aria-labelledby="t d" font-family="Nunito, 'Segoe UI', Arial, sans-serif">
+  <title id="t">Le positionnement : formuler, vérifier, cartographier</title>
+  <desc id="d">Le positionnement est la place que l'entreprise veut donner à son offre dans l'esprit de la cible, par rapport aux concurrents. Pour le formuler : « Pour telle cible, notre offre permet tel bénéfice principal, grâce à telle preuve ». Un bon positionnement est clair, pertinent, distinctif, crédible et cohérent. Le positionnement voulu, c'est la communication officielle ; l'image perçue, c'est ce que les clients retiennent, et elle se mesure auprès d'eux. La carte perceptuelle place les offres sur deux axes importants pour la cible, par exemple le prix perçu et la technicité. Un espace vide sur la carte n'est pas forcément une opportunité. Le positionnement se travaille à trois niveaux : enseigne, marque spécialisée, produit.</desc>
+
+  <rect width="600" height="1310" fill="#ffffff"/>
+  <rect width="600" height="150" fill="#7c3aed"/>
+  <text x="30" y="40" fill="#ede9fe" font-size="16" font-weight="700" letter-spacing="1">BTS NDRC · MARKETING</text>
+  <text x="30" y="88" fill="#ffffff" font-size="40" font-weight="800">Le positionnement</text>
+  <text x="30" y="124" fill="#ede9fe" font-size="20">La place de l'offre dans l'esprit de la cible</text>
+
+  <!-- Formule -->
+  <text x="30" y="194" font-size="24" font-weight="800" fill="#1a1a2e">La formule</text>
+  <rect x="30" y="212" width="540" height="140" rx="14" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2"/>
+  <g font-size="21" fill="#1a1a2e">
+    <text x="54" y="254">« Pour <tspan font-weight="800" fill="#7c3aed">[cible]</tspan>, notre <tspan font-weight="800" fill="#7c3aed">[offre]</tspan></text>
+    <text x="54" y="290">permet <tspan font-weight="800" fill="#f47c20">[bénéfice principal]</tspan>,</text>
+    <text x="54" y="326">grâce à <tspan font-weight="800" fill="#1a7a4a">[preuve]</tspan>. »</text>
+  </g>
+
+  <!-- 5 qualités -->
+  <text x="30" y="406" font-size="24" font-weight="800" fill="#1a1a2e">5 qualités</text>
+  <g font-size="17" font-weight="700" fill="#4c1d95" text-anchor="middle">
+    <rect x="30" y="424" width="96" height="40" rx="20" fill="#ede9fe"/><text x="78" y="450">Clair</text>
+    <rect x="136" y="424" width="122" height="40" rx="20" fill="#ede9fe"/><text x="197" y="450">Pertinent</text>
+    <rect x="268" y="424" width="126" height="40" rx="20" fill="#ede9fe"/><text x="331" y="450">Distinctif</text>
+    <rect x="404" y="424" width="112" height="40" rx="20" fill="#ede9fe"/><text x="460" y="450">Crédible</text>
+    <rect x="30" y="474" width="118" height="40" rx="20" fill="#ede9fe"/><text x="89" y="500">Cohérent</text>
+  </g>
+
+  <!-- Voulu / perçu -->
+  <g font-size="17" fill="#2d3748">
+    <rect x="30" y="544" width="250" height="132" rx="12" fill="#f5f3ff"/>
+    <text x="48" y="578" font-size="19" font-weight="800" fill="#7c3aed">Positionnement voulu</text>
+    <text x="48" y="608">Ce que l'entreprise</text>
+    <text x="48" y="630">communique</text>
+    <text x="300" y="618" text-anchor="middle" font-size="34" font-weight="800" fill="#f47c20">≠</text>
+    <rect x="320" y="544" width="250" height="132" rx="12" fill="#fff4e8"/>
+    <text x="338" y="578" font-size="19" font-weight="800" fill="#b5410b">Image perçue</text>
+    <text x="338" y="608">Ce que les clients</text>
+    <text x="338" y="630">retiennent : à mesurer</text>
+    <text x="338" y="652">auprès d'eux</text>
+  </g>
+
+  <!-- Carte perceptuelle -->
+  <text x="30" y="730" font-size="24" font-weight="800" fill="#1a1a2e">La carte perceptuelle</text>
+  <g font-size="15" fill="#6c757d">
+    <rect x="30" y="748" width="540" height="372" rx="12" fill="#fafafa"/>
+    <line x1="300" y1="772" x2="300" y2="1092" stroke="#c9ced6" stroke-width="2"/>
+    <line x1="58" y1="932" x2="542" y2="932" stroke="#c9ced6" stroke-width="2"/>
+    <text x="300" y="766" text-anchor="middle" font-weight="700" fill="#2d3748">Prix perçu élevé</text>
+    <text x="300" y="1110" text-anchor="middle" font-weight="700" fill="#2d3748">Prix perçu bas</text>
+    <text x="64" y="924" font-weight="700" fill="#2d3748">Technicité −</text>
+    <text x="536" y="924" text-anchor="end" font-weight="700" fill="#2d3748">Technicité +</text>
+    <circle cx="430" cy="830" r="16" fill="#a78bfa"/><text x="430" y="868" text-anchor="middle">Concurrent A</text>
+    <circle cx="170" cy="1010" r="16" fill="#a78bfa"/><text x="170" y="1048" text-anchor="middle">Concurrent B</text>
+    <circle cx="210" cy="840" r="16" fill="#a78bfa"/><text x="210" y="878" text-anchor="middle">Concurrent C</text>
+    <circle cx="440" cy="1000" r="20" fill="#f47c20"/><text x="440" y="1006" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Nous</text>
+  </g>
+  <rect x="30" y="1138" width="540" height="104" rx="12" fill="#fff1f1"/>
+  <g font-size="17" fill="#2d3748">
+    <text x="50" y="1170"><tspan font-weight="800" fill="#b42318">Attention</tspan> : choisissez deux axes importants</text>
+    <text x="50" y="1196">pour la cible. Un espace vide sur la carte</text>
+    <text x="50" y="1222">n'est pas forcément une opportunité.</text>
+  </g>
+  <text x="300" y="1280" text-anchor="middle" font-size="17" fill="#6c757d">3 niveaux : enseigne · marque spécialisée · produit</text>
+</svg>

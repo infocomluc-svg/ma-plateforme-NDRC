@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1160" role="img" aria-labelledby="t d" font-family="Nunito, 'Segoe UI', Arial, sans-serif">
+  <title id="t">Traiter un litige client en 6 étapes</title>
+  <desc id="d">Bien géré, un litige peut renforcer la confiance du client. Six étapes. Un, écoute active et empathie : laisser le client exprimer son mécontentement sans l'interrompre. Deux, reconnaître le problème : ne pas minimiser ni rejeter la responsabilité. Trois, reformuler : vérifier la bonne compréhension du problème. Quatre, enquêter : rechercher les causes réelles en interne. Cinq, proposer une solution avec un engagement de délai clair. Six, suivre et clôturer : vérifier la satisfaction après résolution et tracer le litige dans le CRM. Bonnes pratiques : ne jamais promettre ce que l'on ne peut pas tenir ; documenter chaque litige dans le CRM ; proposer un geste commercial proportionné sans en faire un précédent ; utiliser les litiges comme données de veille.</desc>
+
+  <rect width="600" height="1160" fill="#ffffff"/>
+  <rect width="600" height="150" fill="#c2410c"/>
+  <text x="30" y="40" fill="#fff3e8" font-size="16" font-weight="700" letter-spacing="1">BTS NDRC · NÉGOCIATION</text>
+  <text x="30" y="88" fill="#ffffff" font-size="38" font-weight="800">Traiter un litige client</text>
+  <text x="30" y="124" fill="#fff3e8" font-size="20">Bien géré, il renforce la confiance</text>
+
+  <line x1="58" y1="210" x2="58" y2="700" stroke="#ffd2ad" stroke-width="6" stroke-linecap="round"/>
+  <g font-size="17" fill="#2d3748">
+    <g transform="translate(30 176)">
+      <circle cx="28" cy="30" r="24" fill="#c2410c"/><text x="28" y="38" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">1</text>
+      <text x="70" y="26" font-size="20" font-weight="800" fill="#1a1a2e">Écouter avec empathie</text>
+      <text x="70" y="52">Laisser le client s'exprimer sans l'interrompre</text>
+    </g>
+    <g transform="translate(30 264)">
+      <circle cx="28" cy="30" r="24" fill="#c2410c"/><text x="28" y="38" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">2</text>
+      <text x="70" y="26" font-size="20" font-weight="800" fill="#1a1a2e">Reconnaître le problème</text>
+      <text x="70" y="52">Ne pas minimiser, ne pas rejeter la responsabilité</text>
+    </g>
+    <g transform="translate(30 352)">
+      <circle cx="28" cy="30" r="24" fill="#c2410c"/><text x="28" y="38" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">3</text>
+      <text x="70" y="26" font-size="20" font-weight="800" fill="#1a1a2e">Reformuler</text>
+      <text x="70" y="52">Vérifier la bonne compréhension du problème</text>
+    </g>
+    <g transform="translate(30 440)">
+      <circle cx="28" cy="30" r="24" fill="#c2410c"/><text x="28" y="38" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">4</text>
+      <text x="70" y="26" font-size="20" font-weight="800" fill="#1a1a2e">Enquêter</text>
+      <text x="70" y="52">Rechercher les causes réelles en interne</text>
+    </g>
+    <g transform="translate(30 528)">
+      <circle cx="28" cy="30" r="24" fill="#f47c20"/><text x="28" y="38" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">5</text>
+      <text x="70" y="26" font-size="20" font-weight="800" fill="#1a1a2e">Proposer une solution</text>
+      <text x="70" y="52">Avec un <tspan font-weight="800">engagement de délai clair</tspan></text>
+    </g>
+    <g transform="translate(30 616)">
+      <circle cx="28" cy="30" r="24" fill="#1a7a4a"/><text x="28" y="38" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">6</text>
+      <text x="70" y="26" font-size="20" font-weight="800" fill="#1a1a2e">Suivre et clôturer</text>
+      <text x="70" y="52">Vérifier la satisfaction, tracer dans le CRM</text>
+    </g>
+  </g>
+
+  <rect x="0" y="726" width="600" height="434" fill="#1a1a2e"/>
+  <text x="30" y="772" font-size="24" font-weight="800" fill="#ffffff">Bonnes pratiques</text>
+  <g font-size="17" fill="#fff3e8">
+    <g transform="translate(30 792)">
+      <rect width="540" height="76" rx="12" fill="#2a2f4a"/>
+      <text x="20" y="32" font-size="19" font-weight="800" fill="#ffa955">Ne jamais promettre</text>
+      <text x="20" y="58">ce que l'on ne peut pas tenir</text>
+    </g>
+    <g transform="translate(30 878)">
+      <rect width="540" height="76" rx="12" fill="#2a2f4a"/>
+      <text x="20" y="32" font-size="19" font-weight="800" fill="#ffa955">Tout documenter dans le CRM</text>
+      <text x="20" y="58">Traçabilité et apprentissage collectif</text>
+    </g>
+    <g transform="translate(30 964)">
+      <rect width="540" height="76" rx="12" fill="#2a2f4a"/>
+      <text x="20" y="32" font-size="19" font-weight="800" fill="#ffa955">Un geste commercial proportionné</text>
+      <text x="20" y="58">sans en faire systématiquement un précédent</text>
+    </g>
+    <g transform="translate(30 1050)">
+      <rect width="540" height="76" rx="12" fill="#2a2f4a"/>
+      <text x="20" y="32" font-size="19" font-weight="800" fill="#ffa955">Le litige est une donnée de veille</text>
+      <text x="20" y="58">Un signal pour améliorer le produit ou le process</text>
+    </g>
+  </g>
+</svg>
