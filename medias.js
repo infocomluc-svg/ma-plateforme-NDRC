@@ -35,7 +35,7 @@
     ".media-ndrc-pli[open]>summary{background:#f47c20}",
     ".media-ndrc-pli .media-ndrc{margin:.7rem 0 0}",
     // Sur téléphone : le média prend toute la largeur de l'écran pour rester lisible
-    "@media (max-width:600px){[data-medias] .media-ndrc{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);border-radius:0;border-left:0;border-right:0}.media-ndrc-pli .media-ndrc__corps{padding:.4rem}.media-ndrc__corps{padding:0}.media-ndrc__corps img{border-radius:0;max-width:none}}"
+    "@media (max-width:600px){[data-medias] .media-ndrc{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);border-radius:0;border-left:0;border-right:0}.media-ndrc-pli .media-ndrc{margin-left:-.9rem;margin-right:-.9rem}.media-ndrc-pli .media-ndrc__corps{padding:0}.media-ndrc__corps{padding:0}.media-ndrc__corps img{border-radius:0;max-width:none}}"
   ].join("");
 
   function corps(m) {

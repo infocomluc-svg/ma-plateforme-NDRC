@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1000" role="img" aria-labelledby="t d" font-family="Nunito, 'Segoe UI', Arial, sans-serif">
+  <title id="t">La méthode SONCAS : identifier les motivations d'achat</title>
+  <desc id="d">Six motivations d'achat. Sécurité : le client craint le risque et cherche des garanties ; arguments : SAV, certifications, retours clients. Orgueil : il valorise son statut et son image ; arguments : édition limitée, haut de gamme. Nouveauté : il aime les innovations et les tendances ; arguments : innovation, technologie, avant-garde. Confort : il cherche la praticité et évite l'effort ; arguments : simplicité d'utilisation, gain de temps. Argent : il est sensible au prix et compare les offres ; arguments : retour sur investissement, économies, rapport qualité-prix. Sympathie : il achète par affinité et confiance ; arguments : relation personnalisée, écoute. Un client combine souvent plusieurs motivations : repérez la dominante, puis argumentez avec la méthode CAP.</desc>
+
+  <rect width="600" height="1000" fill="#ffffff"/>
+  <rect width="600" height="150" fill="#c2410c"/>
+  <text x="30" y="40" fill="#fff3e8" font-size="16" font-weight="700" letter-spacing="1">BTS NDRC · NÉGOCIATION</text>
+  <text x="30" y="88" fill="#ffffff" font-size="40" font-weight="800">La méthode SONCAS</text>
+  <text x="30" y="124" fill="#fff3e8" font-size="20">6 motivations d'achat pour adapter son discours</text>
+
+  <text x="110" y="186" font-size="16" fill="#6c757d">Le client…</text>
+  <text x="110" y="206" font-size="16" fill="#c2410c" font-weight="700">→ vos arguments</text>
+
+  <g font-size="17" fill="#2d3748">
+    <g transform="translate(30 220)">
+      <rect width="540" height="100" rx="12" fill="#fff3e8"/>
+      <circle cx="44" cy="50" r="28" fill="#c2410c"/><text x="44" y="61" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">S</text>
+      <text x="90" y="32" font-size="21" font-weight="800" fill="#1a1a2e">Sécurité</text>
+      <text x="90" y="59">Craint le risque, cherche des garanties</text>
+      <text x="90" y="85" font-weight="700" fill="#c2410c">→ SAV, certifications, retours clients</text>
+    </g>
+    <g transform="translate(30 330)">
+      <rect width="540" height="100" rx="12" fill="#fff3e8"/>
+      <circle cx="44" cy="50" r="28" fill="#c2410c"/><text x="44" y="61" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">O</text>
+      <text x="90" y="32" font-size="21" font-weight="800" fill="#1a1a2e">Orgueil</text>
+      <text x="90" y="59">Valorise son statut, son image</text>
+      <text x="90" y="85" font-weight="700" fill="#c2410c">→ Édition limitée, haut de gamme</text>
+    </g>
+    <g transform="translate(30 440)">
+      <rect width="540" height="100" rx="12" fill="#fff3e8"/>
+      <circle cx="44" cy="50" r="28" fill="#c2410c"/><text x="44" y="61" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">N</text>
+      <text x="90" y="32" font-size="21" font-weight="800" fill="#1a1a2e">Nouveauté</text>
+      <text x="90" y="59">Aime les innovations, les tendances</text>
+      <text x="90" y="85" font-weight="700" fill="#c2410c">→ Innovation, technologie, avant-garde</text>
+    </g>
+    <g transform="translate(30 550)">
+      <rect width="540" height="100" rx="12" fill="#fff3e8"/>
+      <circle cx="44" cy="50" r="28" fill="#c2410c"/><text x="44" y="61" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">C</text>
+      <text x="90" y="32" font-size="21" font-weight="800" fill="#1a1a2e">Confort</text>
+      <text x="90" y="59">Cherche la praticité, évite l'effort</text>
+      <text x="90" y="85" font-weight="700" fill="#c2410c">→ Simplicité d'utilisation, gain de temps</text>
+    </g>
+    <g transform="translate(30 660)">
+      <rect width="540" height="100" rx="12" fill="#fff3e8"/>
+      <circle cx="44" cy="50" r="28" fill="#c2410c"/><text x="44" y="61" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">A</text>
+      <text x="90" y="32" font-size="21" font-weight="800" fill="#1a1a2e">Argent</text>
+      <text x="90" y="59">Sensible au prix, compare les offres</text>
+      <text x="90" y="85" font-weight="700" fill="#c2410c">→ ROI, économies, rapport qualité/prix</text>
+    </g>
+    <g transform="translate(30 770)">
+      <rect width="540" height="100" rx="12" fill="#fff3e8"/>
+      <circle cx="44" cy="50" r="28" fill="#c2410c"/><text x="44" y="61" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">S</text>
+      <text x="90" y="32" font-size="21" font-weight="800" fill="#1a1a2e">Sympathie</text>
+      <text x="90" y="59">Achète par affinité et confiance</text>
+      <text x="90" y="85" font-weight="700" fill="#c2410c">→ Relation personnalisée, écoute</text>
+    </g>
+  </g>
+
+  <rect x="0" y="894" width="600" height="106" fill="#1a1a2e"/>
+  <text x="30" y="930" font-size="19" font-weight="800" fill="#ffa955">Un client combine souvent plusieurs motivations.</text>
+  <text x="30" y="958" font-size="18" fill="#fff3e8">Repérez la dominante dans ses mots,</text>
+  <text x="30" y="982" font-size="18" fill="#fff3e8">puis argumentez avec la méthode CAP.</text>
+</svg>

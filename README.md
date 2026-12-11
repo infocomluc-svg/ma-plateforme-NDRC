@@ -14,5 +14,5 @@ PLATEFORME DE FORMATION ET TRAVAUX PRATIQUES BLOC 1 NDRC
 9. `fiche-base.css` : mise en page commune des nouvelles pages de cours.
 10. `recherche-stage.html` : outil autonome de recherche de stage par code APE (API Recherche d'entreprises de l'État), avec liste de prospection, statuts, téléphone et export Excel ou CSV.
 11. `medias-data.js` et `medias.js` : catalogue et affichage des médias ciblés (infographies, vidéos Tubes, capsules audio). Un média s'affiche dans toute page qui contient `<div data-medias="notion"></div>` et charge ces deux scripts.
-12. `infographies/` : infographies SVG (fiche Prospection : méthode RFM, entonnoir de prospection et indicateurs ; fiche Marketing et cours de marketing stratégique : démarche en 7 étapes, PESTEL, SWOT).
+12. `infographies/` : infographies SVG (fiche Prospection : méthode RFM, entonnoir de prospection et indicateurs ; fiche Marketing et cours de marketing stratégique : démarche en 7 étapes, PESTEL, SWOT ; fiche Négociation : SONCAS, CAP, traitement des objections, prix et closing).
 13. Infographies après une erreur : `MEDIAS_NDRC_ERREURS` (dans `medias-data.js`) indique quelle infographie proposer quand l'étudiant se trompe dans le quiz marketing, le classement SWOT, l'exercice rédigé PESTEL ou le cas pratique Prospection.

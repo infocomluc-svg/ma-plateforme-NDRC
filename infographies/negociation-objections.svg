@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1300" role="img" aria-labelledby="t d" font-family="Nunito, 'Segoe UI', Arial, sans-serif">
+  <title id="t">Traiter une objection : la méthode en 5 étapes</title>
+  <desc id="d">Une objection est un signal d'intérêt déguisé : ne jamais la contester frontalement. Cinq étapes. Un, écouter sans interrompre, pour montrer que l'objection est prise au sérieux. Deux, valider et reformuler : « Je comprends que le prix soit un critère important pour vous ». Trois, creuser l'objection : « Qu'est-ce qui vous paraît trop cher exactement ? Comparé à quoi ? ». Quatre, répondre avec un argument CAP adapté à la motivation SONCAS. Cinq, vérifier la levée de l'objection : « Est-ce que cette précision répond à votre question ? ». Objections fréquentes. C'est trop cher : recadrer sur la valeur et le retour sur investissement, comparer le coût total, concéder seulement avec une contrepartie. J'ai un fournisseur : valoriser sans dénigrer, proposer un test ou une démonstration. Je vais réfléchir : identifier le frein réel, créer une légère urgence réelle. Ce n'est pas le bon moment : sonder le calendrier, planifier un rendez-vous de suivi.</desc>
+
+  <rect width="600" height="1300" fill="#ffffff"/>
+  <rect width="600" height="150" fill="#c2410c"/>
+  <text x="30" y="40" fill="#fff3e8" font-size="16" font-weight="700" letter-spacing="1">BTS NDRC · NÉGOCIATION</text>
+  <text x="30" y="88" fill="#ffffff" font-size="38" font-weight="800">Traiter une objection</text>
+  <text x="30" y="124" fill="#fff3e8" font-size="20">Un signal d'intérêt déguisé : ne jamais contester</text>
+
+  <text x="30" y="194" font-size="24" font-weight="800" fill="#1a1a2e">La méthode en 5 étapes</text>
+  <line x1="58" y1="240" x2="58" y2="660" stroke="#ffd2ad" stroke-width="6" stroke-linecap="round"/>
+
+  <g font-size="17" fill="#2d3748">
+    <g transform="translate(30 212)">
+      <circle cx="28" cy="30" r="24" fill="#c2410c"/><text x="28" y="38" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">1</text>
+      <text x="70" y="26" font-size="20" font-weight="800" fill="#1a1a2e">Écouter sans interrompre</text>
+      <text x="70" y="52">Montrer que l'objection est prise au sérieux</text>
+    </g>
+    <g transform="translate(30 300)">
+      <circle cx="28" cy="30" r="24" fill="#c2410c"/><text x="28" y="38" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">2</text>
+      <text x="70" y="26" font-size="20" font-weight="800" fill="#1a1a2e">Valider et reformuler</text>
+      <text x="70" y="52" font-style="italic">« Je comprends que le prix soit un critère</text>
+      <text x="70" y="74" font-style="italic">important pour vous… »</text>
+    </g>
+    <g transform="translate(30 410)">
+      <circle cx="28" cy="30" r="24" fill="#c2410c"/><text x="28" y="38" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">3</text>
+      <text x="70" y="26" font-size="20" font-weight="800" fill="#1a1a2e">Creuser l'objection</text>
+      <text x="70" y="52" font-style="italic">« Qu'est-ce qui vous paraît trop cher ?</text>
+      <text x="70" y="74" font-style="italic">Comparé à quoi ? »</text>
+    </g>
+    <g transform="translate(30 520)">
+      <circle cx="28" cy="30" r="24" fill="#f47c20"/><text x="28" y="38" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">4</text>
+      <text x="70" y="26" font-size="20" font-weight="800" fill="#1a1a2e">Répondre</text>
+      <text x="70" y="52">Un argument <tspan font-weight="800">CAP</tspan> adapté à la motivation <tspan font-weight="800">SONCAS</tspan></text>
+    </g>
+    <g transform="translate(30 608)">
+      <circle cx="28" cy="30" r="24" fill="#1a7a4a"/><text x="28" y="38" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">5</text>
+      <text x="70" y="26" font-size="20" font-weight="800" fill="#1a1a2e">Vérifier la levée de l'objection</text>
+      <text x="70" y="52" font-style="italic">« Est-ce que cette précision répond</text>
+      <text x="70" y="74" font-style="italic">à votre question ? »</text>
+    </g>
+  </g>
+
+  <text x="30" y="752" font-size="24" font-weight="800" fill="#1a1a2e">4 objections fréquentes</text>
+  <g font-size="17" fill="#2d3748">
+    <g transform="translate(30 770)">
+      <rect width="540" height="104" rx="12" fill="#fff3e8"/>
+      <text x="20" y="34" font-size="20" font-weight="800" fill="#c2410c">« C'est trop cher »</text>
+      <text x="20" y="62">Recadrer sur la valeur, le ROI et le coût total ;</text>
+      <text x="20" y="86">ne concéder qu'avec une contrepartie</text>
+    </g>
+    <g transform="translate(30 884)">
+      <rect width="540" height="104" rx="12" fill="#fff3e8"/>
+      <text x="20" y="34" font-size="20" font-weight="800" fill="#c2410c">« J'ai déjà un fournisseur »</text>
+      <text x="20" y="62">Valoriser sans dénigrer, chercher ce qui peut</text>
+      <text x="20" y="86">être amélioré, proposer un test</text>
+    </g>
+    <g transform="translate(30 998)">
+      <rect width="540" height="104" rx="12" fill="#fff3e8"/>
+      <text x="20" y="34" font-size="20" font-weight="800" fill="#c2410c">« Je vais réfléchir »</text>
+      <text x="20" y="62">Identifier le frein réel, reformuler les bénéfices,</text>
+      <text x="20" y="86">créer une légère urgence réelle (stock, délai)</text>
+    </g>
+    <g transform="translate(30 1112)">
+      <rect width="540" height="104" rx="12" fill="#fff3e8"/>
+      <text x="20" y="34" font-size="20" font-weight="800" fill="#c2410c">« Ce n'est pas le bon moment »</text>
+      <text x="20" y="62">Sonder le calendrier idéal, planifier un</text>
+      <text x="20" y="86">rendez-vous de suivi, laisser une documentation</text>
+    </g>
+  </g>
+  <text x="300" y="1252" text-anchor="middle" font-size="16" fill="#6c757d">Une objection révèle un doute, une crainte</text>
+  <text x="300" y="1274" text-anchor="middle" font-size="16" fill="#6c757d">ou un manque d'information.</text>
+</svg>

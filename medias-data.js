@@ -70,6 +70,50 @@ window.MEDIAS_NDRC = [
     src: "infographies/marketing-swot.svg",
     alt: "Pour classer une information, deux questions. Décrit-elle l'entreprise, donc l'interne, ou son environnement, donc l'externe ? Son effet sur l'objectif est-il favorable ou défavorable ? Interne et favorable : forces, par exemple des vendeurs qui maîtrisent une solution technique. Interne et défavorable : faiblesses, par exemple un fichier clients plein de coordonnées erronées. Externe et favorable : opportunités, par exemple un nouveau groupe de clients au besoin compatible avec l'offre. Externe et défavorable : menaces, par exemple un concurrent qui propose une solution plus simple. Croisements : forces et opportunités, comment utiliser nos atouts pour saisir la possibilité ; faiblesses et opportunités, que faut-il améliorer pour la saisir ; forces et menaces, quels atouts peuvent nous protéger ; faiblesses et menaces, quels risques traiter en priorité. Piège : une hausse des ventes est un résultat de l'entreprise, pas une opportunité externe.",
     retenir: "Interne ou externe d'abord, favorable ou défavorable ensuite : puis on croise pour en tirer des décisions."
+  },
+  {
+    id: "negociation-soncas",
+    type: "infographie",
+    titre: "La méthode SONCAS : 6 motivations d'achat",
+    notions: ["negociation.soncas"],
+    module: "Négociation",
+    bloc: "Bloc 1 · Compétence 2 · Négocier",
+    src: "infographies/negociation-soncas.svg",
+    alt: "Six motivations d'achat. Sécurité : le client craint le risque et cherche des garanties ; arguments : SAV, certifications, retours clients. Orgueil : il valorise son statut et son image ; arguments : édition limitée, haut de gamme. Nouveauté : il aime les innovations et les tendances ; arguments : innovation, technologie, avant-garde. Confort : il cherche la praticité et évite l'effort ; arguments : simplicité d'utilisation, gain de temps. Argent : il est sensible au prix et compare les offres ; arguments : retour sur investissement, économies, rapport qualité-prix. Sympathie : il achète par affinité et confiance ; arguments : relation personnalisée, écoute. Un client combine souvent plusieurs motivations : repérez la dominante, puis argumentez avec la méthode CAP.",
+    retenir: "Écoutez les mots du client : ils trahissent sa motivation dominante, qui guide votre argumentation."
+  },
+  {
+    id: "negociation-cap",
+    type: "infographie",
+    titre: "La méthode CAP : Caractéristique, Avantage, Preuve",
+    notions: ["negociation.cap"],
+    module: "Négociation",
+    bloc: "Bloc 1 · Compétence 2 · Négocier",
+    src: "infographies/negociation-cap.svg",
+    alt: "Trois niveaux de persuasion. Caractéristique : une donnée objective du produit ; exemple, un logiciel pour artisan qui s'installe en 30 minutes et synchronise devis, factures et planning sur smartphone. Avantage : le bénéfice concret pour ce client précis ; exemple, sur chantier, il envoie un devis en 5 minutes depuis sa voiture. Preuve : ce qui rend l'avantage crédible ; exemple, 94 % des clients artisans déclarent 40 % de temps administratif en moins après 3 mois, et le témoignage d'un client. Une caractéristique sans avantage, c'est de la technique ; un argument sans preuve est une promesse. L'avantage se choisit selon la motivation SONCAS du client.",
+    retenir: "Un argument complet va jusqu'à la preuve, et son avantage parle à la motivation du client."
+  },
+  {
+    id: "negociation-objections",
+    type: "infographie",
+    titre: "Traiter une objection en 5 étapes",
+    notions: ["negociation.objections"],
+    module: "Négociation",
+    bloc: "Bloc 1 · Compétence 2 · Négocier",
+    src: "infographies/negociation-objections.svg",
+    alt: "Une objection est un signal d'intérêt déguisé : ne jamais la contester frontalement. Cinq étapes : écouter sans interrompre ; valider et reformuler ; creuser l'objection, par exemple « Qu'est-ce qui vous paraît trop cher ? Comparé à quoi ? » ; répondre avec un argument CAP adapté à la motivation SONCAS ; vérifier la levée de l'objection. Objections fréquentes. C'est trop cher : recadrer sur la valeur, le retour sur investissement et le coût total, ne concéder qu'avec une contrepartie. J'ai déjà un fournisseur : valoriser sans dénigrer, proposer un test. Je vais réfléchir : identifier le frein réel, créer une légère urgence réelle. Ce n'est pas le bon moment : sonder le calendrier, planifier un rendez-vous de suivi. Une objection révèle un doute, une crainte ou un manque d'information.",
+    retenir: "On ne répond jamais tout de suite : on reformule et on creuse avant d'argumenter."
+  },
+  {
+    id: "negociation-prix-closing",
+    type: "infographie",
+    titre: "Négocier le prix et conclure",
+    notions: ["negociation.prix", "negociation.closing"],
+    module: "Négociation",
+    bloc: "Bloc 1 · Compétence 2 · Négocier",
+    src: "infographies/negociation-prix-closing.svg",
+    alt: "La marge de manœuvre est l'espace entre le prix initial proposé et le prix plancher, défini en amont avec la direction commerciale. Descendre sous le plancher sans autorisation est une faute professionnelle. Trois règles : jamais de concession sans contrepartie, par exemple un volume, une durée, un paiement comptant ou une référence ; défendre la valeur avant le prix ; raisonner en coût total sur la durée. Quatre techniques de closing : la reformulation positive ; l'alternative ; l'urgence réelle, qui doit être vraie ; la concession finale, un geste symbolique comme la livraison offerte.",
+    retenir: "Chaque remise s'échange contre un engagement du client, jamais sous le prix plancher."
   }
 ];
 
@@ -88,5 +132,9 @@ window.MEDIAS_NDRC_ERREURS = {
   "exercice-o2": "marketing.pestel",
   "cas-p-1": "prospection.kpi",
   "cas-p-3": "prospection.rfm",
-  "cas-p-5": "prospection.kpi"
+  "cas-p-5": "prospection.kpi",
+  "cas-n-1": "negociation.soncas",
+  "cas-n-2": "negociation.cap",
+  "cas-n-3": "negociation.objections",
+  "cas-n-4": "negociation.closing"
 };

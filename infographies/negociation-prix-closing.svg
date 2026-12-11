@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1260" role="img" aria-labelledby="t d" font-family="Nunito, 'Segoe UI', Arial, sans-serif">
+  <title id="t">Négocier le prix et conclure</title>
+  <desc id="d">La marge de manœuvre est l'espace entre le prix initial proposé et le prix plancher, défini en amont avec la direction commerciale. Descendre sous le plancher sans autorisation est une faute professionnelle. Trois règles : jamais de concession sans contrepartie, par exemple un volume, une durée, un paiement comptant ou une référence ; défendre la valeur avant le prix ; raisonner en coût total sur la durée, avec maintenance, formation et support. Quatre techniques de closing : la reformulation positive, « Si je résume, vous avez validé ceci et cela, je vous prépare le contrat ? » ; l'alternative, « Vous préférez un démarrage le 1er mars ou le 1er avril ? » ; l'urgence réelle, une contrainte de disponibilité qui doit être vraie ; la concession finale, un geste symbolique comme la livraison offerte ou le premier mois gratuit.</desc>
+
+  <rect width="600" height="1260" fill="#ffffff"/>
+  <rect width="600" height="150" fill="#c2410c"/>
+  <text x="30" y="40" fill="#fff3e8" font-size="16" font-weight="700" letter-spacing="1">BTS NDRC · NÉGOCIATION</text>
+  <text x="30" y="88" fill="#ffffff" font-size="36" font-weight="800">Négocier le prix et conclure</text>
+  <text x="30" y="124" fill="#fff3e8" font-size="20">Défendre sa marge, puis déclencher la décision</text>
+
+  <!-- Marge de manœuvre -->
+  <text x="30" y="196" font-size="24" font-weight="800" fill="#1a1a2e">La marge de manœuvre</text>
+  <g font-size="17">
+    <rect x="30" y="250" width="120" height="40" rx="8" fill="#f1c4c4"/>
+    <rect x="150" y="250" width="420" height="40" rx="0" fill="#ffd2ad"/>
+    <rect x="150" y="250" width="420" height="40" fill="url(#g)"/>
+    <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ffd2ad"/><stop offset="1" stop-color="#f47c20"/></linearGradient></defs>
+    <line x1="150" y1="238" x2="150" y2="302" stroke="#1a1a2e" stroke-width="3"/>
+    <line x1="570" y1="238" x2="570" y2="302" stroke="#1a1a2e" stroke-width="3"/>
+    <text x="150" y="230" text-anchor="middle" font-weight="800" fill="#1a1a2e">Prix plancher</text>
+    <text x="570" y="230" text-anchor="end" font-weight="800" fill="#1a1a2e">Prix initial</text>
+    <text x="360" y="276" text-anchor="middle" font-weight="800" fill="#1a1a2e">Zone de négociation</text>
+    <text x="90" y="276" text-anchor="middle" font-size="22" font-weight="800" fill="#b42318">✕</text>
+    <text x="30" y="332" fill="#b42318" font-weight="700">Sous le plancher sans autorisation : faute professionnelle.</text>
+    <text x="30" y="358" fill="#6c757d">Le plancher est fixé en amont avec la direction commerciale.</text>
+  </g>
+
+  <!-- 3 règles -->
+  <text x="30" y="420" font-size="24" font-weight="800" fill="#1a1a2e">3 règles d'or</text>
+  <g font-size="17" fill="#2d3748">
+    <g transform="translate(30 438)">
+      <rect width="540" height="96" rx="12" fill="#fff3e8"/>
+      <text x="20" y="34" font-size="20" font-weight="800" fill="#c2410c">Jamais de concession sans contrepartie</text>
+      <text x="20" y="62">Volume, durée d'engagement, paiement</text>
+      <text x="20" y="84">comptant, référence client</text>
+    </g>
+    <g transform="translate(30 544)">
+      <rect width="540" height="72" rx="12" fill="#fff3e8"/>
+      <text x="20" y="34" font-size="20" font-weight="800" fill="#c2410c">La valeur avant le prix</text>
+      <text x="20" y="58">Argumenter sur les bénéfices avant toute remise</text>
+    </g>
+    <g transform="translate(30 626)">
+      <rect width="540" height="96" rx="12" fill="#fff3e8"/>
+      <text x="20" y="34" font-size="20" font-weight="800" fill="#c2410c">Raisonner en coût total (TCO)</text>
+      <text x="20" y="62">Pas le prix affiché : le coût sur la durée,</text>
+      <text x="20" y="84">maintenance, formation et support compris</text>
+    </g>
+  </g>
+
+  <!-- Closing -->
+  <rect x="0" y="752" width="600" height="508" fill="#1a1a2e"/>
+  <text x="30" y="798" font-size="24" font-weight="800" fill="#ffffff">4 techniques de closing</text>
+  <g font-size="17" fill="#fff3e8">
+    <g transform="translate(30 818)">
+      <rect width="540" height="96" rx="12" fill="#2a2f4a"/>
+      <text x="20" y="34" font-size="20" font-weight="800" fill="#ffa955">Reformulation positive</text>
+      <text x="20" y="62" font-style="italic">« Si je résume : vous avez validé X, Y, Z…</text>
+      <text x="20" y="84" font-style="italic">Je vous prépare le contrat ? »</text>
+    </g>
+    <g transform="translate(30 924)">
+      <rect width="540" height="96" rx="12" fill="#2a2f4a"/>
+      <text x="20" y="34" font-size="20" font-weight="800" fill="#ffa955">Alternative</text>
+      <text x="20" y="62" font-style="italic">« Vous préférez un démarrage le 1er mars</text>
+      <text x="20" y="84" font-style="italic">ou le 1er avril ? »</text>
+    </g>
+    <g transform="translate(30 1030)">
+      <rect width="540" height="96" rx="12" fill="#2a2f4a"/>
+      <text x="20" y="34" font-size="20" font-weight="800" fill="#ffa955">Urgence réelle</text>
+      <text x="20" y="62">Une contrainte de disponibilité…</text>
+      <text x="20" y="84" font-weight="800" fill="#ffffff">qui doit être vraie</text>
+    </g>
+    <g transform="translate(30 1136)">
+      <rect width="540" height="96" rx="12" fill="#2a2f4a"/>
+      <text x="20" y="34" font-size="20" font-weight="800" fill="#ffa955">Concession finale</text>
+      <text x="20" y="62">Un geste symbolique : livraison offerte,</text>
+      <text x="20" y="84">1er mois gratuit, formation incluse</text>
+    </g>
+  </g>
+</svg>

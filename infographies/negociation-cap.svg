@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1010" role="img" aria-labelledby="t d" font-family="Nunito, 'Segoe UI', Arial, sans-serif">
+  <title id="t">La méthode CAP : construire l'argumentaire</title>
+  <desc id="d">Trois niveaux de persuasion. Caractéristique : une donnée objective du produit ; exemple, un logiciel pour artisan qui s'installe en 30 minutes et synchronise devis, factures et planning sur smartphone. Avantage : le bénéfice concret pour ce client précis ; exemple, sur chantier, il envoie un devis en 5 minutes depuis sa voiture. Preuve : ce qui rend l'avantage crédible ; exemple, 94 % des clients artisans déclarent 40 % de temps administratif en moins après 3 mois, et le témoignage d'un client. Une caractéristique sans avantage, c'est de la technique ; un argument sans preuve est une promesse. L'avantage se choisit selon la motivation SONCAS du client.</desc>
+
+  <rect width="600" height="1010" fill="#ffffff"/>
+  <rect width="600" height="150" fill="#c2410c"/>
+  <text x="30" y="40" fill="#fff3e8" font-size="16" font-weight="700" letter-spacing="1">BTS NDRC · NÉGOCIATION</text>
+  <text x="30" y="88" fill="#ffffff" font-size="40" font-weight="800">La méthode CAP</text>
+  <text x="30" y="124" fill="#fff3e8" font-size="20">3 niveaux pour construire un argument solide</text>
+
+  <text x="570" y="184" text-anchor="end" font-size="15" font-style="italic" fill="#6c757d">Exemple : logiciel de gestion pour artisan</text>
+
+  <g font-size="17" fill="#2d3748">
+    <!-- C -->
+    <g transform="translate(30 198)">
+      <rect width="540" height="176" rx="12" fill="#f1f3f5"/>
+      <text x="22" y="62" font-size="54" font-weight="800" fill="#6c757d">C</text>
+      <text x="80" y="38" font-size="22" font-weight="800" fill="#1a1a2e">Caractéristique</text>
+      <text x="80" y="64">Donnée objective du produit</text>
+      <rect x="22" y="86" width="496" height="72" rx="10" fill="#ffffff"/>
+      <text x="38" y="115" font-style="italic">« S'installe en 30 minutes, synchronise devis,</text>
+      <text x="38" y="141" font-style="italic">factures et planning sur smartphone. »</text>
+    </g>
+    <path d="M300 380 v18 m-9 -9 l9 9 l9 -9" fill="none" stroke="#ffa955" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- A -->
+    <g transform="translate(30 404)">
+      <rect width="540" height="176" rx="12" fill="#fff3e8"/>
+      <text x="22" y="62" font-size="54" font-weight="800" fill="#f47c20">A</text>
+      <text x="80" y="38" font-size="22" font-weight="800" fill="#1a1a2e">Avantage</text>
+      <text x="80" y="64">Le bénéfice concret pour CE client</text>
+      <rect x="22" y="86" width="496" height="72" rx="10" fill="#ffffff"/>
+      <text x="38" y="115" font-style="italic">« Sur chantier, vous envoyez un devis en</text>
+      <text x="38" y="141" font-style="italic">5 minutes depuis votre voiture. »</text>
+    </g>
+    <path d="M300 586 v18 m-9 -9 l9 9 l9 -9" fill="none" stroke="#c2410c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- P -->
+    <g transform="translate(30 610)">
+      <rect width="540" height="176" rx="12" fill="#c2410c"/>
+      <text x="22" y="62" font-size="54" font-weight="800" fill="#ffffff">P</text>
+      <text x="80" y="38" font-size="22" font-weight="800" fill="#ffffff">Preuve</text>
+      <text x="80" y="64" fill="#fff3e8">Ce qui rend l'avantage crédible</text>
+      <rect x="22" y="86" width="496" height="72" rx="10" fill="#ffffff"/>
+      <text x="38" y="115" font-style="italic">« 94 % de nos clients artisans : −40 % de temps</text>
+      <text x="38" y="141" font-style="italic">administratif en 3 mois. Voici le témoignage de Marc. »</text>
+    </g>
+  </g>
+
+  <rect x="0" y="816" width="600" height="194" fill="#1a1a2e"/>
+  <g font-size="18" fill="#fff3e8">
+    <text x="30" y="856"><tspan font-weight="800" fill="#ffa955">C sans A</tspan> : c'est de la technique.</text>
+    <text x="30" y="890"><tspan font-weight="800" fill="#ffa955">A sans P</tspan> : un argument sans preuve est une promesse.</text>
+    <line x1="30" y1="914" x2="570" y2="914" stroke="#3a3f5c" stroke-width="2"/>
+    <text x="30" y="948" font-weight="800" fill="#ffffff">Choisissez l'avantage selon la motivation</text>
+    <text x="30" y="974" font-weight="800" fill="#ffffff">SONCAS du client.</text>
+  </g>
+</svg>
