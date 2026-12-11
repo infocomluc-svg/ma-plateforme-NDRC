@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1120" role="img" aria-labelledby="t d" font-family="Nunito, 'Segoe UI', Arial, sans-serif">
+  <title id="t">Le marketing stratégique en 7 étapes</title>
+  <desc id="d">Analyser : 1, diagnostic interne et externe ; 2, matrice SWOT. Choisir : 3, segmentation du marché ; 4, typologies de clients ; 5, choix des cibles ; 6, positionnement. Agir : 7, traduction en actions commerciales. Le marketing stratégique répond à la question : quels clients servir, avec quelle proposition de valeur ? Il consiste à analyser, choisir, arbitrer. Le marketing opérationnel répond à la question : comment mettre cette proposition en œuvre ? C'est le plan de marchéage, ou mix marketing : il consiste à organiser, agir, contrôler, sur le produit, le prix, la distribution et la communication.</desc>
+
+  <rect width="600" height="1120" fill="#ffffff"/>
+  <rect width="600" height="150" fill="#7c3aed"/>
+  <text x="30" y="40" fill="#ede9fe" font-size="16" font-weight="700" letter-spacing="1">BTS NDRC · MARKETING</text>
+  <text x="30" y="88" fill="#ffffff" font-size="36" font-weight="800">Le marketing stratégique</text>
+  <text x="30" y="124" fill="#ede9fe" font-size="20">7 étapes, de l'analyse à l'action</text>
+
+  <!-- fil conducteur -->
+  <line x1="62" y1="232" x2="62" y2="826" stroke="#d8ccfb" stroke-width="6" stroke-linecap="round"/>
+
+  <g font-size="17" fill="#6c757d">
+    <!-- ANALYSER -->
+    <rect x="30" y="172" width="132" height="32" rx="16" fill="#1a1a2e"/>
+    <text x="96" y="194" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" letter-spacing="1">ANALYSER</text>
+
+    <circle cx="62" cy="248" r="24" fill="#7c3aed"/><text x="62" y="257" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">1</text>
+    <text x="102" y="244" font-size="21" font-weight="800" fill="#1a1a2e">Diagnostic interne et externe</text>
+    <text x="102" y="270">L'entreprise face à son environnement</text>
+
+    <circle cx="62" cy="326" r="24" fill="#7c3aed"/><text x="62" y="335" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">2</text>
+    <text x="102" y="322" font-size="21" font-weight="800" fill="#1a1a2e">Matrice SWOT</text>
+    <text x="102" y="348">Synthétiser le diagnostic, puis croiser</text>
+
+    <!-- CHOISIR -->
+    <rect x="30" y="384" width="120" height="32" rx="16" fill="#1a1a2e"/>
+    <text x="90" y="406" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" letter-spacing="1">CHOISIR</text>
+
+    <circle cx="62" cy="460" r="24" fill="#7c3aed"/><text x="62" y="469" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">3</text>
+    <text x="102" y="456" font-size="21" font-weight="800" fill="#1a1a2e">Segmentation du marché</text>
+    <text x="102" y="482">Découper le marché en groupes homogènes</text>
+
+    <circle cx="62" cy="538" r="24" fill="#7c3aed"/><text x="62" y="547" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">4</text>
+    <text x="102" y="534" font-size="21" font-weight="800" fill="#1a1a2e">Typologies de clients</text>
+    <text x="102" y="560">Décrire des profils, des personas</text>
+
+    <circle cx="62" cy="616" r="24" fill="#7c3aed"/><text x="62" y="625" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">5</text>
+    <text x="102" y="612" font-size="21" font-weight="800" fill="#1a1a2e">Choix des cibles</text>
+    <text x="102" y="638">Décider quels segments servir</text>
+
+    <circle cx="62" cy="694" r="24" fill="#7c3aed"/><text x="62" y="703" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">6</text>
+    <text x="102" y="690" font-size="21" font-weight="800" fill="#1a1a2e">Positionnement</text>
+    <text x="102" y="716">La place voulue dans l'esprit des clients</text>
+
+    <!-- AGIR -->
+    <rect x="30" y="752" width="96" height="32" rx="16" fill="#f47c20"/>
+    <text x="78" y="774" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" letter-spacing="1">AGIR</text>
+
+    <circle cx="62" cy="828" r="24" fill="#f47c20"/><text x="62" y="837" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">7</text>
+    <text x="102" y="824" font-size="21" font-weight="800" fill="#1a1a2e">Traduction en actions commerciales</text>
+    <text x="102" y="850">Produit, prix, distribution, communication</text>
+  </g>
+
+  <!-- stratégique / opérationnel -->
+  <rect x="0" y="886" width="600" height="234" fill="#1a1a2e"/>
+  <line x1="300" y1="910" x2="300" y2="1096" stroke="#3a3f5c" stroke-width="2"/>
+  <g font-size="17" fill="#ede9fe">
+    <text x="30" y="924" font-size="19" font-weight="800" fill="#c4b5fd">Marketing stratégique</text>
+    <text x="30" y="956">Quels clients servir,</text>
+    <text x="30" y="978">avec quelle proposition</text>
+    <text x="30" y="1000">de valeur ?</text>
+    <text x="30" y="1070" font-weight="800" fill="#ffffff">Analyser, choisir,</text>
+    <text x="30" y="1092" font-weight="800" fill="#ffffff">arbitrer</text>
+
+    <text x="324" y="924" font-size="19" font-weight="800" fill="#fdba74">Marketing opérationnel</text>
+    <text x="324" y="956">Comment mettre cette</text>
+    <text x="324" y="978">proposition en œuvre ?</text>
+    <text x="324" y="1012" font-weight="800" fill="#fdba74">= le plan de marchéage,</text>
+    <text x="324" y="1034" font-weight="800" fill="#fdba74">ou mix marketing</text>
+    <text x="324" y="1070" font-weight="800" fill="#ffffff">Organiser, agir,</text>
+    <text x="324" y="1092" font-weight="800" fill="#ffffff">contrôler</text>
+  </g>
+</svg>

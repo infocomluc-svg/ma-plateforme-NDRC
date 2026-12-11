@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1130" role="img" aria-labelledby="t d" font-family="Nunito, 'Segoe UI', Arial, sans-serif">
+  <title id="t">L'analyse PESTEL : du thème à la conséquence</title>
+  <desc id="d">PESTEL : Politique, Économique, Socioculturel, Technologique, Écologique, Légal. Écrire seulement « Technologie : développement du numérique » est trop vague. Il faut dérouler une chaîne en quatre étapes. Un, évolution observée : les clients comparent les offres en ligne. Deux, effet sur le marché : ils arrivent mieux informés. Trois, conséquence pour l'entreprise : le vendeur doit apporter plus qu'une description. Quatre, réponse envisageable : il prépare des preuves, des comparaisons et un conseil personnalisé.</desc>
+
+  <rect width="600" height="1130" fill="#ffffff"/>
+  <rect width="600" height="150" fill="#7c3aed"/>
+  <text x="30" y="40" fill="#ede9fe" font-size="16" font-weight="700" letter-spacing="1">BTS NDRC · MARKETING</text>
+  <text x="30" y="88" fill="#ffffff" font-size="40" font-weight="800">L'analyse PESTEL</text>
+  <text x="30" y="124" fill="#ede9fe" font-size="20">6 familles d'évolutions de l'environnement</text>
+
+  <!-- 6 dimensions -->
+  <g text-anchor="middle">
+    <g transform="translate(30 176)"><rect width="170" height="104" rx="12" fill="#ede9fe"/><text x="85" y="52" font-size="40" font-weight="800" fill="#7c3aed">P</text><text x="85" y="84" font-size="19" font-weight="700" fill="#1a1a2e">Politique</text></g>
+    <g transform="translate(215 176)"><rect width="170" height="104" rx="12" fill="#ede9fe"/><text x="85" y="52" font-size="40" font-weight="800" fill="#7c3aed">E</text><text x="85" y="84" font-size="19" font-weight="700" fill="#1a1a2e">Économique</text></g>
+    <g transform="translate(400 176)"><rect width="170" height="104" rx="12" fill="#ede9fe"/><text x="85" y="52" font-size="40" font-weight="800" fill="#7c3aed">S</text><text x="85" y="84" font-size="19" font-weight="700" fill="#1a1a2e">Socioculturel</text></g>
+    <g transform="translate(30 294)"><rect width="170" height="104" rx="12" fill="#ede9fe"/><text x="85" y="52" font-size="40" font-weight="800" fill="#7c3aed">T</text><text x="85" y="84" font-size="19" font-weight="700" fill="#1a1a2e">Technologique</text></g>
+    <g transform="translate(215 294)"><rect width="170" height="104" rx="12" fill="#ede9fe"/><text x="85" y="52" font-size="40" font-weight="800" fill="#7c3aed">E</text><text x="85" y="84" font-size="19" font-weight="700" fill="#1a1a2e">Écologique</text></g>
+    <g transform="translate(400 294)"><rect width="170" height="104" rx="12" fill="#ede9fe"/><text x="85" y="52" font-size="40" font-weight="800" fill="#7c3aed">L</text><text x="85" y="84" font-size="19" font-weight="700" fill="#1a1a2e">Légal</text></g>
+  </g>
+
+  <!-- Le piège -->
+  <text x="30" y="456" font-size="26" font-weight="800" fill="#1a1a2e">Ne vous arrêtez pas au thème</text>
+  <g transform="translate(30 474)">
+    <rect width="540" height="70" rx="12" fill="#fff1f1" stroke="#e45656" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="22" y="43" font-size="19" fill="#6c757d" font-style="italic">« Technologie : développement du numérique »</text>
+    <rect x="410" y="-15" width="116" height="30" rx="15" fill="#e45656"/>
+    <text x="468" y="6" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">Trop vague</text>
+  </g>
+
+  <text x="30" y="600" font-size="20" font-weight="800" fill="#1a1a2e">Déroulez plutôt la chaîne en 4 étapes :</text>
+
+  <g font-size="19" fill="#1a1a2e">
+    <g transform="translate(30 618)">
+      <rect width="540" height="88" rx="12" fill="#f5f3ff"/>
+      <circle cx="34" cy="44" r="20" fill="#7c3aed"/><text x="34" y="51" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">1</text>
+      <text x="70" y="34" font-size="15" font-weight="800" fill="#7c3aed" letter-spacing=".5">ÉVOLUTION OBSERVÉE</text>
+      <text x="70" y="64">Les clients comparent les offres en ligne</text>
+    </g>
+    <path d="M300 712 v16 m-8 -8 l8 8 l8 -8" fill="none" stroke="#a78bfa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(30 734)">
+      <rect width="540" height="88" rx="12" fill="#f5f3ff"/>
+      <circle cx="34" cy="44" r="20" fill="#7c3aed"/><text x="34" y="51" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">2</text>
+      <text x="70" y="34" font-size="15" font-weight="800" fill="#7c3aed" letter-spacing=".5">EFFET SUR LE MARCHÉ</text>
+      <text x="70" y="64">Ils arrivent mieux informés</text>
+    </g>
+    <path d="M300 828 v16 m-8 -8 l8 8 l8 -8" fill="none" stroke="#a78bfa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(30 850)">
+      <rect width="540" height="88" rx="12" fill="#f5f3ff"/>
+      <circle cx="34" cy="44" r="20" fill="#7c3aed"/><text x="34" y="51" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">3</text>
+      <text x="70" y="34" font-size="15" font-weight="800" fill="#7c3aed" letter-spacing=".5">CONSÉQUENCE POUR L'ENTREPRISE</text>
+      <text x="70" y="64">Le vendeur doit apporter plus qu'une description</text>
+    </g>
+    <path d="M300 944 v16 m-8 -8 l8 8 l8 -8" fill="none" stroke="#f4a259" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(30 966)">
+      <rect width="540" height="108" rx="12" fill="#fff4e8"/>
+      <circle cx="34" cy="54" r="20" fill="#f47c20"/><text x="34" y="61" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">4</text>
+      <text x="70" y="34" font-size="15" font-weight="800" fill="#b5410b" letter-spacing=".5">RÉPONSE ENVISAGEABLE</text>
+      <text x="70" y="64">Il prépare des preuves, des comparaisons</text>
+      <text x="70" y="90">et un conseil personnalisé</text>
+    </g>
+  </g>
+  <text x="300" y="1110" text-anchor="middle" font-size="16" fill="#6c757d">Une évolution ne compte que par sa conséquence pour l'entreprise.</text>
+</svg>
