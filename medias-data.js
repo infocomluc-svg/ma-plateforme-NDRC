@@ -72,3 +72,21 @@ window.MEDIAS_NDRC = [
     retenir: "Interne ou externe d'abord, favorable ou défavorable ensuite : puis on croise pour en tirer des décisions."
   }
 ];
+
+// DÉCLENCHEURS D'ERREUR : quel média proposer quand l'étudiant se trompe.
+// Clé = endroit de l'erreur ; valeur = notion (voir "notions" ci-dessus).
+//   quiz-<thème>      : question fausse du quiz marketing (thème de quiz-marketing-data.js)
+//   swot-classement   : erreur dans l'exercice de classement SWOT
+//   exercice-<id>     : exercice rédigé corrigé par l'IA avec une note inférieure à 12/20
+//   cas-<module>-<n>  : question n fausse (QCM) ou sous la moyenne (ouverte) dans un cas pratique
+window.MEDIAS_NDRC_ERREURS = {
+  "quiz-demarche": "marketing.demarche",
+  "quiz-diagnostic": "marketing.swot",
+  "quiz-pestel": "marketing.pestel",
+  "quiz-swot": "marketing.swot",
+  "swot-classement": "marketing.swot",
+  "exercice-o2": "marketing.pestel",
+  "cas-p-1": "prospection.kpi",
+  "cas-p-3": "prospection.rfm",
+  "cas-p-5": "prospection.kpi"
+};

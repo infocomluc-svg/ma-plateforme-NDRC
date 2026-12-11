@@ -101,6 +101,9 @@
     $("#qz-themes").querySelectorAll(".qz-theme").forEach((b) => b.onclick = () => startQuiz(b.dataset.id));
   }
 
+  // Infographie proposée après une erreur (medias.js) ; rien si le catalogue n'est pas chargé
+  const media = (cle, ouvert) => (window.MEDIAS_NDRC_APRES_ERREUR ? window.MEDIAS_NDRC_APRES_ERREUR(cle, ouvert) : "");
+
   /* ── 2. Questionnaire ── */
   let current = null;
   function startQuiz(id) {
@@ -108,11 +111,11 @@
     let titre, qs, lien = null;
     if (id === "examen") {
       titre = "Examen blanc";
-      qs = shuffle(THEMES.flatMap((t) => t.questions.map((q) => ({ ...q, lien: t.lien, theme: t.titre })))).slice(0, 20);
+      qs = shuffle(THEMES.flatMap((t) => t.questions.map((q) => ({ ...q, lien: t.lien, theme: t.titre, tid: t.id })))).slice(0, 20);
     } else {
       const t = THEMES.find((x) => x.id === id);
       titre = t.titre; lien = t.lien;
-      qs = t.questions.map((q) => ({ ...q, lien: t.lien }));
+      qs = t.questions.map((q) => ({ ...q, lien: t.lien, tid: t.id }));
     }
     const code = id === "examen" ? "EX" : "T" + (THEMES.findIndex((x) => x.id === id) + 1);
     current = { id, code, titre, items: qs.map((q) => ({ ...q, opts: shuffle(q.o.map((txt, k) => ({ txt, ok: k === 0 }))) })) };
@@ -142,7 +145,7 @@
       fs.querySelectorAll(".qz-opt").forEach((l, k) => { l.classList.toggle("good", k === good); l.querySelector("input").disabled = true; });
       const ex = fs.querySelector(".qz-expl");
       ex.hidden = false;
-      ex.innerHTML = `<b>${ok ? "✔ Exact." : sel ? "✘ Inexact." : "✘ Sans réponse."}</b> ${esc(q.e)} <a href="${q.lien}" target="_blank">Revoir le cours</a>`;
+      ex.innerHTML = `<b>${ok ? "✔ Exact." : sel ? "✘ Inexact." : "✘ Sans réponse."}</b> ${esc(q.e)} <a href="${q.lien}" target="_blank">Revoir le cours</a>` + (ok ? "" : media("quiz-" + q.tid));
     });
     const pct = Math.round((bons / items.length) * 100);
     saveScore(current.id, pct);
@@ -188,7 +191,7 @@
     saveScore("swot-ex", pct);
     const err = swotItems.map((s, i) => ({ s, v: $("#sw" + i + " select").value })).filter((x) => x.v !== x.s.r)
       .map((x) => `« ${x.s.t} » classé ${x.v ? LIB[x.v] : "(sans réponse)"} au lieu de ${LIB[x.s.r]}`);
-    $("#swot-result").innerHTML = `<b>${ok} / ${swotItems.length}</b> bien classées. Rappel de la méthode : (1) l'information décrit-elle l'entreprise ou son environnement ? (2) son effet est-il favorable ou défavorable ?<div class="op-fb qz-ai" id="swot-ai" hidden></div>`;
+    $("#swot-result").innerHTML = `<b>${ok} / ${swotItems.length}</b> bien classées. Rappel de la méthode : (1) l'information décrit-elle l'entreprise ou son environnement ? (2) son effet est-il favorable ou défavorable ?` + (ok < swotItems.length ? media("swot-classement", true) : "") + `<div class="op-fb qz-ai" id="swot-ai" hidden></div>`;
     const pourIA = swotItems.map((s, i) => ({ s, v: $("#sw" + i + " select").value })).filter((x) => x.v !== x.s.r)
       .map((x) => `- Information : ${x.s.t}\n  Classée : ${x.v ? LIB[x.v] : "sans réponse"} ; attendu : ${LIB[x.s.r]}\n  Explication : ${x.s.e}`).join("\n");
     apprecier("Classement d'informations dans une matrice SWOT", ok, swotItems.length, pourIA, [], $("#swot-ai")).then((ap) =>
@@ -224,7 +227,7 @@
       fb.innerHTML = `<div class="op-stars" title="Évaluation">${stars(toStars(n))}</div><p>${esc(r.appreciation || "")}</p>
         ${r.points_forts?.length ? `<h4>Points forts</h4><ul>${li(r.points_forts)}</ul>` : ""}
         ${r.a_ameliorer?.length ? `<h4>À améliorer</h4><ul>${li(r.a_ameliorer)}</ul>` : ""}
-        ${r.proposition_corrigee ? `<h4>Proposition de corrigé</h4><p class="op-model">${esc(r.proposition_corrigee)}</p>` : ""}`;
+        ${r.proposition_corrigee ? `<h4>Proposition de corrigé</h4><p class="op-model">${esc(r.proposition_corrigee)}</p>` : ""}` + (n < 12 ? media("exercice-" + x.id) : "");
       saveScore(x.id, n * 5);
       const sent = document.createElement("div"); sent.className = "sent"; fb.appendChild(sent);
       sendResult({ code: "R" + (i + 1), questionnaire: `Exercice rédigé ${i + 1} · ${x.titre}`, score: n, sur: 20, etoiles: toStars(n),

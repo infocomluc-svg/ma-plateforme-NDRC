@@ -28,8 +28,14 @@
     ".media-ndrc__retenir b{color:#1a7a4a}",
     ".media-ndrc__lien{font-weight:800;color:#1a7a4a;text-decoration:none;white-space:nowrap;padding:.4rem 0}",
     ".media-ndrc__lien:hover{text-decoration:underline}",
+    ".media-ndrc-pli{margin:.7rem 0}",
+    ".media-ndrc-pli>summary{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.5rem 1rem;border-radius:50px;background:#1a1a2e;color:#fff;font-weight:800;font-size:.85rem;cursor:pointer;list-style:none}",
+    ".media-ndrc-pli>summary::-webkit-details-marker{display:none}",
+    ".media-ndrc-pli>summary:focus-visible{outline:3px solid #f47c20;outline-offset:2px}",
+    ".media-ndrc-pli[open]>summary{background:#f47c20}",
+    ".media-ndrc-pli .media-ndrc{margin:.7rem 0 0}",
     // Sur téléphone : le média prend toute la largeur de l'écran pour rester lisible
-    "@media (max-width:600px){.media-ndrc{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);border-radius:0;border-left:0;border-right:0}.media-ndrc__corps{padding:0}.media-ndrc__corps img{border-radius:0;max-width:none}}"
+    "@media (max-width:600px){[data-medias] .media-ndrc{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);border-radius:0;border-left:0;border-right:0}.media-ndrc-pli .media-ndrc__corps{padding:.4rem}.media-ndrc__corps{padding:0}.media-ndrc__corps img{border-radius:0;max-width:none}}"
   ].join("");
 
   function corps(m) {
@@ -65,14 +71,18 @@
       '</figcaption></figure>';
   }
 
-  function placer() {
-    var liste = window.MEDIAS_NDRC || [];
-    var blocs = document.querySelectorAll("[data-medias]");
-    if (!blocs.length) return;
+  function styles() {
     if (!document.getElementById("medias-ndrc-css")) {
       var st = document.createElement("style"); st.id = "medias-ndrc-css"; st.textContent = css;
       document.head.appendChild(st);
     }
+  }
+
+  function placer() {
+    var liste = window.MEDIAS_NDRC || [];
+    var blocs = document.querySelectorAll("[data-medias]");
+    if (!blocs.length) return;
+    styles();
     var deja = {};
     Array.prototype.forEach.call(blocs, function (bloc) {
       var voulues = bloc.getAttribute("data-medias").split(/\s+/).filter(Boolean);
@@ -84,6 +94,19 @@
       bloc.hidden = !html;
     });
   }
+
+  // Média proposé après une erreur : bloc dépliable « Revoir avec l'infographie »
+  // cle : voir MEDIAS_NDRC_ERREURS dans medias-data.js ; ouvert : true pour l'afficher déplié
+  function apresErreur(cle, ouvert) {
+    var notion = (window.MEDIAS_NDRC_ERREURS || {})[cle];
+    if (!notion) return "";
+    var m = (window.MEDIAS_NDRC || []).filter(function (x) { return x.notions.indexOf(notion) >= 0; })[0];
+    if (!m) return "";
+    styles();
+    var mot = m.type === "video" ? "la vidéo" : m.type === "audio" ? "la capsule audio" : "l'infographie";
+    return '<details class="media-ndrc-pli"' + (ouvert ? " open" : "") + '><summary title="' + esc(m.titre) + '">📊 Revoir avec ' + mot + '</summary>' + carte(m) + '</details>';
+  }
+  window.MEDIAS_NDRC_APRES_ERREUR = apresErreur;
 
   // Accessible aux autres scripts (corrections IA, bilans) pour proposer un média après coup
   window.MEDIAS_NDRC_PLACER = placer;

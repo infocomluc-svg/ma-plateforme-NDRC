@@ -161,6 +161,26 @@ ${x.options.map((o, i) => `  ${String.fromCharCode(65 + i)}. ${o.texte}${o.atten
       <button class="btn-recommencer" onclick="resetCas('${mod}')">↩ Recommencer ce module</button>`;
   }
 
+  // ── Infographie proposée sous chaque question ratée (catalogue medias-data.js)
+  // r = réponse de l'IA, ou null si elle n'a pas répondu (QCM seulement)
+  function proposerMedias(mod, s, r) {
+    const media = window.MEDIAS_NDRC_APRES_ERREUR;
+    if (!media) return;
+    const apres = (el, html) => {
+      if (!el || !html) return;
+      let cible = el;
+      while (cible.nextElementSibling && cible.nextElementSibling.classList.contains("ia-card")) cible = cible.nextElementSibling;
+      cible.insertAdjacentHTML("afterend", html);
+    };
+    s.qcm.filter((q) => !q.juste).forEach((q) => apres($(`expl-${mod}${q.num}`), media(`cas-${mod}-${q.num}`)));
+    if (!r) return;
+    s.ouvertes.forEach((q) => {
+      const a = list(r.ouvertes).find((x) => Number(x.num) === q.num) || {};
+      const note = Math.max(0, Math.min(q.max, Math.round(Number(a.note) || 0)));
+      if (note < q.max / 2) apres($(`cor-${mod}${q.num}`), media(`cas-${mod}-${q.num}`));
+    });
+  }
+
   // ── Branchement sur les fonctions existantes de index.html
   const submitOrigine = window.submitCas;
   const resetOrigine = window.resetCas;
@@ -178,8 +198,10 @@ ${x.options.map((o, i) => `  ${String.fromCharCode(65 + i)}. ${o.texte}${o.atten
       afficherQcm(mod, s, r);
       const pts = afficherOuvertes(mod, s, r);
       afficherSynthese(mod, s, r, pts);
+      proposerMedias(mod, s, r);
     } catch (err) {
       console.warn("Correction IA :", err);
+      proposerMedias(mod, s, null);
       document.querySelectorAll(`[id^="eval-${mod}"]`).forEach((e) => (e.style.display = ""));
       syn.innerHTML = `<p class="ia-syn">La correction par l'IA n'est pas disponible pour le moment. Comparez vos réponses aux corrigés et auto-évaluez les questions ouvertes avec les boutons Oui / Non.</p>` + sauvegarde;
     }
@@ -187,7 +209,7 @@ ${x.options.map((o, i) => `  ${String.fromCharCode(65 + i)}. ${o.texte}${o.atten
   };
 
   window.resetCas = function (mod) {
-    document.querySelectorAll(`#${MODULES[mod].panel} .ia-card`).forEach((e) => e.remove());
+    document.querySelectorAll(`#${MODULES[mod].panel} .ia-card, #${MODULES[mod].panel} .media-ndrc-pli`).forEach((e) => e.remove());
     document.querySelectorAll(`[id^="eval-${mod}"]`).forEach((e) => (e.style.display = ""));
     resetOrigine(mod);
   };
