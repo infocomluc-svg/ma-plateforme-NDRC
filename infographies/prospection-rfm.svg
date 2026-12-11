@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1180" role="img" aria-labelledby="t d" font-family="Nunito, 'Segoe UI', Arial, sans-serif">
+  <title id="t">La méthode RFM : classer ses clients pour choisir la bonne action</title>
+  <desc id="d">R comme Récence, la date du dernier achat. F comme Fréquence, le nombre d'achats sur une période. M comme Montant, le chiffre d'affaires généré. Cinq profils de clients et l'action associée : actifs à fort potentiel, fidéliser et vendre plus ; à développer, diversifier les achats ; dormants, campagne de réactivation ; à risque de départ, action corrective urgente ; non rentables, rationaliser ou orienter vers le self-service. Loi de Pareto : 20 % des clients génèrent souvent 80 % du chiffre d'affaires.</desc>
+
+  <rect width="600" height="1180" fill="#ffffff"/>
+
+  <!-- En-tête -->
+  <rect width="600" height="150" fill="#1a7a4a"/>
+  <text x="30" y="40" fill="#e8f7ef" font-size="16" font-weight="700" letter-spacing="1">BTS NDRC · PROSPECTION</text>
+  <text x="30" y="88" fill="#ffffff" font-size="40" font-weight="800">La méthode RFM</text>
+  <text x="30" y="124" fill="#e8f7ef" font-size="20">Savoir qui fidéliser, développer ou relancer</text>
+
+  <!-- Les trois critères -->
+  <g font-size="18" fill="#2d3748" text-anchor="middle">
+    <g transform="translate(100 190)">
+      <circle cx="0" cy="40" r="40" fill="#1a7a4a"/>
+      <text x="0" y="55" fill="#fff" font-size="40" font-weight="800">R</text>
+      <text x="0" y="112" font-size="22" font-weight="800" fill="#1a1a2e">Récence</text>
+      <text x="0" y="138">Date du</text>
+      <text x="0" y="160">dernier achat</text>
+    </g>
+    <g transform="translate(300 190)">
+      <circle cx="0" cy="40" r="40" fill="#1a7a4a"/>
+      <text x="0" y="55" fill="#fff" font-size="40" font-weight="800">F</text>
+      <text x="0" y="112" font-size="22" font-weight="800" fill="#1a1a2e">Fréquence</text>
+      <text x="0" y="138">Nombre d'achats</text>
+      <text x="0" y="160">sur une période</text>
+    </g>
+    <g transform="translate(500 190)">
+      <circle cx="0" cy="40" r="40" fill="#1a7a4a"/>
+      <text x="0" y="55" fill="#fff" font-size="40" font-weight="800">M</text>
+      <text x="0" y="112" font-size="22" font-weight="800" fill="#1a1a2e">Montant</text>
+      <text x="0" y="138">Chiffre d'affaires</text>
+      <text x="0" y="160">généré</text>
+    </g>
+  </g>
+
+  <!-- Profils et actions -->
+  <text x="30" y="410" font-size="26" font-weight="800" fill="#1a1a2e">5 profils de clients, 5 actions</text>
+  <text x="30" y="440" font-size="17" fill="#6c757d">Profil du client</text>
+  <text x="352" y="440" font-size="17" fill="#6c757d">Ce que fait le commercial</text>
+
+  <g font-size="17">
+    <!-- 1 -->
+    <g transform="translate(30 458)">
+      <rect width="540" height="86" rx="12" fill="#e8f7ef"/>
+      <rect width="10" height="86" rx="5" fill="#1a7a4a"/>
+      <text x="24" y="34" font-size="20" font-weight="800" fill="#1a1a2e">Actifs à fort potentiel</text>
+      <text x="24" y="62" fill="#2d3748">R, F et M élevés</text>
+      <path d="M296 43 h22 m-8 -8 l8 8 l-8 8" fill="none" stroke="#f47c20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="322" y="34" font-weight="800" fill="#0f5132">Fidéliser, vendre plus</text>
+      <text x="322" y="62" fill="#2d3748">montée en gamme,</text>
+      <text x="322" y="80" font-size="17" fill="#2d3748">ventes complémentaires</text>
+    </g>
+    <!-- 2 -->
+    <g transform="translate(30 556)">
+      <rect width="540" height="86" rx="12" fill="#e8f7ef"/>
+      <rect width="10" height="86" rx="5" fill="#2ecc71"/>
+      <text x="24" y="34" font-size="20" font-weight="800" fill="#1a1a2e">À développer</text>
+      <text x="24" y="62" fill="#2d3748">Récents, achètent peu</text>
+      <path d="M296 43 h22 m-8 -8 l8 8 l-8 8" fill="none" stroke="#f47c20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="322" y="34" font-weight="800" fill="#0f5132">Développer la relation</text>
+      <text x="322" y="62" fill="#2d3748">diversifier les achats</text>
+    </g>
+    <!-- 3 -->
+    <g transform="translate(30 654)">
+      <rect width="540" height="86" rx="12" fill="#fff4e8"/>
+      <rect width="10" height="86" rx="5" fill="#f4a259"/>
+      <text x="24" y="34" font-size="20" font-weight="800" fill="#1a1a2e">Dormants</text>
+      <text x="24" y="62" fill="#2d3748">N'achètent plus,</text>
+      <text x="24" y="80" font-size="17" fill="#2d3748">mais bon historique</text>
+      <path d="M296 43 h22 m-8 -8 l8 8 l-8 8" fill="none" stroke="#f47c20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="322" y="34" font-weight="800" fill="#0f5132">Les réveiller</text>
+      <text x="322" y="62" fill="#2d3748">campagne de réactivation</text>
+    </g>
+    <!-- 4 -->
+    <g transform="translate(30 752)">
+      <rect width="540" height="86" rx="12" fill="#fff4e8"/>
+      <rect width="10" height="86" rx="5" fill="#f47c20"/>
+      <text x="24" y="34" font-size="20" font-weight="800" fill="#1a1a2e">À risque de départ</text>
+      <text x="24" y="62" fill="#2d3748">F et M en baisse récente</text>
+      <path d="M296 43 h22 m-8 -8 l8 8 l-8 8" fill="none" stroke="#f47c20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="322" y="34" font-weight="800" fill="#b5410b">Réagir vite</text>
+      <text x="322" y="62" fill="#2d3748">action corrective urgente</text>
+    </g>
+    <!-- 5 -->
+    <g transform="translate(30 850)">
+      <rect width="540" height="86" rx="12" fill="#f1f3f5"/>
+      <rect width="10" height="86" rx="5" fill="#6c757d"/>
+      <text x="24" y="34" font-size="20" font-weight="800" fill="#1a1a2e">Non rentables</text>
+      <text x="24" y="62" fill="#2d3748">M très faible,</text>
+      <text x="24" y="80" font-size="17" fill="#2d3748">coût de suivi élevé</text>
+      <path d="M296 43 h22 m-8 -8 l8 8 l-8 8" fill="none" stroke="#f47c20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="322" y="34" font-weight="800" fill="#0f5132">Rationaliser</text>
+      <text x="322" y="62" fill="#2d3748">ou orienter vers</text>
+      <text x="322" y="80" font-size="17" fill="#2d3748">le self-service</text>
+    </g>
+  </g>
+
+  <!-- Pareto -->
+  <rect x="0" y="966" width="600" height="214" fill="#1a1a2e"/>
+  <text x="30" y="1008" font-size="24" font-weight="800" fill="#ffffff">Loi de Pareto : la règle des 80/20</text>
+  <g font-size="17" fill="#ffffff">
+    <text x="30" y="1046">Clients</text>
+    <rect x="130" y="1028" width="440" height="26" rx="6" fill="#3a3f5c"/>
+    <rect x="130" y="1028" width="88" height="26" rx="6" fill="#2ecc71"/>
+    <text x="174" y="1047" text-anchor="middle" font-weight="800" fill="#1a1a2e">20 %</text>
+    <text x="30" y="1090">CA</text>
+    <rect x="130" y="1072" width="440" height="26" rx="6" fill="#3a3f5c"/>
+    <rect x="130" y="1072" width="352" height="26" rx="6" fill="#2ecc71"/>
+    <text x="306" y="1091" text-anchor="middle" font-weight="800" fill="#1a1a2e">80 % du chiffre d'affaires</text>
+    <text x="30" y="1136" fill="#e8f7ef">Souvent, 20 % des clients font 80 % du CA :</text>
+    <text x="30" y="1160" fill="#e8f7ef">ils passent en premier, puis la prospection.</text>
+  </g>
+</svg>

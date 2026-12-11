@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1240" role="img" aria-labelledby="t d" font-family="Nunito, 'Segoe UI', Arial, sans-serif">
+  <title id="t">L'entonnoir de prospection et ses indicateurs clés</title>
+  <desc id="d">Exemple chiffré, avec un seul appel par prospect : 200 prospects contactés, 30 rendez-vous obtenus, 8 clients signés. Taux de prise de rendez-vous : rendez-vous obtenus divisés par appels passés, fois 100, soit 30 divisé par 200 fois 100, égale 15 %. Taux de transformation : clients obtenus divisés par prospects contactés, fois 100, soit 8 divisé par 200 fois 100, égale 4 %. Coût d'acquisition client : budget de prospection divisé par le nombre de nouveaux clients, soit 2 400 euros divisés par 8, égale 300 euros par client. Délai moyen de conversion : temps entre le premier contact et la signature. Le CRM enregistre chaque étape et calcule ces indicateurs.</desc>
+
+  <rect width="600" height="1240" fill="#ffffff"/>
+
+  <!-- En-tête -->
+  <rect width="600" height="150" fill="#1a7a4a"/>
+  <text x="30" y="40" fill="#e8f7ef" font-size="16" font-weight="700" letter-spacing="1">BTS NDRC · PROSPECTION</text>
+  <text x="30" y="88" fill="#ffffff" font-size="36" font-weight="800">L'entonnoir de prospection</text>
+  <text x="30" y="124" fill="#e8f7ef" font-size="20">Mesurer chaque étape pour piloter son action</text>
+
+  <!-- Entonnoir -->
+  <text x="570" y="186" text-anchor="end" font-size="15" font-style="italic" fill="#6c757d">Exemple chiffré : 1 appel par prospect</text>
+  <g text-anchor="middle">
+    <path d="M30 200 H570 L520 300 H80 Z" fill="#1a7a4a"/>
+    <text x="300" y="247" font-size="34" font-weight="800" fill="#fff">200</text>
+    <text x="300" y="279" font-size="19" fill="#e8f7ef">prospects contactés</text>
+
+    <path d="M80 312 H520 L470 412 H130 Z" fill="#2e9a62"/>
+    <text x="300" y="359" font-size="34" font-weight="800" fill="#fff">30</text>
+    <text x="300" y="391" font-size="19" fill="#e8f7ef">rendez-vous obtenus</text>
+
+    <path d="M130 424 H470 L420 524 H180 Z" fill="#f47c20"/>
+    <text x="300" y="471" font-size="34" font-weight="800" fill="#fff">8</text>
+    <text x="300" y="503" font-size="19" fill="#fff4e8">clients signés</text>
+  </g>
+
+  <!-- Indicateurs -->
+  <text x="30" y="584" font-size="26" font-weight="800" fill="#1a1a2e">Les 4 indicateurs à calculer</text>
+
+  <g font-size="18" fill="#2d3748">
+    <g transform="translate(30 604)">
+      <rect width="540" height="128" rx="12" fill="#e8f7ef"/>
+      <text x="22" y="36" font-size="21" font-weight="800" fill="#1a1a2e">Taux de prise de RDV</text>
+      <text x="22" y="68">RDV obtenus ÷ appels passés × 100</text>
+      <text x="22" y="104" font-weight="700" fill="#0f5132">30 ÷ 200 × 100 =</text>
+      <text x="518" y="106" text-anchor="end" font-size="30" font-weight="800" fill="#1a7a4a">15 %</text>
+    </g>
+    <g transform="translate(30 746)">
+      <rect width="540" height="128" rx="12" fill="#e8f7ef"/>
+      <text x="22" y="36" font-size="21" font-weight="800" fill="#1a1a2e">Taux de transformation</text>
+      <text x="22" y="68">Clients obtenus ÷ prospects contactés × 100</text>
+      <text x="22" y="104" font-weight="700" fill="#0f5132">8 ÷ 200 × 100 =</text>
+      <text x="518" y="106" text-anchor="end" font-size="30" font-weight="800" fill="#1a7a4a">4 %</text>
+    </g>
+    <g transform="translate(30 888)">
+      <rect width="540" height="128" rx="12" fill="#fff4e8"/>
+      <text x="22" y="36" font-size="21" font-weight="800" fill="#1a1a2e">Coût d'acquisition client (CAC)</text>
+      <text x="22" y="68">Budget prospection ÷ nouveaux clients</text>
+      <text x="22" y="104" font-weight="700" fill="#b5410b">2 400 € ÷ 8 =</text>
+      <text x="518" y="106" text-anchor="end" font-size="30" font-weight="800" fill="#f47c20">300 €</text>
+    </g>
+    <g transform="translate(30 1030)">
+      <rect width="540" height="100" rx="12" fill="#f1f3f5"/>
+      <text x="22" y="36" font-size="21" font-weight="800" fill="#1a1a2e">Délai moyen de conversion</text>
+      <text x="22" y="70">Temps entre le 1er contact et la signature</text>
+    </g>
+  </g>
+
+  <!-- CRM -->
+  <rect x="0" y="1150" width="600" height="90" fill="#1a1a2e"/>
+  <text x="30" y="1188" font-size="19" font-weight="800" fill="#ffffff">Le CRM enregistre chaque étape de l'entonnoir :</text>
+  <text x="30" y="1216" font-size="18" fill="#e8f7ef">c'est lui qui calcule ces indicateurs pour vous.</text>
+</svg>

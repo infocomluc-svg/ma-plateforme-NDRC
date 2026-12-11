@@ -13,3 +13,5 @@ PLATEFORME DE FORMATION ET TRAVAUX PRATIQUES BLOC 1 NDRC
 8. `quiz-marketing-strategique.html` : questionnaires du chapitre I bis (QCM par thème, examen blanc, classement SWOT, exercices rédigés corrigés par l'IA). Les questions sont dans `quiz-marketing-data.js` (la première option de chaque question est la bonne réponse) ; le moteur est `quiz-marketing.js`.
 9. `fiche-base.css` : mise en page commune des nouvelles pages de cours.
 10. `recherche-stage.html` : outil autonome de recherche de stage par code APE (API Recherche d'entreprises de l'État), avec liste de prospection, statuts, téléphone et export Excel ou CSV.
+11. `medias-data.js` et `medias.js` : catalogue et affichage des médias ciblés (infographies, vidéos Tubes, capsules audio). Un média s'affiche dans toute page qui contient `<div data-medias="notion"></div>` et charge ces deux scripts.
+12. `infographies/` : infographies SVG (fiche Prospection : méthode RFM, entonnoir de prospection et indicateurs).
