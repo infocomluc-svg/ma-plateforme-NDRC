@@ -10,16 +10,20 @@ const ALLOWED_ORIGINS = [
   "https://chatbot-btsndrc-client.neocities.org",  // ancienne version Neocities
 ];
 
-// 2. Modèles imposés côté serveur
-//    - dialogue   : rapide et économique, pour jouer le client et le conseiller modèle
-//    - evaluation : plus fin, pour le bilan (un seul appel par simulation)
+// 2. Modèles imposés côté serveur, avec leurs réglages
+//    - dialogue   : le moins cher, pour jouer le client, le prospect et le conseiller modèle
+//    - evaluation : plus fin, pour les bilans et les corrections notées
+//    La réflexion préalable est coupée : elle est facturée et peut couper les bilans.
+//    (« disabled » pour Haiku 5.5, « between_tools » pour Sonnet 5.5, selon la documentation)
 const MODELS = {
-  dialogue: "claude-haiku-4-5-20251001",
-  evaluation: "claude-sonnet-5-5",
+  dialogue: { model: "claude-haiku-5-5", thinking: { type: "disabled" } },
+  evaluation: { model: "claude-sonnet-5-5", thinking: { type: "between_tools" }, output_config: { effort: "medium" } },
 };
 
-// 3. Plafonds de longueur de réponse
-const MAX_TOKENS = { dialogue: 500, evaluation: 4000 };
+// 3. Plafonds de longueur de réponse. Haiku 5.5 découpe le texte plus finement que
+//    Haiku 4.5 (environ 30 % de tokens en plus) : MARGE évite de couper les répliques.
+const MAX_TOKENS = { dialogue: 700, evaluation: 4000 };
+const MARGE = { dialogue: 1.4, evaluation: 1.4 };
 
 // 4. Plafond quotidien, pour éviter l'explosion de la consommation.
 //    Une réplique compte 1 point, un bilan ou une correction 5 points.
@@ -111,8 +115,8 @@ export default {
       return json({ error: { type: "plafond", message: "Le nombre maximum de demandes à l'IA est atteint pour aujourd'hui. Réessayez demain." } }, 429, origin);
     }
     const payload = {
-      model: MODELS[purpose],
-      max_tokens: Math.min(Number(body.max_tokens) || 400, MAX_TOKENS[purpose]),
+      ...MODELS[purpose],
+      max_tokens: Math.min(Math.round((Number(body.max_tokens) || 400) * MARGE[purpose]), MAX_TOKENS[purpose]),
       system: body.system,
       messages: body.messages,
     };
