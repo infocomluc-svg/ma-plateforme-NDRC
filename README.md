@@ -22,3 +22,4 @@ PLATEFORME DE FORMATION ET TRAVAUX PRATIQUES BLOC 1 NDRC
 17. `acces-ia.js` : demande le code d'accès dès l'ouverture des simulations et de la prospection (attribut `data-porte`), et ailleurs quand le relais le réclame. Le code est vérifié par le relais (secret Cloudflare `CODE_ACCES`), jamais écrit ici.
 18. `simulations/voix.js` : lecture à voix haute des messages des personnages, avec la synthèse vocale du navigateur (gratuite, sans token).
 19. `prospection-email/codes-ape.js` : codes APE propres à la prospection (anciens et 2027), avec recherche par mot ou par famille. Indépendant de l'outil de stage.
+20. Codes APE de `recherche-stage.html` : anciens et NAF 2025. La page interroge le répertoire à l'ouverture et bascule seule quand il accepte les nouveaux codes.

@@ -159,7 +159,7 @@ tr.vide td{color:var(--mut);padding:18px 6px;padding-inline-start:6px!important;
 </style>
 <section class="band" id="codes">
   <h2>3. Codes APE utiles pour un stage commercial</h2>
-  <p class="meta">Cliquez sur un code pour le placer dans le formulaire. Nomenclature complète : recherchez « nomenclature NAF rév. 2 » sur insee.fr.</p>
+  <p class="meta">Cliquez sur un code pour le placer dans le formulaire. <span id="nomenclature"></span></p>
   <div class="codes" id="codelist"></div>
 </section>
 
@@ -192,28 +192,44 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
 <script>
 {
 const API='https://recherche-entreprises.api.gouv.fr/search';
+/* [ancien code NAF rév. 2, activité, codes NAF 2025, intitulé après la bascule ('' = ligne supprimée ou regroupée)]
+   Correspondances relevées le 30/12/2026 dans le répertoire (établissements portant les deux codes). */
 const GROUPS=[
- ['Grande distribution',[['47.11F','Hypermarchés'],['47.11D','Supermarchés'],['47.11C','Supérettes'],['47.11B','Commerce d\'alimentation générale'],['47.11E','Magasins multi-commerces'],['47.19A','Grands magasins'],['47.19B','Autres commerces en magasin non spécialisé']]],
- ['Mode, beauté, santé',[['47.71Z','Habillement'],['47.72A','Chaussure'],['47.72B','Maroquinerie et articles de voyage'],['47.77Z','Horlogerie, bijouterie'],['47.75Z','Parfumerie et produits de beauté'],['47.78A','Optique'],['47.73Z','Pharmacie']]],
- ['Maison, bricolage, jardin',[['47.52B','Bricolage (grandes surfaces)'],['47.52A','Quincaillerie, bricolage (petites surfaces)'],['47.53Z','Tapis, moquettes, revêtements'],['47.54Z','Électroménager'],['47.59A','Meubles'],['47.59B','Autres équipements du foyer'],['47.51Z','Textiles'],['47.76Z','Jardinerie, fleurs, animaux']]],
- ['Culture, loisirs, high-tech',[['47.41Z','Informatique'],['47.42Z','Téléphonie, télécommunications'],['47.43Z','Audio et vidéo'],['47.64Z','Articles de sport'],['47.65Z','Jeux et jouets'],['47.61Z','Livres'],['47.62Z','Journaux et papeterie'],['47.78C','Autres commerces spécialisés divers']]],
- ['Vente à distance et e-commerce',[['47.91A','Vente à distance, catalogue général'],['47.91B','Vente à distance, catalogue spécialisé']]],
- ['Automobile et deux-roues',[['45.11Z','Commerce de voitures'],['45.19Z','Commerce d\'autres véhicules'],['45.20A','Entretien et réparation de voitures'],['45.32Z','Équipements automobiles'],['45.40Z','Motos et scooters'],['77.11A','Location courte durée de voitures']]],
- ['Commerce de gros (vente aux professionnels)',[['46.90Z','Commerce de gros non spécialisé'],['46.39B','Commerce de gros alimentaire'],['46.73A','Bois et matériaux de construction'],['46.43Z','Électroménager et électronique'],['46.51Z','Ordinateurs et logiciels'],['46.19B','Intermédiaires du commerce']]],
- ['Banque, assurance, immobilier',[['64.19Z','Banques'],['65.11Z','Assurance vie'],['65.12Z','Assurances (hors vie)'],['66.22Z','Agents et courtiers d\'assurances'],['66.19B','Autres services financiers'],['68.31Z','Agences immobilières']]],
- ['Tourisme, restauration, loisirs',[['79.11Z','Agences de voyage'],['79.12Z','Voyagistes'],['55.10Z','Hôtels'],['56.10A','Restauration traditionnelle'],['56.10C','Restauration rapide'],['93.13Z','Salles de sport'],['93.29Z','Autres activités récréatives et de loisirs']]],
- ['Services aux entreprises, communication, digital',[['73.11Z','Agences de publicité'],['73.12Z','Régies publicitaires'],['73.20Z','Études de marché et sondages'],['70.21Z','Relations publiques et communication'],['70.22Z','Conseil aux entreprises'],['82.20Z','Centres d\'appels'],['78.20Z','Travail temporaire (intérim)'],['61.20Z','Opérateurs de téléphonie mobile'],['62.02A','Conseil en informatique'],['58.29C','Édition de logiciels']]]
+ ['Grande distribution',[['47.11F','Hypermarchés',['47.11K']],['47.11D','Supermarchés',['47.11J']],['47.11C','Supérettes',['47.11H']],['47.11B','Commerce d\'alimentation générale',['47.11G']],['47.11E','Magasins multi-commerces',['47.11J'],''],['47.19A','Grands magasins',['47.12G']],['47.19B','Autres commerces en magasin non spécialisé',['47.12H']]]],
+ ['Mode, beauté, santé',[['47.71Z','Habillement',['47.71Y']],['47.72A','Chaussure',['47.72G']],['47.72B','Maroquinerie et articles de voyage',['47.72H']],['47.77Z','Horlogerie, bijouterie',['47.77Y']],['47.75Z','Parfumerie et produits de beauté',['47.75Y']],['47.78A','Optique',['47.74G']],['47.73Z','Pharmacie',['47.73Y']]]],
+ ['Maison, bricolage, jardin',[['47.52B','Bricolage (grandes surfaces)',['47.52H']],['47.52A','Quincaillerie, bricolage (petites surfaces)',['47.52G']],['47.53Z','Tapis, moquettes, revêtements',['47.53Y']],['47.54Z','Électroménager',['47.54Y']],['47.59A','Meubles',['47.55G']],['47.59B','Autres équipements du foyer',['47.55H']],['47.51Z','Textiles',['47.51Y']],['47.76Z','Jardinerie, fleurs, animaux',['47.76Y']]]],
+ ['Culture, loisirs, high-tech',[['47.41Z','Informatique',['47.40Y'],'Informatique, téléphonie, audio et vidéo'],['47.42Z','Téléphonie, télécommunications',['47.40Y'],''],['47.43Z','Audio et vidéo',['47.40Y'],''],['47.64Z','Articles de sport',['47.63Y']],['47.65Z','Jeux et jouets',['47.64Y']],['47.61Z','Livres',['47.61Y']],['47.62Z','Journaux et papeterie',['47.62Y']],['47.78C','Autres commerces spécialisés divers',['47.78H']]]],
+ ['Vente à distance et e-commerce',[['47.91A','Vente à distance, catalogue général',[],''],['47.91B','Vente à distance, catalogue spécialisé',[],'']]],
+ ['Automobile et deux-roues',[['45.11Z','Commerce de voitures',['47.81Y'],'Commerce de voitures et d\'autres véhicules'],['45.19Z','Commerce d\'autres véhicules',['47.81Y','46.71H'],''],['45.20A','Entretien et réparation de voitures',['95.31G']],['45.32Z','Équipements automobiles',['47.82Y']],['45.40Z','Motos et scooters',['47.83Y','95.32Y']],['77.11A','Location courte durée de voitures',['77.11Y']]]],
+ ['Commerce de gros (vente aux professionnels)',[['46.90Z','Commerce de gros non spécialisé',['46.90Y']],['46.39B','Commerce de gros alimentaire',['46.39Y']],['46.73A','Bois et matériaux de construction',['46.83G']],['46.43Z','Électroménager et électronique',['46.43H']],['46.51Z','Ordinateurs et logiciels',['46.50Y']],['46.19B','Intermédiaires du commerce',['46.19H']]]],
+ ['Banque, assurance, immobilier',[['64.19Z','Banques',['64.19Y']],['65.11Z','Assurance vie',['65.11Y']],['65.12Z','Assurances (hors vie)',['65.12Y']],['66.22Z','Agents et courtiers d\'assurances',['66.22Y']],['66.19B','Autres services financiers',['66.19H']],['68.31Z','Agences immobilières',['68.31Y']]]],
+ ['Tourisme, restauration, loisirs',[['79.11Z','Agences de voyage',['79.11Y']],['79.12Z','Voyagistes',['79.12Y']],['55.10Z','Hôtels',['55.10Y']],['56.10A','Restauration traditionnelle',['56.11G']],['56.10C','Restauration rapide',['56.11J']],['93.13Z','Salles de sport',['93.13Y']],['93.29Z','Autres activités récréatives et de loisirs',['93.29Y']]]],
+ ['Services aux entreprises, communication, digital',[['73.11Z','Agences de publicité',['73.11Y']],['73.12Z','Régies publicitaires',['73.12Y']],['73.20Z','Études de marché et sondages',['73.20Y']],['70.21Z','Relations publiques et communication',['73.30Y']],['70.22Z','Conseil aux entreprises',['70.20Y']],['82.20Z','Centres d\'appels',['82.20Y']],['78.20Z','Travail temporaire (intérim)',['78.20G']],['61.20Z','Opérateurs de téléphonie mobile',['61.10Y','61.90Y'],'Opérateurs de télécommunications'],['62.02A','Conseil en informatique',['62.20G']],['58.29C','Édition de logiciels',['58.29Y']]]]
 ];
 const EFF={NN:'Effectif inconnu','00':'0 salarié','01':'1 à 2 salariés','02':'3 à 5 salariés','03':'6 à 9 salariés','11':'10 à 19 salariés','12':'20 à 49 salariés','21':'50 à 99 salariés','22':'100 à 199 salariés','31':'200 à 249 salariés','32':'250 à 499 salariés','41':'500 à 999 salariés','42':'1 000 à 1 999 salariés','51':'2 000 à 4 999 salariés','52':'5 000 à 9 999 salariés','53':'10 000 salariés et plus'};
 const ORDER=['01','02','03','11','12','21','22','31','32','41','42','51','52','53'];
-const LIB={};GROUPS.forEach(g=>g[1].forEach(([c,l])=>LIB[c]=l));
+const TOUT=GROUPS.flatMap(([g,a],i)=>a.map(([old,lib,neuf,lib25])=>({i,old,lib,neuf,lib25:lib25??lib})));
+let NAF25=false; // passe à true dès que le répertoire accepte les nouveaux codes (voir plus bas)
+const LIB={};TOUT.forEach(x=>{LIB[x.old]=x.lib;if(x.lib25)x.neuf.forEach(c=>LIB[c]??=x.lib25)});
+// Traduit une liste de codes vers l'une ou l'autre nomenclature ; un code inconnu reste tel quel
+const traduire=(codes,versNeuf)=>[...new Set(codes.flatMap(c=>{
+  if(versNeuf){const x=TOUT.find(x=>x.old===c);return x?x.neuf:[c]}
+  const l=TOUT.filter(x=>x.neuf.includes(c));return l.length?l.map(x=>x.old):[c]}))];
 const STATUTS=['À contacter','Contactée','À relancer','Entretien prévu','Refus','Stage accepté'];
 const KEY='stageAPE.liste.v1';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // Liste courte et codes
-$('preset').innerHTML+=GROUPS.map(([g,a])=>`<optgroup label="${esc(g)}">${a.map(([c,l])=>`<option value="${c}">${c} — ${esc(l)}</option>`).join('')}</optgroup>`).join('')+'<optgroup label="Autre"><option value="__autre">Autre code (je le tape moi-même)</option></optgroup>';
+const cleDe=x=>NAF25?x.neuf.join(','):x.old,codeVu=x=>NAF25?x.neuf[0]:x.old;
+const vue=()=>GROUPS.map(([g],i)=>[g,TOUT.filter(x=>x.i===i&&(!NAF25||x.lib25)).map(x=>[cleDe(x),codeVu(x),NAF25?x.lib25:x.lib]),i]).filter(g=>g[1].length);
+const choixVide=$('preset').innerHTML;
+function dessinerCodes(){
+  $('preset').innerHTML=choixVide+vue().map(([g,a])=>`<optgroup label="${esc(g)}">${a.map(([k,c,l])=>`<option value="${k}">${c} — ${esc(l)}</option>`).join('')}</optgroup>`).join('')+'<optgroup label="Autre"><option value="__autre">Autre code (je le tape moi-même)</option></optgroup>';
+  $('codelist').innerHTML=vue().map(([g,a,i])=>`<div class="grp"><h3><span class="ico" aria-hidden="true">${ICO[i]||'🏢'}</span>${esc(g)}</h3>${a.map(([k,c,l])=>`<button type="button" data-c="${k}"><b>${c}</b>${esc(l)}</button>`).join('')}</div>`).join('');
+  document.querySelectorAll('#rue button').forEach(b=>{const x=TOUT.find(x=>x.old===(b.dataset.old||=b.dataset.c));b.dataset.c=cleDe(x);b.querySelector('small').textContent=codeVu(x);b.setAttribute('aria-label',b.querySelector('b').textContent+', code APE '+codeVu(x))});
+  $('nomenclature').textContent=NAF25?'Ces codes suivent la nouvelle nomenclature (NAF 2025). La vente à distance n\'a plus de code propre : ces entreprises sont classées selon ce qu\'elles vendent. Vous pouvez encore taper un ancien code de cette liste, il sera traduit.':'Ces codes changent début janvier 2027 (NAF 2025). Cette page basculera toute seule.';
+}
 function setPreset(v){
   $('preset').value=v;
   const autre=v==='__autre';
@@ -223,8 +239,15 @@ function setPreset(v){
 $('preset').addEventListener('change',e=>setPreset(e.target.value));
 const ICO=['🛒','👗','🛋️','🎧','📦','🚗','🏭','🏦','✈️','💡'];
 const ICO1={'47.64Z':'👟','47.78A':'👓','47.73Z':'💊','47.75Z':'💄','47.77Z':'💍','47.61Z':'📚','47.65Z':'🧸','47.76Z':'🌷','68.31Z':'🏠','55.10Z':'🏨','56.10A':'🍽️','56.10C':'🍔','93.13Z':'🏋️'};
-const icoDe=c=>ICO1[c]||ICO[GROUPS.findIndex(g=>g[1].some(x=>x[0]===c))]||'🏢';
-$('codelist').innerHTML=GROUPS.map(([g,a],i)=>`<div class="grp"><h3><span class="ico" aria-hidden="true">${ICO[i]||'🏢'}</span>${esc(g)}</h3>${a.map(([c,l])=>`<button type="button" data-c="${c}"><b>${c}</b>${esc(l)}</button>`).join('')}</div>`).join('');
+const icoDe=c=>{const x=TOUT.find(x=>x.old===c)||TOUT.find(x=>x.lib25&&x.neuf.includes(c));return x?ICO1[x.old]||ICO[x.i]:'🏢'};
+dessinerCodes();
+// Le répertoire refuse les nouveaux codes avant la bascule et les accepte après : on le lui demande
+fetch(API+'?activite_principale=47.73Y&per_page=1').then(r=>r.ok?r.json():null).then(j=>{
+  if(!j||!j.total_results)return;
+  const v=$('preset').value,x=TOUT.find(x=>x.old===v);NAF25=true;dessinerCodes();
+  if(x){const y=x.lib25?x:TOUT.find(y=>y.lib25&&x.neuf.length&&y.neuf.includes(x.neuf[0]));setPreset(y?cleDe(y):'')}
+  else if(v==='__autre')$('preset').value=v;
+}).catch(()=>{});
 $('codelist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setPreset(b.dataset.c);location.hash='recherche';$('lieu').focus()});
 
 $('rue').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setPreset(b.dataset.c);$('recherche').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});$('lieu').focus({preventScroll:true})});
@@ -293,9 +316,13 @@ const keepEtab=e=>{
 const normApe=v=>v.split(/[,;\s]+/).filter(Boolean).map(c=>{c=c.toUpperCase().replace(/[^0-9A-Z]/g,'');return /^\d{4}[A-Z]$/.test(c)?c.slice(0,2)+'.'+c.slice(2):null});
 function params(p){
   const q=new URLSearchParams({page:p,per_page:25});
-  const codes=normApe($('ape').value);
+  let codes=normApe($('ape').value);
   if(codes.some(c=>!c))throw new Error('Code APE non reconnu : il faut 4 chiffres et une lettre, par exemple 47.71Z.');
-  if(codes.length)q.set('activite_principale',codes.join(','));
+  if(codes.length){
+    codes=p===1?traduire(codes,NAF25):crit.codes;
+    if(!codes.length)throw new Error('Ce code n\'existe plus depuis 2027. Choisissez une activité selon les produits vendus.');
+    q.set('activite_principale',codes.join(','));
+  }
   const lieu=$('lieu').value.trim().toUpperCase();
   if(/^\d{5}$/.test(lieu))q.set('code_postal',lieu);
   else if(/^(\d{2,3}|2A|2B)$/.test(lieu))q.set('departement',lieu);
@@ -355,7 +382,13 @@ async function run(p){
   let q;try{q=params(p)}catch(err){st.className='status err';st.textContent=err.message;return}
   st.textContent='Recherche en cours…';$('go').disabled=true;$('more').hidden=true;
   try{
-    const r=await fetch(API+'?'+q);
+    let r=await fetch(API+'?'+q);
+    // Code refusé : on essaie son équivalent dans l'autre nomenclature
+    if(r.status===400&&p===1&&crit.codes.length){
+      const alt=traduire(crit.codes,!NAF25);
+      if(alt.length&&alt.join()!==crit.codes.join()){q.set('activite_principale',alt.join(','));const r2=await fetch(API+'?'+q);if(r2.ok){r=r2;crit.codes=alt}}
+      if(r.status===400)throw new Error('Le répertoire ne reconnaît pas ce code APE. Vérifiez-le sur insee.fr.');
+    }
     if(r.status===429)throw new Error('Trop de recherches d\'un coup : attendez quelques secondes et relancez.');
     if(!r.ok)throw new Error('Le service a répondu avec une erreur ('+r.status+').');
     const json=await r.json();last=json;page=p;
