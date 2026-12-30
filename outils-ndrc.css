@@ -147,3 +147,15 @@ body.page-outil{
 .autre .large{grid-column:1/-1}
 .page-outil #form .grid{background:none;border:0;padding:0}
 @media(max-width:700px){.autre{grid-template-columns:minmax(0,1fr)}}
+.trouve{background:var(--fond);border-radius:14px;padding:16px}
+.familles{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.familles button{min-height:40px;padding:6px 14px;border:1.5px solid var(--ciel-2);border-radius:999px;background:#fff;color:var(--marine);font-weight:700;font-size:.9rem;cursor:pointer}
+.familles button:hover{border-color:var(--lien)}
+.familles button[aria-pressed=true]{background:var(--marine);border-color:var(--marine);color:#fff}
+.codes-ape{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:330px;overflow:auto}
+.codes-ape button{width:100%;min-height:46px;display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--marine);padding:8px 12px;cursor:pointer;font-size:.93rem;line-height:1.3}
+.codes-ape button:hover{border-color:var(--lien)}
+.codes-ape button b{color:var(--lien);font-variant-numeric:tabular-nums;flex:none}
+.codes-ape button[aria-pressed=true]{background:var(--cyan-pale);border-color:var(--cyan)}
+.trouve .meta{margin:12px 0 0}.trouve .meta:empty{display:none}.trouve .meta a{color:var(--lien);font-weight:700}
+@media(max-width:700px){.codes-ape{grid-template-columns:minmax(0,1fr)}}
