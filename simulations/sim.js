@@ -315,6 +315,7 @@ ${json}
         </div>
         <div class="composer-foot">
           <span class="hint" id="hint">La simulation démarre dans un instant.</span>
+          ${V.possible ? `<label class="voix-choix voix-choix--court"><input type="checkbox" data-voix><span>Voix</span></label>` : ""}
           <button class="btn btn--ghost" id="takeOver">Je prends la main</button>
           <button class="btn btn--primary" id="finish" hidden disabled>Terminer et voir mon bilan</button>
         </div>
@@ -345,6 +346,7 @@ ${json}
       </div>
       <p class="who-note">${resultsOn() ? "Votre bilan sera transmis à votre formateur sous ce nom." : "Ce nom figurera sur votre bilan."}</p>
       <p class="who-error" id="whoError" role="alert" hidden></p>
+      ${V.possible ? `<label class="voix-choix"><input type="checkbox" data-voix><span>Écouter l'échange à voix haute <small>Prévoyez un casque en classe.</small></span></label>` : ""}
     </form>
     <button class="btn btn--primary btn--xl" id="start" form="who" type="submit" ${proxyMissing() ? "disabled" : ""}>Lancer la simulation</button>
     <a class="intro-back" href="index.html">Choisir un autre scénario</a>
@@ -357,12 +359,38 @@ ${json}
   // ── Affichage des messages
   function scrollDown() { const m = $("messages"); m.scrollTop = m.scrollHeight; }
 
+  // ── Voix des personnages (voix.js, synthèse vocale du navigateur)
+  const V = window.VOIX || { possible: false, auto: false, lire: async () => {}, arreter() {} };
+  const HAUT_PARLEUR = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="hp" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="ondes" d="M15 9a4 4 0 0 1 0 6M17.6 6.4a8 8 0 0 1 0 11.2"/><path class="stop" d="M7 7h10v10H7z"/></svg>`;
+  let lecture = Promise.resolve();
+  function dire(e, b) {
+    const client = e.role === "client", cliente = /^(Mme|Mlle)/.test(S.clientName);
+    lecture = V.lire(e.text, {
+      femme: client ? cliente : e.role === "advisor" && !cliente, // conseiller modèle : voix opposée à celle du client
+      humeur: e.mood || 3, age: client ? parseInt(S.clientDesc, 10) || 40 : 40, b,
+    });
+    return lecture;
+  }
+  function reglerVoix(on) {
+    V.auto = on;
+    if (!on) V.arreter();
+    document.querySelectorAll("[data-voix]").forEach((c) => { c.checked = on; });
+  }
+
   function addBubble(e) {
     const who = e.role === "client" ? S.clientName : e.role === "advisor" ? "Conseiller modèle" : e.role === "manager" ? `${M.name}, ${M.role}` : e.ctx === "manager" ? `Vous, à ${M.name}` : "Vous";
     const badge = e.role === "client" && e.mood ? `<span class="msg-mood" title="${MOODS[e.mood - 1].label}">${MOODS[e.mood - 1].face}</span>` : "";
     const div = document.createElement("div");
     div.className = `msg msg--${e.role}`;
     div.innerHTML = `<div class="msg-who">${badge}${esc(who)}</div><div class="bubble">${fmt(e.text)}</div>`;
+    if (V.possible && e.role !== "student") {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "ecoute"; b.innerHTML = HAUT_PARLEUR;
+      b.setAttribute("aria-label", "Écouter ce message"); b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", () => (b.getAttribute("aria-pressed") === "true" ? V.arreter() : dire(e, b)));
+      div.querySelector(".msg-who").appendChild(b);
+      if (V.auto && state.phase !== "done") dire(e, b);
+    }
     $("messages").appendChild(div);
     scrollDown();
   }
@@ -450,6 +478,7 @@ ${json}
           pushClient(await callAI(clientSystem(), clientMessages(), 350, "dialogue"));
           hideTyping();
         }
+        await lecture;
         await wait(600);
       }
       if (state.transcript[state.transcript.length - 1].role !== "client") {
@@ -483,6 +512,7 @@ ${json}
     if ((state.phase !== "student" && state.phase !== "manager") || state.busy) return;
     const text = $("input").value.trim();
     if (!text) return;
+    V.arreter();
     $("input").value = "";
     autosize();
     if (state.phase === "manager") {
@@ -604,6 +634,7 @@ ${json}
   }
 
   async function evaluate() {
+    V.arreter();
     const box = $("debrief");
     box.hidden = false;
     document.body.classList.add("is-debrief");
@@ -822,8 +853,9 @@ ${json}
     state.phase = "model";
     updateProgress();
     await wait(400);
-    if (M) { push({ role: "manager", text: M.briefing }); await wait(1200); }
+    if (M) { push({ role: "manager", text: M.briefing }); await lecture; await wait(1200); }
     pushClient(`${S.firstMessage} [[humeur:${START_MOOD}]]`);
+    await lecture;
     await wait(700);
     runModel();
   }
@@ -857,6 +889,10 @@ ${json}
     if (known) { $("whoFirst").value = known.prenom; $("whoInitial").value = known.initiale; }
     $("whoInitial").addEventListener("input", (e) => { e.target.value = e.target.value.toLocaleUpperCase("fr"); });
     $("who").addEventListener("input", () => { $("whoError").hidden = true; });
+    document.querySelectorAll("[data-voix]").forEach((c) => {
+      c.checked = V.auto;
+      c.addEventListener("change", () => reglerVoix(c.checked));
+    });
     $("send").addEventListener("click", send);
     $("input").addEventListener("input", autosize);
     $("input").addEventListener("keydown", (e) => {
@@ -864,6 +900,7 @@ ${json}
     });
     $("takeOver").addEventListener("click", (e) => {
       state.skip = true;
+      V.arreter();
       e.currentTarget.disabled = true;
       e.currentTarget.textContent = "Passage de relais…";
     });

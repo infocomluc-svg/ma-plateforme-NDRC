@@ -20,3 +20,4 @@ PLATEFORME DE FORMATION ET TRAVAUX PRATIQUES BLOC 1 NDRC
 15. `prospection-email/` : modèles d'emails (`modeles.js` et `modeles-emails.xlsx`), échange avec le prospect (`echange.js`, même relais IA que les simulations), pièces jointes PDF, script Google `Code.gs` et guide `LISEZ-MOI.md`.
 16. `outils-ndrc.css` : habillage commun des outils de recherche de stage (or) et de prospection par email (cyan), chargé après `theme-ndrc.css`.
 17. `acces-ia.js` : demande le code d'accès dès l'ouverture des simulations et de la prospection (attribut `data-porte`), et ailleurs quand le relais le réclame. Le code est vérifié par le relais (secret Cloudflare `CODE_ACCES`), jamais écrit ici.
+18. `simulations/voix.js` : lecture à voix haute des messages des personnages, avec la synthèse vocale du navigateur (gratuite, sans token).
