@@ -67,7 +67,8 @@ FORMAT : uniquement un objet JSON valide, sans texte autour. Dans les textes, ja
 "points" contient exactement 5 éléments, n de 1 à 5.`;
   }
 
-  const enTexte = (v) => `Objet : ${v.objet || "(vide)"}\nPièce jointe : ${v.piece || "aucune"}\nRendez-vous proposé (champ creneau) : ${v.creneau || "(vide)"}\n\n${v.corps}\n\nPhrases personnalisées : ${v.phrases.length ? v.phrases.map((p, i) => `\n- prospect ${i + 1} (${p.activite}) : ${p.phrase || "(vide)"}`).join("") : "aucun prospect sélectionné"}`;
+  const a = (v, champ) => new RegExp("\\{\\{\\s*" + champ).test(v.objet + v.corps);
+  const enTexte = (v) => `Objet : ${v.objet || "(vide)"}\nPièce jointe : ${v.piece || "aucune"}${a(v, "creneau") ? `\nLe champ {{creneau}} s'affichera ainsi chez le prospect : ${v.creneau || "(rien, l'étudiant ne l'a pas rempli)"}` : ""}\n\n${v.corps}\n\nPhrases personnalisées${a(v, "personnalisation") || a(v, "accroche") ? "" : " (écrites, mais elles n'apparaîtront PAS : le champ {{personnalisation}} n'est pas dans le message)"} : ${v.phrases.length ? v.phrases.map((p, i) => `\n- prospect ${i + 1} (${p.activite}) : ${p.phrase || "(vide)"}`).join("") : "aucun prospect sélectionné"}`;
 
   async function demander(c, version, precedente) {
     const m = (t) => masquer(t, c.noms);
