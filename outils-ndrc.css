@@ -67,7 +67,7 @@ body.page-outil{
 .page-outil .status{color:var(--marine)}.page-outil .status.err{color:var(--bad)}
 
 /* ── Cibles à cliquer (prospection) */
-.cibles{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px;margin:0 0 18px;padding:0;border:0}
+.cibles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px;padding:0;border:0}
 .cibles legend{font-weight:700;padding:0 0 10px}
 .cibles button{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;color:var(--marine);font-weight:700;font-size:.92rem;line-height:1.25}
 .cibles button:hover{border-color:var(--lien)}
@@ -139,3 +139,11 @@ body.page-outil{
 }
 @media(max-width:480px){.page-outil .res li .add,.page-outil #res li .add{grid-column:1/-1;width:100%}.page-outil .scroll{padding:4px 12px}}
 @media(prefers-reduced-motion:reduce){.lettre .loupe,.vitrine{animation:none;transition:none}}
+
+/* ── Code APE des cibles (prospection) */
+.cibles button em .ape{display:block;color:var(--lien);font-weight:800;font-variant-numeric:tabular-nums}
+.cibles button[aria-pressed=true] em .ape{color:#fff}
+.autre{display:grid;grid-template-columns:1fr 1.4fr 1.6fr;gap:16px;align-items:start;padding-bottom:18px;margin-bottom:18px;border-bottom:1.5px solid var(--line)}
+.autre .large{grid-column:1/-1}
+.page-outil #form .grid{background:none;border:0;padding:0}
+@media(max-width:700px){.autre{grid-template-columns:minmax(0,1fr)}}

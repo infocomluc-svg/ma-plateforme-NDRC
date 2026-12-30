@@ -77,7 +77,7 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme-ndrc.css">
-<link rel="stylesheet" href="outils-ndrc.css">
+<link rel="stylesheet" href="outils-ndrc.css?v=2">
 </head>
 <body class="page-outil outil-prosp">
 <header class="ot-hero">
@@ -103,12 +103,17 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
   <h2>1. Trouver des prospects</h2>
   <p class="intro">Un revendeur achète pour revendre. Un prescripteur conseille le produit à ses patients ou à ses adhérents. Le message ne sera pas le même.</p>
   <fieldset class="cibles" id="cibles"><legend>Qui voulez-vous contacter ?</legend></fieldset>
-  <form class="grid" id="form">
+  <form id="form"><div class="autre" id="autrebox" hidden>
+    <div class="f"><label for="acode">Code APE</label><input id="acode" maxlength="6" autocomplete="off" placeholder="91.01Z"><small><a href="recherche-stage.html#codes" target="_blank" rel="noopener">Liste de codes APE</a></small></div>
+    <div class="f"><label for="anom">Activité visée</label><input id="anom" maxlength="40" autocomplete="off" placeholder="bibliothèque"></div>
+    <div class="f"><label for="atype">Rôle</label><select id="atype"><option value="autrerev">Revendeur : il achète pour revendre</option><option value="autrepre">Prescripteur : il conseille</option></select></div>
+    <div class="f large"><label for="apourquoi">Pourquoi cette cible ?</label><input id="apourquoi" maxlength="250" autocomplete="off" placeholder="Son lien avec les personnes malvoyantes"><small>Une phrase complète. Elle figurera dans votre fichier CSV.</small></div>
+  </div><div class="grid">
     <div class="f"><label id="ciblelab">Cible choisie</label><strong id="ciblenom"></strong><select id="cible" class="sr" tabindex="-1" aria-labelledby="ciblelab"></select><small id="cibleinfo"></small></div>
     <div class="f"><label for="lieu">Lieu</label><input id="lieu" inputmode="numeric" autocomplete="off" placeholder="59140 ou 59"><small>Code postal ou département.</small></div>
     <div class="f"><label for="mot">Nom (facultatif)</label><input id="mot" autocomplete="off"><small>Pour affiner la recherche.</small></div>
     <div class="go"><button class="btn" id="go">Rechercher</button></div>
-  </form>
+  </div></form>
   <p class="status" id="status" aria-live="polite"></p>
   <ul class="liste" id="res"></ul>
   <button class="btn ghost" id="more" style="margin-top:16px" hidden>Afficher plus de résultats</button>
@@ -195,8 +200,8 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
 <section class="band guide" id="guide">
   <h2>6. Méthode</h2>
   <ol>
-    <li><strong>Cibler.</strong> Choisissez une cible, puis un lieu. Peu de prospects bien choisis valent mieux qu'une longue liste.</li>
-    <li><strong>Vérifier.</strong> Le code APE décrit l'activité déclarée. Ouvrez la fiche officielle et le site web avant de sélectionner.</li>
+    <li><strong>Cibler.</strong> Chaque carte correspond à un code APE, que l'outil utilise pour interroger le répertoire. Avec « Autre code APE », vous cherchez vous-même le code d'une nouvelle cible. Peu de prospects bien choisis valent mieux qu'une longue liste.</li>
+    <li><strong>Vérifier.</strong> Le code APE décrit l'activité principale déclarée : il peut être ancien ou trop large. Ouvrez la fiche officielle et le site web avant de sélectionner.</li>
     <li><strong>Personnaliser.</strong> Un modèle fait gagner du temps, mais chaque prospect doit y lire une phrase écrite pour lui.</li>
     <li><strong>Construire le message.</strong> Suivez l'ordre : accroche (une question ou un problème du client), présentation, phrase personnalisée, bénéfices pour le prospect, puis appel à l'action daté. C'est la logique AIDA : attention, intérêt, désir, action.</li>
     <li><strong>Respecter le droit.</strong> Entre professionnels, la prospection par email est possible sans accord préalable si la personne est informée, peut s'opposer, et si l'offre concerne son métier. Chaque email indique qui écrit, comment se désinscrire et où lire la politique de confidentialité (source : CNIL).</li>
@@ -233,15 +238,20 @@ const CIBLES={
  association:{ico:'🤝',nom:'Associations de personnes malvoyantes',type:'Prescripteur',mots:['aveugles','malvoyants','deficients visuels','valentin hauy'],act:'votre association',info:'Recherche par mots-clés : vérifiez chaque résultat.'},
  ophtalmo:{ico:'👁️',nom:'Ophtalmologues',type:'Prescripteur',old:['86.22C'],neuf:['86.22Y'],mots:['ophtalmo'],act:'votre cabinet',info:'Liste incomplète : beaucoup exercent sous leur seul nom.'},
  ehpad:{ico:'🏡',nom:'EHPAD',type:'Prescripteur',old:['87.10A'],neuf:['87.10G'],act:'votre établissement',info:'Résidents âgés, équipes soignantes.'},
- domicile:{ico:'🧺',nom:'Aide à domicile',type:'Prescripteur',old:['88.10A'],neuf:['88.10G'],act:'votre service',info:'Au contact quotidien des personnes âgées.'}
+ domicile:{ico:'🧺',nom:'Aide à domicile',type:'Prescripteur',old:['88.10A'],neuf:['88.10G'],act:'votre service',info:'Au contact quotidien des personnes âgées.'},
+ autre:{ico:'🔎',nom:'Autre code APE',libre:true,info:'Imaginez une cible, trouvez son code, justifiez votre choix.'}
 };
 const optC=['Revendeur','Prescripteur'].map(t=>`<optgroup label="${t}s">${Object.entries(CIBLES).filter(([,c])=>c.type===t).map(([k,c])=>`<option value="${k}">${esc(c.nom)}</option>`).join('')}</optgroup>`).join('');
-$('cible').innerHTML=optC;
+$('cible').innerHTML=optC+'<option value="autre">Autre code APE</option>';
+// Code affiché : nomenclature en vigueur (elle change le 1er janvier 2027)
+const NAF25=new Date()>=new Date(2027,0,1);
+const codeDe=c=>c.libre?'Votre choix':c.old?'APE '+(NAF25?c.neuf:c.old)[0]:'Mots-clés';
 $('mcible').innerHTML=optC.replace('</optgroup>','<option value="autrerev">Autre revendeur</option></optgroup>').replace(/<\/optgroup>$/,'<option value="orthoptiste">Orthoptiste</option><option value="autrepre">Autre prescripteur</option></optgroup>');
 const HORS={autrerev:{type:'Revendeur',act:'votre magasin'},orthoptiste:{type:'Prescripteur',act:'votre cabinet'},autrepre:{type:'Prescripteur',act:'votre structure'}};
 const defC=k=>CIBLES[k]||HORS[k]||HORS.autrepre;
-const infoC=()=>{const c=CIBLES[$('cible').value];$('cibleinfo').textContent=c.type+'. '+c.info;$('ciblenom').textContent=c.nom;document.querySelectorAll('#cibles button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===$('cible').value))};
-$('cibles').insertAdjacentHTML('beforeend',Object.entries(CIBLES).map(([k,c])=>`<button type="button" data-k="${k}"><span class="ico" aria-hidden="true">${c.ico}</span>${esc(c.nom)}<em>${c.type}</em></button>`).join(''));
+const infoC=()=>{const c=CIBLES[$('cible').value];$('autrebox').hidden=!c.libre;['acode','anom','apourquoi'].forEach(i=>$(i).required=!!c.libre);
+  $('cibleinfo').textContent=c.libre?c.info:`${c.type}. ${c.old?`Code APE ${c.old.join(', ')} (${c.neuf.join(', ')} à partir de 2027)`+(c.mots?` et mot-clé « ${c.mots[0]} »`:''):'Pas de code APE propre à ces associations : recherche par mots-clés'}. ${c.info}`;$('ciblenom').textContent=c.nom;document.querySelectorAll('#cibles button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===$('cible').value))};
+$('cibles').insertAdjacentHTML('beforeend',Object.entries(CIBLES).map(([k,c])=>`<button type="button" data-k="${k}"><span class="ico" aria-hidden="true">${c.ico}</span>${esc(c.nom)}<em><b class="ape">${codeDe(c)}</b>${c.type||'À vous de jouer'}</em></button>`).join(''));
 $('cibles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('cible').value=b.dataset.k;infoC()});
 $('cible').addEventListener('change',infoC);infoC();
 
@@ -272,7 +282,7 @@ async function chercher(p){
   try{
     let js=await requetes(etat,p);
     const rien=js.every(j=>!j.total_results);
-    if(p===1&&rien&&etat.codes&&etat.codes===etat.c.old){etat.codes=etat.c.neuf;const js2=await requetes(etat,p);if(js2.every(j=>j.refus)&&js.every(j=>j.refus))throw new Error('Le répertoire refuse ces codes d\'activité. Prévenez votre professeur.');js=js2}
+    if(p===1&&rien&&etat.codes&&etat.codes===etat.c.old){etat.codes=etat.c.neuf;const js2=await requetes(etat,p);if(js2.every(j=>j.refus)&&js.every(j=>j.refus))throw new Error(etat.c.libre?'Le répertoire ne reconnaît pas ce code APE. Vérifiez-le dans la liste.':'Le répertoire refuse ces codes d\'activité. Prévenez votre professeur.');js=js2}
     if(p===1){res=[];$('res').innerHTML=''}
     const c=etat.c,debut=res.length,vus=new Set(res.map(x=>x.id));
     for(const j of js)for(const r of j.results||[]){
@@ -282,7 +292,7 @@ async function chercher(p){
         if(!ok||e.etat_administratif==='F'||!e.siret||vus.has(e.siret))continue;vus.add(e.siret);
         const ens=(e.liste_enseignes||[])[0]||e.nom_commercial||'',nom=r.nom_complet||'Établissement';
         const reseau=(r.nombre_etablissements_ouverts||1)>10,d=dirigeant(r);
-        res.push({id:e.siret,nom:ens&&!nom.toUpperCase().includes(ens.toUpperCase())?ens+' ('+nom+')':nom,court:ens||nom.replace(/\s*\(.*$/,''),adr:e.adresse||'',ville:titre(e.libelle_commune),cible:etat.cle,ape:e.activite_principale||'',dir:d,reseau});
+        res.push({id:e.siret,nom:ens&&!nom.toUpperCase().includes(ens.toUpperCase())?ens+' ('+nom+')':nom,court:ens||nom.replace(/\s*\(.*$/,''),adr:e.adresse||'',ville:titre(e.libelle_commune),cible:etat.cle,act:etat.act,motif:etat.motif,ape:e.activite_principale||'',dir:d,reseau});
       }
     }
     $('res').insertAdjacentHTML('beforeend',res.slice(debut).map((x,k)=>carte(x,debut+k)).join(''));
@@ -296,7 +306,7 @@ const choisi=id=>sel.some(x=>x.id===id);
 function carte(x,i){
   const g=q=>'https://www.google.com/search?q='+encodeURIComponent(q);
   return `<li><span class="ico" aria-hidden="true">${defC(x.cible).ico||'🏢'}</span><div><h3>${esc(x.nom)}</h3><div class="meta">${esc(x.adr)}</div>
-  <span class="tag">${esc(x.ape)}</span>${x.dir?`<span class="tag">${esc(x.dir.q)} : ${esc(x.dir.nom)}</span>`:''}${x.reseau?'<span class="tag">Réseau de plus de 10 établissements</span>':''}
+  <span class="tag">Code APE ${esc(x.ape)}</span>${x.dir?`<span class="tag">${esc(x.dir.q)} : ${esc(x.dir.nom)}</span>`:''}${x.reseau?'<span class="tag">Réseau de plus de 10 établissements</span>':''}
   <div class="links"><a href="https://annuaire-entreprises.data.gouv.fr/etablissement/${esc(encodeURIComponent(x.id))}" target="_blank" rel="noopener">Fiche officielle</a><a href="${esc(g(x.nom+' '+x.ville))}" target="_blank" rel="noopener">Trouver le site web</a></div></div>
   <button class="btn add" data-a="${i}"${choisi(x.id)?' disabled':''}>${choisi(x.id)?'Sélectionné':'Sélectionner'}</button></li>`;
 }
@@ -305,7 +315,15 @@ $('form').addEventListener('submit',e=>{e.preventDefault();
   const l=$('lieu').value.trim().toUpperCase(),st=$('status');let lieu;
   if(/^\d{5}$/.test(l))lieu={code_postal:l};else if(/^(\d{2,3}|2A|2B)$/.test(l))lieu={departement:l};
   else{st.className='status err';st.textContent='Indiquez un code postal (5 chiffres) ou un département (2 ou 3 caractères).';return}
-  const cle=$('cible').value,c=CIBLES[cle];etat={cle,c,lieu,mot:$('mot').value.trim(),codes:c.old||null,p:1};chercher(1)});
+  let cle=$('cible').value,c=CIBLES[cle],act='',motif='';
+  if(c.libre){
+    const m=$('acode').value.trim().toUpperCase().match(/^(\d{2})\.?(\d{2})([A-Z])$/);
+    act=$('anom').value.replace(/[^\p{L}\d' -]/gu,'').trim();motif=$('apourquoi').value.trim();
+    const pb=!m?'Le code APE comporte 4 chiffres et 1 lettre, par exemple 91.01Z.':act.length<3?'Nommez l\'activité visée, par exemple « bibliothèque ».':motif.length<15?'Expliquez en une phrase pourquoi cette cible est pertinente.':'';
+    if(pb){st.className='status err';st.textContent=pb;return}
+    const code=[m[1]+'.'+m[2]+m[3]];$('acode').value=code[0];cle=$('atype').value;c={libre:true,old:code,neuf:[...code]};act='votre '+act.toLowerCase().replace(/^(votre|une?|les?|la|l') ?/,'');
+  }
+  etat={act,motif,cle,c,lieu,mot:$('mot').value.trim(),codes:c.old||null,p:1};chercher(1)});
 $('more').addEventListener('click',()=>chercher(etat.p+1));
 
 /* ── 2. Sélection ── */
@@ -321,7 +339,7 @@ function dessinerSel(){
   majAjout();apercu();
 }
 $('res').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const x=res[+b.dataset.a];if(choisi(x.id))return;
-  sel.push({id:x.id,nom:x.nom,court:x.court,adr:x.adr,ville:x.ville,cible:x.cible,dir:x.dir?x.dir.nom:'',reseau:x.reseau,contact:x.dir&&!x.reseau?x.dir.nom:'',accroche:''});dessinerSel()});
+  sel.push({id:x.id,nom:x.nom,court:x.court,adr:x.adr,ville:x.ville,cible:x.cible,act:x.act,motif:x.motif,ape:x.ape,dir:x.dir?x.dir.nom:'',reseau:x.reseau,contact:x.dir&&!x.reseau?x.dir.nom:'',accroche:''});dessinerSel()});
 $('sel').addEventListener('input',e=>{const t=e.target;if(t.dataset.k){sel[+t.dataset.i][t.dataset.k]=t.value;ecrire(K,sel);apercu()}});
 $('sel').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!==undefined){sel.splice(+d,1);dessinerSel()}});
 $('main').addEventListener('submit',e=>{e.preventDefault();const nom=$('mnom').value.trim(),ville=$('mville').value.trim();if(!nom||!ville)return;
@@ -330,7 +348,7 @@ let sur=0;
 $('vider').addEventListener('click',()=>{const b=$('vider');if(!sel.length)return;if(Date.now()-sur<4000){sel=[];sur=0;b.textContent='Vider la sélection';dessinerSel()}else{sur=Date.now();b.textContent='Confirmer : tout retirer ?';setTimeout(()=>b.textContent='Vider la sélection',4000)}});
 $('csv').addEventListener('click',()=>{if(!sel.length)return;
   const q=v=>{v=String(v??'').replace(/\r?\n/g,' ');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
-  const t=[['Établissement','Type','Adresse','Ville','Contact','Phrase personnalisée'],...sel.map(x=>[x.nom,typeDe(x),x.adr,x.ville,x.contact,x.accroche])].map(r=>r.map(q).join(';')).join('\r\n');
+  const t=[['Établissement','Type','Code APE','Adresse','Ville','Contact','Phrase personnalisée','Justification de la cible'],...sel.map(x=>[x.nom,typeDe(x),x.ape,x.adr,x.ville,x.contact,x.accroche,x.motif])].map(r=>r.map(q).join(';')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv;charset=utf-8'}));a.download='prospects-grandilis.csv';document.body.appendChild(a);a.click();a.remove()});
 
 /* ── 3. Rédaction ── */
@@ -342,7 +360,7 @@ const etudiant=()=>[$('prenom').value.trim(),$('initiale').value.trim().toUpperC
 $('champs').innerHTML=CH.map(([k,l])=>`<button type="button" data-ch="${k}">${l}</button>`).join('');
 const mod=()=>modeles.find(m=>m.cle===$('modele').value)||modeles[0];
 const dest=()=>sel.filter(x=>typeDe(x)===mod().cible);
-const valeurs=x=>({contact:x.contact.trim()||'Madame, Monsieur',entreprise:x.court||x.nom,ville:x.ville,activite:defC(x.cible).act,personnalisation:x.accroche.trim(),creneau:$('creneau').value.trim(),etudiant:etudiant()});
+const valeurs=x=>({contact:x.contact.trim()||'Madame, Monsieur',entreprise:x.court||x.nom,ville:x.ville,activite:x.act||defC(x.cible).act,personnalisation:x.accroche.trim(),creneau:$('creneau').value.trim(),etudiant:etudiant()});
 // {{accroche}} : ancien nom du champ, encore accepté
 const fusion=(t,v)=>t.replace(/\{\{\s*accroche\s*\}\}/g,'{{personnalisation}}').replace(/\{\{\s*(\w+)\s*\}\}/g,(m,k)=>k in v&&(v[k]||k==='personnalisation')?v[k]:m).replace(/\n{3,}/g,'\n\n').trim();
 function listeModeles(garde){
