@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prospecter par email</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e1310);--ink:light-dark(#13201a,#eef4f0);--mut:light-dark(#55645b,#a5b3aa);--line:light-dark(#d5dfd9,#2b362f);--acc:light-dark(#1a7a4a,#5fd394);--soft:light-dark(#f1f7f3,#18211c);--bad:light-dark(#b42318,#ff9c90);--warn:light-dark(#8a5200,#ffc26b)}
 *{box-sizing:border-box;min-width:0}
@@ -27,12 +26,8 @@ label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
 .tag.rev{border-color:var(--acc);color:var(--acc)}.tag.pre{border-color:var(--warn);color:var(--warn)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-header{border-top:10px solid var(--acc)}
-.retour{display:inline-block;margin:0 0 14px;padding:8px 0;font-weight:700;font-size:15px;text-decoration:none;border-bottom:2px solid var(--acc)}
 .ecole{margin:0 0 12px;font-weight:700;font-size:17px}
 .lede{color:var(--mut);max-width:64ch;margin:14px 0 0}
-nav{display:flex;gap:4px 22px;flex-wrap:wrap;margin-top:22px;padding-top:14px;border-top:2px solid var(--ink)}
-nav a{text-decoration:none;font-weight:700;padding:8px 0}nav a span{color:var(--acc);margin-right:6px}nav a:hover{text-decoration:underline}
 .mode{margin:18px 0 0;padding:10px 16px;background:var(--soft);border-left:6px solid var(--acc);max-width:76ch}
 
 .grid{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:16px;align-items:start;background:var(--soft);padding:20px;border-left:6px solid var(--ink)}
@@ -79,24 +74,37 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
 #echres{margin-top:28px;max-width:80ch}#echres h3{margin-top:22px}.crit{list-style:none;padding:0}.crit li{padding:10px 0;border-bottom:1px solid var(--line)}#echres ol li{margin-bottom:12px}
 @media(max-width:900px){.ech{grid-template-columns:minmax(0,1fr)}}
 </style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme-ndrc.css">
+<link rel="stylesheet" href="outils-ndrc.css">
 </head>
-<body>
-<header class="band">
-  <a class="retour" href="index.html">← Plateforme BTS NDRC</a>
-  <p class="ecole">BTS NDRC · Lycée Jean Bart · Dunkerque</p>
-  <h1>Prospecter par email</h1>
-  <p class="lede">Vous êtes conseiller commercial chez <strong>Grandilis</strong>, une entreprise fictive qui vend des agrandisseurs électroniques pour personnes malvoyantes. Trouvez de vrais prospects, personnalisez votre message, envoyez-le en test, puis répondez au prospect joué par une IA.</p>
-  <nav aria-label="Index">
-    <a href="#trouver"><span>1</span>Trouver</a><a href="#selection"><span>2</span>Ma sélection</a><a href="#rediger"><span>3</span>Rédiger</a><a href="#envoyer"><span>4</span>Envoyer en test</a><a href="#echanger"><span>5</span>Échanger</a><a href="#guide"><span>6</span>Méthode</a>
-  </nav>
-  <p class="mode" id="mode" aria-live="polite"></p>
+<body class="page-outil outil-prosp">
+<header class="ot-hero">
+  <nav class="ndrc-nav" aria-label="Navigation principale"><a class="ndrc-logo" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0B1F4D"/><path d="M7 21l5-6 4 3 7-9" fill="none" stroke="#00B4FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>BTS NDRC</a><div class="ndrc-nav-links"><a href="index.html">Accueil</a><a href="simulations/index.html">Simulations</a><a href="recherche-stage.html">Recherche de stage</a><a href="prospection-email.html" aria-current=page>Prospection par email</a></div></nav>
+  <div class="ot-grid">
+    <div class="ot-txt">
+      <p class="ecole">BTS NDRC, Lycée Jean Bart, Dunkerque</p>
+      <h1>Prospecter par email</h1>
+      <p class="lede">Vous êtes conseiller commercial chez <strong>Grandilis</strong>, une entreprise fictive qui vend des agrandisseurs pour personnes malvoyantes. Trouvez de vrais prospects, écrivez-leur en test, puis répondez au prospect joué par une IA.</p>
+      <p class="mode" id="mode" aria-live="polite"></p>
+    </div>
+    <svg class="lettre" viewBox="0 0 500 270" role="img" aria-label="Une lettre de prospection lue à la loupe">
+      <path d="M40 128 250 18l210 110v142H40z" fill="#0B5FD9"/>
+      <rect x="70" y="36" width="330" height="234" rx="10" fill="#fff"/><rect x="96" y="66" width="120" height="5" rx="2.5" fill="#9FB4D8"/><rect x="96" y="84" width="250" height="5" rx="2.5" fill="#9FB4D8"/><rect x="96" y="98" width="226" height="5" rx="2.5" fill="#9FB4D8"/><rect x="96" y="112" width="240" height="5" rx="2.5" fill="#9FB4D8"/><rect x="96" y="126" width="170" height="5" rx="2.5" fill="#9FB4D8"/><rect x="96" y="150" width="246" height="5" rx="2.5" fill="#9FB4D8"/><rect x="96" y="164" width="214" height="5" rx="2.5" fill="#9FB4D8"/>
+      <path d="M40 128l210 110 210-110v142H40z" fill="#13285E"/><path d="M40 270l170-52h80l170 52z" fill="#0B1F4D"/>
+      <g class="loupe"><path d="M392 150l58 62" stroke="#0B1F4D" stroke-width="20" stroke-linecap="round"/><circle cx="330" cy="92" r="78" fill="#fff" stroke="#F7B731" stroke-width="14"/><text x="330" y="86" text-anchor="middle" font-family="Sora,system-ui,sans-serif" font-weight="800" font-size="30" fill="#0B1F4D">Bonjour,</text><rect x="284" y="104" width="92" height="11" rx="5.5" fill="#00B4FF"/><rect x="296" y="124" width="68" height="11" rx="5.5" fill="#9FB4D8"/></g>
+    </svg>
+  </div>
 </header>
+<nav class="ot-pas" aria-label="Index"><ol><li><a href="#trouver" id="pas-trouver"><span>1</span>Trouver</a></li><li><a href="#selection" id="pas-selection"><span>2</span>Ma sélection</a></li><li><a href="#rediger" id="pas-rediger"><span>3</span>Rédiger</a></li><li><a href="#envoyer" id="pas-envoyer"><span>4</span>Envoyer en test</a></li><li><a href="#echanger" id="pas-echanger"><span>5</span>Échanger</a></li><li><a href="#guide" id="pas-guide"><span>6</span>Méthode</a></li></ol></nav>
 
 <section class="band" id="trouver">
   <h2>1. Trouver des prospects</h2>
   <p class="intro">Un revendeur achète pour revendre. Un prescripteur conseille le produit à ses patients ou à ses adhérents. Le message ne sera pas le même.</p>
+  <fieldset class="cibles" id="cibles"><legend>Qui voulez-vous contacter ?</legend></fieldset>
   <form class="grid" id="form">
-    <div class="f"><label for="cible">Cible</label><select id="cible"></select><small id="cibleinfo"></small></div>
+    <div class="f"><label id="ciblelab">Cible choisie</label><strong id="ciblenom"></strong><select id="cible" class="sr" tabindex="-1" aria-labelledby="ciblelab"></select><small id="cibleinfo"></small></div>
     <div class="f"><label for="lieu">Lieu</label><input id="lieu" inputmode="numeric" autocomplete="off" placeholder="59140 ou 59"><small>Code postal ou département.</small></div>
     <div class="f"><label for="mot">Nom (facultatif)</label><input id="mot" autocomplete="off"><small>Pour affiner la recherche.</small></div>
     <div class="go"><button class="btn" id="go">Rechercher</button></div>
@@ -110,7 +118,7 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
   <h2>2. Ma sélection</h2>
   <p class="intro">Regardez le site de chaque prospect, puis écrivez une accroche qui montre que vous le connaissez. Vérifiez aussi le contact : le dirigeant déclaré n'est pas toujours le bon interlocuteur.</p>
   <ul class="liste sel" id="sel"></ul>
-  <p class="meta" id="selvide">Aucun prospect pour l'instant. Lancez une recherche, puis cliquez sur « Sélectionner ».</p>
+  <p class="vide-boite" id="selvide">Aucun prospect pour l'instant. Lancez une recherche, puis cliquez sur « Sélectionner ».</p>
   <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px"><button class="btn ghost" id="csv">Télécharger ma sélection (CSV)</button><button class="btn ghost" id="vider">Vider la sélection</button></div>
   <details><summary>Ajouter un prospect à la main</summary>
     <p class="meta">Utile pour les orthoptistes et certaines associations, que le répertoire des entreprises retrouve mal.</p>
@@ -134,12 +142,12 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
       <div class="f"><label for="corps">Message</label><div class="champs" id="champs" aria-label="Insérer un champ"></div><textarea id="corps" maxlength="6000"></textarea></div>
       <div class="f"><label for="piece">Pièce jointe</label><select id="piece"></select><small id="pieceinfo"></small></div>
       <button class="btn ghost" id="reset">Revenir au modèle d'origine</button>
+      <h3 style="margin-top:30px">Vérifications avant envoi</h3>
+      <ul class="check" id="check"></ul>
     </div>
     <div>
       <div class="nav2"><h3>Aperçu</h3><div><button class="btn ghost" id="prev" aria-label="Prospect précédent">‹</button> <span id="pos" class="meta"></span> <button class="btn ghost" id="next" aria-label="Prospect suivant">›</button></div></div>
       <article class="mail" id="mail"></article>
-      <h3 style="margin-top:24px">Vérifications avant envoi</h3>
-      <ul class="check" id="check"></ul>
     </div>
   </div>
 </section>
@@ -160,7 +168,7 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
 <section class="band" id="echanger">
   <h2>5. Échanger avec le prospect</h2>
   <p class="intro">Une IA joue le prospect et répond à votre email. Traitez ses questions et ses objections, puis demandez votre bilan.</p>
-  <p class="meta" id="echvide">Envoyez d'abord un email à l'étape 4 : la réponse du prospect arrivera ici.</p>
+  <p class="vide-boite" id="echvide">Envoyez d'abord un email à l'étape 4 : la réponse du prospect arrivera ici.</p>
   <div id="echbox" hidden>
     <div class="ech">
       <div>
@@ -196,7 +204,7 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
   <p class="note"><strong>Et l'adresse email du prospect ?</strong> Le répertoire public n'en donne pas. Dans la réalité, la trouver est une étape à part entière : site de l'entreprise, appel au standard, salon, formulaire de contact.</p>
 </section>
 
-<footer class="band">
+<footer class="ndrc-foot">
   <p style="margin:0 0 8px;color:var(--ink)"><strong>Plate-forme créée par Luc Masson &amp; Claude.ai</strong>, IA référent Académique et Interlocuteur Académique au Numérique Éducatif (DRANE de Lille).</p>
   <p style="margin:0">Grandilis, ses produits et ses coordonnées sont fictifs. Les prospects affichés sont réels : données publiques de recherche-entreprises.api.gouv.fr. Votre sélection reste dans ce navigateur.</p>
 </footer>
@@ -216,20 +224,22 @@ const pause=ms=>new Promise(r=>setTimeout(r,ms));
 /* Cibles. old : codes NAF rév. 2 (jusqu'au 31/12/2026) ; neuf : codes NAF 2025.
    L'outil essaie les anciens codes, puis les nouveaux si l'API refuse ou ne trouve rien. */
 const CIBLES={
- opticien:{nom:'Opticiens',type:'Revendeur',old:['47.78A'],neuf:['47.74G'],act:"votre magasin d'optique",info:'Ils connaissent déjà les clients malvoyants.'},
- pharmacie:{nom:'Pharmacies',type:'Revendeur',old:['47.73Z'],neuf:['47.73Y'],act:'votre pharmacie',info:'Clientèle âgée, rôle de conseil.'},
- medical:{nom:'Matériel médical, orthopédie, audition',type:'Revendeur',old:['47.74Z'],neuf:['47.74H','77.22Y'],act:'votre magasin de matériel médical',info:'Vente et location, audioprothésistes compris.'},
- association:{nom:'Associations de personnes malvoyantes',type:'Prescripteur',mots:['aveugles','malvoyants','deficients visuels','valentin hauy'],act:'votre association',info:'Recherche par mots-clés : vérifiez chaque résultat.'},
- ophtalmo:{nom:'Ophtalmologues',type:'Prescripteur',old:['86.22C'],neuf:['86.22Y'],mots:['ophtalmo'],act:'votre cabinet',info:'Liste incomplète : beaucoup exercent sous leur seul nom.'},
- ehpad:{nom:'EHPAD',type:'Prescripteur',old:['87.10A'],neuf:['87.10G'],act:'votre établissement',info:'Résidents âgés, équipes soignantes.'},
- domicile:{nom:'Aide à domicile',type:'Prescripteur',old:['88.10A'],neuf:['88.10G'],act:'votre service',info:'Au contact quotidien des personnes âgées.'}
+ opticien:{ico:'👓',nom:'Opticiens',type:'Revendeur',old:['47.78A'],neuf:['47.74G'],act:"votre magasin d'optique",info:'Ils connaissent déjà les clients malvoyants.'},
+ pharmacie:{ico:'💊',nom:'Pharmacies',type:'Revendeur',old:['47.73Z'],neuf:['47.73Y'],act:'votre pharmacie',info:'Clientèle âgée, rôle de conseil.'},
+ medical:{ico:'🩺',nom:'Matériel médical, orthopédie, audition',type:'Revendeur',old:['47.74Z'],neuf:['47.74H','77.22Y'],act:'votre magasin de matériel médical',info:'Vente et location, audioprothésistes compris.'},
+ association:{ico:'🤝',nom:'Associations de personnes malvoyantes',type:'Prescripteur',mots:['aveugles','malvoyants','deficients visuels','valentin hauy'],act:'votre association',info:'Recherche par mots-clés : vérifiez chaque résultat.'},
+ ophtalmo:{ico:'👁️',nom:'Ophtalmologues',type:'Prescripteur',old:['86.22C'],neuf:['86.22Y'],mots:['ophtalmo'],act:'votre cabinet',info:'Liste incomplète : beaucoup exercent sous leur seul nom.'},
+ ehpad:{ico:'🏡',nom:'EHPAD',type:'Prescripteur',old:['87.10A'],neuf:['87.10G'],act:'votre établissement',info:'Résidents âgés, équipes soignantes.'},
+ domicile:{ico:'🧺',nom:'Aide à domicile',type:'Prescripteur',old:['88.10A'],neuf:['88.10G'],act:'votre service',info:'Au contact quotidien des personnes âgées.'}
 };
 const optC=['Revendeur','Prescripteur'].map(t=>`<optgroup label="${t}s">${Object.entries(CIBLES).filter(([,c])=>c.type===t).map(([k,c])=>`<option value="${k}">${esc(c.nom)}</option>`).join('')}</optgroup>`).join('');
 $('cible').innerHTML=optC;
 $('mcible').innerHTML=optC.replace('</optgroup>','<option value="autrerev">Autre revendeur</option></optgroup>').replace(/<\/optgroup>$/,'<option value="orthoptiste">Orthoptiste</option><option value="autrepre">Autre prescripteur</option></optgroup>');
 const HORS={autrerev:{type:'Revendeur',act:'votre magasin'},orthoptiste:{type:'Prescripteur',act:'votre cabinet'},autrepre:{type:'Prescripteur',act:'votre structure'}};
 const defC=k=>CIBLES[k]||HORS[k]||HORS.autrepre;
-const infoC=()=>{const c=CIBLES[$('cible').value];$('cibleinfo').textContent=c.type+'. '+c.info};
+const infoC=()=>{const c=CIBLES[$('cible').value];$('cibleinfo').textContent=c.type+'. '+c.info;$('ciblenom').textContent=c.nom;document.querySelectorAll('#cibles button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===$('cible').value))};
+$('cibles').insertAdjacentHTML('beforeend',Object.entries(CIBLES).map(([k,c])=>`<button type="button" data-k="${k}"><span class="ico" aria-hidden="true">${c.ico}</span>${esc(c.nom)}<em>${c.type}</em></button>`).join(''));
+$('cibles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('cible').value=b.dataset.k;infoC()});
 $('cible').addEventListener('change',infoC);infoC();
 
 /* ── 1. Recherche ── */
@@ -282,7 +292,7 @@ async function chercher(p){
 const choisi=id=>sel.some(x=>x.id===id);
 function carte(x,i){
   const g=q=>'https://www.google.com/search?q='+encodeURIComponent(q);
-  return `<li><div><h3>${esc(x.nom)}</h3><div class="meta">${esc(x.adr)}</div>
+  return `<li><span class="ico" aria-hidden="true">${defC(x.cible).ico||'🏢'}</span><div><h3>${esc(x.nom)}</h3><div class="meta">${esc(x.adr)}</div>
   <span class="tag">${esc(x.ape)}</span>${x.dir?`<span class="tag">${esc(x.dir.q)} : ${esc(x.dir.nom)}</span>`:''}${x.reseau?'<span class="tag">Réseau de plus de 10 établissements</span>':''}
   <div class="links"><a href="https://annuaire-entreprises.data.gouv.fr/etablissement/${esc(encodeURIComponent(x.id))}" target="_blank" rel="noopener">Fiche officielle</a><a href="${esc(g(x.nom+' '+x.ville))}" target="_blank" rel="noopener">Trouver le site web</a></div></div>
   <button class="btn add" data-a="${i}"${choisi(x.id)?' disabled':''}>${choisi(x.id)?'Sélectionné':'Sélectionner'}</button></li>`;
@@ -371,11 +381,16 @@ function apercu(){
   const h=t=>esc(t).replace(/\{\{[^}]*\}\}/g,'<mark>$&</mark>');
   $('mail').innerHTML=`<dl><dt>De</dt><dd>${esc(etudiant()||'Vous')}, Grandilis</dd><dt>Prospect visé</dt><dd>${esc(x.nom)}</dd><dt>Envoyé à</dt><dd>Boîte de test de la classe</dd><dt>Objet</dt><dd><strong>${h(fusion($('objet').value,v))}</strong></dd>${p?`<dt>Pièce jointe</dt><dd>${esc(p.nom)}.pdf</dd>`:''}</dl><div class="txt">${h(fusion($('corps').value,v))}</div>`;
   $('check').innerHTML=verifs().map(([ok,bloc,t])=>`<li class="${ok?'':bloc?'no':'av'}">${esc(t)}</li>`).join('');
+  etapes();
 }
+
+// Pastilles des étapes : elles se colorent quand l'étape est faite
+function etapes(){const e=(i,ok)=>$('pas-'+i).classList.toggle('fait',!!ok),v=verifs(),ech=Object.values(lire('prospectionEmail.echanges.v1',{})||{});
+  e('trouver',sel.length);e('selection',sel.length&&sel.every(x=>x.accroche.trim()));e('rediger',sel.length&&v.every(([ok,b])=>!b||ok));e('envoyer',hist.length);e('echanger',ech.some(x=>x&&x.bilan))}
 
 /* ── 4. Envoi ── */
 const KH='prospectionEmail.historique.v1';let hist=lire(KH,[]);if(!Array.isArray(hist))hist=[];
-function dessinerHist(){$('histbox').hidden=!hist.length;$('hist').innerHTML=hist.map(h=>`<tr><td>${esc(h.t)}</td><td>${esc(h.p)}</td><td>${esc(h.o)}</td><td>${esc(h.j)}</td><td>${esc(h.r)}</td></tr>`).join('');window.ECHANGE.maj(hist)}
+function dessinerHist(){$('histbox').hidden=!hist.length;$('hist').innerHTML=hist.map(h=>`<tr><td>${esc(h.t)}</td><td>${esc(h.p)}</td><td>${esc(h.o)}</td><td>${esc(h.j)}</td><td>${esc(h.r)}</td></tr>`).join('');window.ECHANGE.maj(hist);etapes()}
 function majMode(){
   $('mode').innerHTML=reel?`<strong>Envoi de test activé.</strong> ${maxLot} email${maxLot>1?'s':''} au maximum part${maxLot>1?'ent':''} à chaque envoi vers la boîte de la classe, les suivants sont simulés.`:'<strong>Mode simulation.</strong> Vous réalisez toutes les étapes, mais aucun email ne part.';
   $('codebox').hidden=!reel;$('code').required=reel;$('send').textContent=reel?'Envoyer en test':'Simuler l\'envoi';
@@ -402,7 +417,7 @@ $('envoi').addEventListener('submit',async e=>{e.preventDefault();
   if(arret){st.className='status err';st.textContent=arret+(bilan?' Déjà traités : '+bilan+'.':'')}else st.innerHTML='Terminé : '+esc(bilan)+'. <a href="#echanger">Voir la réponse du prospect</a>';
 });
 
-listeModeles();charger();dessinerSel();dessinerHist();majMode();
+listeModeles();charger();dessinerSel();dessinerHist();majMode();addEventListener('ndrc-bilan',etapes);
 if(URL_ENVOI){(async()=>{try{
   const j=await fetch(URL_ENVOI).then(r=>r.json());
   if(!j.ok||!j.modeles.length)throw 0;

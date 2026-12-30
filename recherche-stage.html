@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trouver un stage par code APE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: outil de travail net, lisible par des élèves de 16 à 20 ans
    IDEA: un tableau d'affichage de gare : on choisit une destination (activité + lieu), on lit les départs (entreprises)
@@ -26,32 +25,30 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme-ndrc.css">
+<link rel="stylesheet" href="outils-ndrc.css">
 </head>
-<body>
+<body class="page-outil outil-stage">
 
 <style>
-header{border-top:10px solid var(--red)}
-.retour{display:inline-block;margin:0 0 14px;padding:8px 0;font-weight:700;font-size:15px;text-decoration:none;border-bottom:2px solid var(--red)}
 .ecole{margin:0 0 12px;font-weight:700;font-size:17px;font-stretch:112%}
 .ecole span{color:var(--red);margin:0 4px}
 .lede{color:var(--mut);max-width:62ch;margin:14px 0 0}
-nav.index{display:flex;gap:6px 22px;flex-wrap:wrap;margin-top:22px;padding-top:14px;border-top:2px solid var(--ink)}
-nav.index a{text-decoration:none;font-weight:700;padding:8px 0}
-nav.index a span{color:var(--red);margin-right:6px}
-nav.index a:hover{text-decoration:underline}
 </style>
-<header class="band">
-  <a class="retour" href="index.html">← Plateforme BTS NDRC</a>
-  <p class="ecole">BTS NDRC <span>·</span> Lycée Jean Bart <span>·</span> Dunkerque</p>
-  <h1>Trouver un stage par code APE</h1>
-  <p class="lede">Choisissez une activité et un lieu : l'outil interroge le répertoire officiel des entreprises (INSEE / INPI, via l'API de l'État) et liste les établissements actifs. Ajoutez ceux qui vous intéressent à votre liste de prospection.</p>
-  <nav class="index" aria-label="Index">
-    <a href="#recherche"><span>1</span>Rechercher</a>
-    <a href="#liste"><span>2</span>Ma liste de prospection</a>
-    <a href="#codes"><span>3</span>Codes APE utiles</a>
-    <a href="#guide"><span>4</span>Mode d'emploi</a>
-  </nav>
+<header class="ot-hero">
+  <nav class="ndrc-nav" aria-label="Navigation principale"><a class="ndrc-logo" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0B1F4D"/><path d="M7 21l5-6 4 3 7-9" fill="none" stroke="#00B4FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>BTS NDRC</a><div class="ndrc-nav-links"><a href="index.html">Accueil</a><a href="simulations/index.html">Simulations</a><a href="recherche-stage.html" aria-current=page>Recherche de stage</a><a href="prospection-email.html">Prospection par email</a></div></nav>
+  <div class="ot-grid">
+    <div class="ot-txt">
+      <p class="ecole">BTS NDRC, Lycée Jean Bart, Dunkerque</p>
+      <h1>Trouver un stage par code APE</h1>
+      <p class="lede">Choisissez une activité et un lieu. L'outil cherche dans le répertoire officiel des entreprises et vous aide à construire votre liste de prospection.</p>
+    </div>
+    <div><p class="rue-aide">Poussez une porte pour commencer :</p><div class="rue" id="rue"><button type="button" class="vitrine" data-c="47.71Z" style="--mur:#C8234A;--store:#FF9DB1;--h:190px" aria-label="Mode, code APE 47.71Z"><b>Mode</b><small>47.71Z</small><i></i><span aria-hidden="true">👗</span></button><button type="button" class="vitrine" data-c="47.64Z" style="--mur:#0B7A54;--store:#7FD8B5;--h:222px" aria-label="Sport, code APE 47.64Z"><b>Sport</b><small>47.64Z</small><i></i><span aria-hidden="true">👟</span></button><button type="button" class="vitrine" data-c="64.19Z" style="--mur:#13285E;--store:#8FB4FF;--h:250px" aria-label="Banque, code APE 64.19Z"><b>Banque</b><small>64.19Z</small><i></i><span aria-hidden="true">🏦</span></button><button type="button" class="vitrine" data-c="68.31Z" style="--mur:#0B5FD9;--store:#9CC8FF;--h:208px" aria-label="Immobilier (Immo), code APE 68.31Z"><b>Immo</b><small>68.31Z</small><i></i><span aria-hidden="true">🏠</span></button><button type="button" class="vitrine" data-c="47.78A" style="--mur:#6A3FB5;--store:#C9B2F5;--h:232px" aria-label="Optique, code APE 47.78A"><b>Optique</b><small>47.78A</small><i></i><span aria-hidden="true">👓</span></button></div></div>
+  </div>
 </header>
+<nav class="ot-pas" aria-label="Index"><ol><li><a href="#recherche" id="pas-recherche"><span>1</span>Rechercher</a></li><li><a href="#liste" id="pas-liste"><span>2</span>Ma liste</a></li><li><a href="#codes" id="pas-codes"><span>3</span>Codes APE</a></li><li><a href="#guide" id="pas-guide"><span>4</span>Mode d'emploi</a></li></ol></nav>
 
 <style>
 form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:end;background:var(--soft);padding:20px;border-left:6px solid var(--ink)}
@@ -187,7 +184,7 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
   <p class="note">Données publiques issues du répertoire Sirene (INSEE) et du RNE (INPI), servies par l'API Recherche d'entreprises (DINUM). Les entreprises qui ont demandé à ne pas être diffusées n'apparaissent pas. Ces données ne contiennent ni téléphone ni email : les liens de recherche vous mènent au numéro, mais trouver le bon interlocuteur reste votre travail de prospection.</p>
 </section>
 
-<footer class="band">
+<footer class="ndrc-foot">
   <p style="margin:0 0 8px;color:var(--ink)"><strong>Plate-forme créée par Luc Masson &amp; Claude.ai</strong>, IA référent Académique et Interlocuteur Académique au Numérique Éducatif (DRANE de Lille).</p>
   <p style="margin:0">BTS NDRC, Lycée Jean Bart, Dunkerque. Outil pédagogique de recherche de stage. Source des données : recherche-entreprises.api.gouv.fr (données publiques ouvertes, gratuites, sans compte).</p>
 </footer>
@@ -224,8 +221,13 @@ function setPreset(v){
   if(autre){$('ape').value='';$('ape').focus()}else{$('ape').value=v}
 }
 $('preset').addEventListener('change',e=>setPreset(e.target.value));
-$('codelist').innerHTML=GROUPS.map(([g,a])=>`<div class="grp"><h3>${esc(g)}</h3>${a.map(([c,l])=>`<button type="button" data-c="${c}"><b>${c}</b>${esc(l)}</button>`).join('')}</div>`).join('');
+const ICO=['🛒','👗','🛋️','🎧','📦','🚗','🏭','🏦','✈️','💡'];
+const ICO1={'47.64Z':'👟','47.78A':'👓','47.73Z':'💊','47.75Z':'💄','47.77Z':'💍','47.61Z':'📚','47.65Z':'🧸','47.76Z':'🌷','68.31Z':'🏠','55.10Z':'🏨','56.10A':'🍽️','56.10C':'🍔','93.13Z':'🏋️'};
+const icoDe=c=>ICO1[c]||ICO[GROUPS.findIndex(g=>g[1].some(x=>x[0]===c))]||'🏢';
+$('codelist').innerHTML=GROUPS.map(([g,a],i)=>`<div class="grp"><h3><span class="ico" aria-hidden="true">${ICO[i]||'🏢'}</span>${esc(g)}</h3>${a.map(([c,l])=>`<button type="button" data-c="${c}"><b>${c}</b>${esc(l)}</button>`).join('')}</div>`).join('');
 $('codelist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setPreset(b.dataset.c);location.hash='recherche';$('lieu').focus()});
+
+$('rue').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setPreset(b.dataset.c);$('recherche').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});$('lieu').focus({preventScroll:true})});
 
 // Liste de prospection (stockée dans ce navigateur)
 let liste=[];
@@ -340,7 +342,7 @@ function card(it,i){
   const web='https://www.google.com/search?q='+encodeURIComponent(it.nom+' '+it.ville);
   it.url=fiche;
   const lib=LIB[it.ape]?` (${LIB[it.ape]})`:'';
-  return `<li><div><h3>${esc(it.nom)}</h3><div class="meta">${esc(it.adr)}</div>
+  return `<li><span class="ico" aria-hidden="true">${icoDe(it.ape)}</span><div><h3>${esc(it.nom)}</h3><div class="meta">${esc(it.adr)}</div>
     <div class="tags"><span class="tag">${esc(it.ape)}${esc(lib)}</span><span class="tag">${esc(it.eff)}</span>${it.siege?'<span class="tag">Siège</span>':''}</div>
     <div class="links"><a href="${esc(fiche)}" target="_blank" rel="noopener">Fiche officielle</a><a href="${esc(carte)}" target="_blank" rel="noopener">Sur la carte</a><a href="${esc(web)}" target="_blank" rel="noopener">Trouver le site web</a></div></div>
     <button class="btn add" data-a="${i}"${inListe(it)?' disabled':''}>${inListe(it)?'Dans ma liste':'Ajouter à ma liste'}</button></li>`;

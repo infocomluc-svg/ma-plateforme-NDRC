@@ -182,7 +182,7 @@ ${repliques ? `{"repliques":[{"n":1,"statut":"bien","commentaire":"...","suggest
       if (!Array.isArray(b.criteres) || b.criteres.length !== 4) throw new Error("illisible");
       b.criteres.forEach((c) => (c.note = Math.max(0, Math.min(5, Math.round(Number(c.note) || 0)))));
       ["reussi", "ameliorer", "repliques"].forEach((k) => { if (!Array.isArray(b[k])) b[k] = []; });
-      e.bilan = b; e.fini = true; garder();
+      e.bilan = b; e.fini = true; garder(); dispatchEvent(new Event("ndrc-bilan"));
     } catch (err) { alerte(/^Le /.test(err.message) ? err.message : "Le bilan reçu est illisible. Demandez-le à nouveau."); }
     occupe = false; dessiner();
   }
