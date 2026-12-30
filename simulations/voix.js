@@ -7,6 +7,7 @@ window.VOIX = (function () {
   "use strict";
   const synth = window.speechSynthesis;
   const possible = !!synth && "SpeechSynthesisUtterance" in window;
+  const DEBIT = 1.3; // débit général : 1 = débit normal de la voix, 1.5 = très rapide
   const CLE = "ndrc-voix-auto";
   const FEMMES = /denise|[ée]loise|hortense|julie|am[ée]lie|audrey|aur[ée]lie|marie|virginie|vivienne|brigitte|c[ée]line|coralie|jacqueline|jos[ée]phine|yvette|charline|ariane|sylvie|google fran|female|femme/i;
   const HOMMES = /henri|paul|claude|thomas|nicolas|daniel|r[ée]my|alain|j[ée]r[ôo]me|maurice|yves|fabrice|antoine|jean|gerard|\bmale|homme/i;
@@ -21,9 +22,10 @@ window.VOIX = (function () {
     const v = synth.getVoices().filter((x) => /^fr/i.test(x.lang)).sort((a, b) => note(b) - note(a))[0] || null;
     return { voix: v, exacte: !!v && (femme ? FEMMES : HOMMES).test(v.name) };
   }
-  // Phrases courtes : certaines voix s'arrêtent après une quinzaine de secondes
-  const phrases = (t) => (t.replace(/[«»*_]/g, "").replace(/\s+/g, " ").match(/[^.!?…]+[.!?…]*\s*/g) || [t])
-    .reduce((l, p) => { const d = l[l.length - 1]; if (d && (d + p).length < 140) l[l.length - 1] = d + p; else l.push(p); return l; }, []);
+  // Les voix en ligne s'arrêtent après une quinzaine de secondes : on leur donne des phrases courtes.
+  // Les voix installées sur l'appareil lisent tout d'un trait, sans blanc entre les phrases.
+  const phrases = (t, max) => (t.replace(/[«»*_]/g, "").replace(/\s+/g, " ").match(/[^.!?…]+[.!?…]*\s*/g) || [t])
+    .reduce((l, p) => { const d = l[l.length - 1]; if (d && (d + p).length < max) l[l.length - 1] = d + p; else l.push(p); return l; }, []);
 
   function marquer(b, on) {
     if (!b) return;
@@ -44,12 +46,12 @@ window.VOIX = (function () {
     bouton = b; marquer(b, true);
     return new Promise((fin) => {
       liberer = fin;
-      const liste = phrases(texte);
+      const liste = phrases(texte, voix?.localService ? 2000 : 180);
       const secours = setTimeout(() => { if (moi === tour) arreter(); }, 5000 + texte.length * 130);
       liste.forEach((p, i) => {
         const u = new SpeechSynthesisUtterance(p);
         u.lang = voix?.lang || "fr-FR"; if (voix) u.voice = voix;
-        u.rate = ({ 1: 1.12, 2: 1.06 }[humeur] || 1) * (age > 65 ? 0.92 : 1);
+        u.rate = DEBIT * ({ 1: 1.1, 2: 1.05 }[humeur] || 1) * (age > 65 ? 0.9 : 1);
         u.pitch = (femme ? 1.05 : exacte ? 0.95 : 0.7) + (humeur === 1 ? 0.08 : 0);
         const suite = () => { if (i === liste.length - 1) { clearTimeout(secours); if (moi === tour) arreter(); } };
         u.onend = suite;
