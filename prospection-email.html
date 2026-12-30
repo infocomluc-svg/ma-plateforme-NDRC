@@ -116,7 +116,7 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
 
 <section class="band" id="selection">
   <h2>2. Ma sélection</h2>
-  <p class="intro">Regardez le site de chaque prospect, puis écrivez une accroche qui montre que vous le connaissez. Vérifiez aussi le contact : le dirigeant déclaré n'est pas toujours le bon interlocuteur.</p>
+  <p class="intro">Regardez le site de chaque prospect, puis écrivez une phrase personnalisée qui montre que vous le connaissez. Vérifiez aussi le contact : le dirigeant déclaré n'est pas toujours le bon interlocuteur.</p>
   <ul class="liste sel" id="sel"></ul>
   <p class="vide-boite" id="selvide">Aucun prospect pour l'instant. Lancez une recherche, puis cliquez sur « Sélectionner ».</p>
   <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px"><button class="btn ghost" id="csv">Télécharger ma sélection (CSV)</button><button class="btn ghost" id="vider">Vider la sélection</button></div>
@@ -138,8 +138,9 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
   <div class="redac">
     <div>
       <div class="f"><label for="modele">Modèle</label><select id="modele"></select><small id="modinfo"></small></div>
+      <div class="f"><label for="creneau">Rendez-vous proposé</label><input id="creneau" maxlength="80" autocomplete="off" placeholder="Ex. : mardi 12 janvier à 14 h"><small>Un jour et une heure : le prospect répond plus facilement à une proposition précise.</small></div>
       <div class="f"><label for="objet">Objet</label><input id="objet" maxlength="200"></div>
-      <div class="f"><label for="corps">Message</label><div class="champs" id="champs" aria-label="Insérer un champ"></div><textarea id="corps" maxlength="6000"></textarea></div>
+      <div class="f"><label for="corps">Message</label><small style="margin:0 0 8px">Plan : accroche, présentation, phrase personnalisée, bénéfices, appel à l'action. Adaptez l'accroche et les bénéfices à votre cible.</small><div class="champs" id="champs" aria-label="Insérer un champ"></div><textarea id="corps" maxlength="6000"></textarea></div>
       <div class="f"><label for="piece">Pièce jointe</label><select id="piece"></select><small id="pieceinfo"></small></div>
       <button class="btn ghost" id="reset">Revenir au modèle d'origine</button>
       <h3 style="margin-top:30px">Vérifications avant envoi</h3>
@@ -196,7 +197,8 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
   <ol>
     <li><strong>Cibler.</strong> Choisissez une cible, puis un lieu. Peu de prospects bien choisis valent mieux qu'une longue liste.</li>
     <li><strong>Vérifier.</strong> Le code APE décrit l'activité déclarée. Ouvrez la fiche officielle et le site web avant de sélectionner.</li>
-    <li><strong>Personnaliser.</strong> Un modèle fait gagner du temps, mais l'accroche doit être propre à chaque prospect.</li>
+    <li><strong>Personnaliser.</strong> Un modèle fait gagner du temps, mais chaque prospect doit y lire une phrase écrite pour lui.</li>
+    <li><strong>Construire le message.</strong> Suivez l'ordre : accroche (une question ou un problème du client), présentation, phrase personnalisée, bénéfices pour le prospect, puis appel à l'action daté. C'est la logique AIDA : attention, intérêt, désir, action.</li>
     <li><strong>Respecter le droit.</strong> Entre professionnels, la prospection par email est possible sans accord préalable si la personne est informée, peut s'opposer, et si l'offre concerne son métier. Chaque email indique qui écrit, comment se désinscrire et où lire la politique de confidentialité (source : CNIL).</li>
     <li><strong>Échanger.</strong> Répondez à la question posée avant d'argumenter, donnez des chiffres exacts, puis proposez une date précise.</li>
     <li><strong>Relancer.</strong> Un premier email reste souvent sans réponse. Prévoyez la relance, puis l'envoi de l'offre.</li>
@@ -209,10 +211,10 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
   <p style="margin:0">Grandilis, ses produits et ses coordonnées sont fictifs. Les prospects affichés sont réels : données publiques de recherche-entreprises.api.gouv.fr. Votre sélection reste dans ce navigateur.</p>
 </footer>
 
-<script src="prospection-email/modeles.js"></script>
+<script src="prospection-email/modeles.js?v=2"></script>
 <script src="simulations/jsonrepair.min.js"></script>
 <script src="acces-ia.js?v=2" data-porte="index.html"></script>
-<script src="prospection-email/echange.js"></script>
+<script src="prospection-email/echange.js?v=2"></script>
 <script>
 {
 const API='https://recherche-entreprises.api.gouv.fr/search', URL_ENVOI=window.PROSPECTION_ENVOI_URL||'';
@@ -314,7 +316,7 @@ function dessinerSel(){
   ecrire(K,sel);$('selvide').hidden=sel.length>0;
   $('sel').innerHTML=sel.map((x,i)=>`<li><div><h3>${esc(x.nom)}</h3><div class="meta">${esc(x.adr||x.ville)}</div><span class="tag ${typeDe(x)==='Revendeur'?'rev':'pre'}">${typeDe(x)}</span></div>
   <div class="f"><label for="c${i}">Contact</label><input id="c${i}" data-i="${i}" data-k="contact" maxlength="80" value="${esc(x.contact)}">${x.dir?`<small>Déclaré : ${esc(x.dir)}${x.reseau?'. Réseau : cherchez le responsable local.':''}</small>`:''}</div>
-  <div class="f"><label for="a${i}">Accroche personnalisée</label><textarea id="a${i}" data-i="${i}" data-k="accroche" rows="2" maxlength="300" placeholder="Une phrase sur ce prospect">${esc(x.accroche)}</textarea></div>
+  <div class="f"><label for="a${i}">Phrase personnalisée</label><textarea id="a${i}" data-i="${i}" data-k="accroche" rows="2" maxlength="300" placeholder="${typeDe(x)==='Revendeur'?"Ex. : J'ai vu que vous proposez un espace seniors : nos appareils y auraient leur place.":"Ex. : J'ai lu que vous organisez des ateliers lecture : cette démonstration pourrait les compléter."}">${esc(x.accroche)}</textarea></div>
   <button class="x" data-del="${i}" aria-label="Retirer ${esc(x.nom)}">Retirer</button></li>`).join('');
   majAjout();apercu();
 }
@@ -328,20 +330,21 @@ let sur=0;
 $('vider').addEventListener('click',()=>{const b=$('vider');if(!sel.length)return;if(Date.now()-sur<4000){sel=[];sur=0;b.textContent='Vider la sélection';dessinerSel()}else{sur=Date.now();b.textContent='Confirmer : tout retirer ?';setTimeout(()=>b.textContent='Vider la sélection',4000)}});
 $('csv').addEventListener('click',()=>{if(!sel.length)return;
   const q=v=>{v=String(v??'').replace(/\r?\n/g,' ');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
-  const t=[['Établissement','Type','Adresse','Ville','Contact','Accroche'],...sel.map(x=>[x.nom,typeDe(x),x.adr,x.ville,x.contact,x.accroche])].map(r=>r.map(q).join(';')).join('\r\n');
+  const t=[['Établissement','Type','Adresse','Ville','Contact','Phrase personnalisée'],...sel.map(x=>[x.nom,typeDe(x),x.adr,x.ville,x.contact,x.accroche])].map(r=>r.map(q).join(';')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv;charset=utf-8'}));a.download='prospects-grandilis.csv';document.body.appendChild(a);a.click();a.remove()});
 
 /* ── 3. Rédaction ── */
-const CH=[['contact','Contact'],['entreprise','Entreprise'],['ville','Ville'],['activite','Activité'],['accroche','Accroche'],['etudiant','Mon nom']];
-const KB='prospectionEmail.brouillons.v1',KI='ndrc-simulations-etudiant';
+const CH=[['contact','Contact'],['entreprise','Entreprise'],['ville','Ville'],['activite','Activité'],['personnalisation','Phrase personnalisée'],['creneau','Rendez-vous'],['etudiant','Mon nom']];
+const KB='prospectionEmail.brouillons.v2',KI='ndrc-simulations-etudiant';
 let modeles=window.PROSPECTION_MODELES,pieces=window.PROSPECTION_PIECES,maxLot=2,reel=false,brouillons=lire(KB,{})||{},pos=0;
 const ident=lire(KI,{})||{};$('prenom').value=ident.prenom||'';$('initiale').value=ident.initiale||'';
 const etudiant=()=>[$('prenom').value.trim(),$('initiale').value.trim().toUpperCase()].filter(Boolean).join(' ')+($('initiale').value.trim()?'.':'');
 $('champs').innerHTML=CH.map(([k,l])=>`<button type="button" data-ch="${k}">${l}</button>`).join('');
 const mod=()=>modeles.find(m=>m.cle===$('modele').value)||modeles[0];
 const dest=()=>sel.filter(x=>typeDe(x)===mod().cible);
-const valeurs=x=>({contact:x.contact.trim()||'Madame, Monsieur',entreprise:x.court||x.nom,ville:x.ville,activite:defC(x.cible).act,accroche:x.accroche.trim(),etudiant:etudiant()});
-const fusion=(t,v)=>t.replace(/\{\{\s*(\w+)\s*\}\}/g,(m,k)=>k in v&&(v[k]||k==='accroche')?v[k]:m).replace(/\n{3,}/g,'\n\n').trim();
+const valeurs=x=>({contact:x.contact.trim()||'Madame, Monsieur',entreprise:x.court||x.nom,ville:x.ville,activite:defC(x.cible).act,personnalisation:x.accroche.trim(),creneau:$('creneau').value.trim(),etudiant:etudiant()});
+// {{accroche}} : ancien nom du champ, encore accepté
+const fusion=(t,v)=>t.replace(/\{\{\s*accroche\s*\}\}/g,'{{personnalisation}}').replace(/\{\{\s*(\w+)\s*\}\}/g,(m,k)=>k in v&&(v[k]||k==='personnalisation')?v[k]:m).replace(/\n{3,}/g,'\n\n').trim();
 function listeModeles(garde){
   $('modele').innerHTML=['Revendeur','Prescripteur'].map(t=>`<optgroup label="${t}s">${modeles.filter(m=>m.cible===t).map(m=>`<option value="${esc(m.cle)}">${esc(t)} : ${esc(m.etape)}</option>`).join('')}</optgroup>`).join('');
   if(garde&&modeles.some(m=>m.cle===garde))$('modele').value=garde;
@@ -351,24 +354,27 @@ function charger(){const m=mod(),b=brouillons[m.cle]||m;$('objet').value=b.objet
 function garder(){brouillons[mod().cle]={objet:$('objet').value,corps:$('corps').value,piece:$('piece').value};ecrire(KB,brouillons);apercu()}
 ['objet','corps','piece'].forEach(i=>$(i).addEventListener('input',garder));
 $('modele').addEventListener('change',charger);
+$('creneau').value=lire('prospectionEmail.creneau.v1','')||'';
+$('creneau').addEventListener('input',()=>{ecrire('prospectionEmail.creneau.v1',$('creneau').value);apercu()});
 $('reset').addEventListener('click',()=>{delete brouillons[mod().cle];ecrire(KB,brouillons);charger()});
 $('champs').addEventListener('click',e=>{const k=e.target.dataset.ch;if(!k)return;const t=$('corps');t.setRangeText('{{'+k+'}}',t.selectionStart,t.selectionEnd,'end');t.focus();garder()});
 ['prenom','initiale'].forEach(i=>$(i).addEventListener('input',()=>apercu()));
 $('prev').addEventListener('click',()=>{pos--;apercu()});$('next').addEventListener('click',()=>{pos++;apercu()});
-const EX={contact:'',court:'Établissement exemple',nom:'Établissement exemple',ville:'Dunkerque',accroche:'[Votre accroche personnalisée apparaîtra ici.]'};
+const EX={contact:'',court:'Établissement exemple',nom:'Établissement exemple',ville:'Dunkerque',accroche:'[Votre phrase personnalisée apparaîtra ici.]'};
 function verifs(){
   const d=dest(),o=$('objet').value.trim(),c=$('corps').value,v=d.map(x=>fusion(o,valeurs(x))+'\n'+fusion(c,valeurs(x)));
-  const champ=[...new Set((o+c).match(/\{\{[^}]*\}\}/g)||[])].filter(x=>!CH.some(([k])=>x.replace(/[{}\s]/g,'')===k));
+  const champ=[...new Set((o+c).match(/\{\{[^}]*\}\}/g)||[])].filter(x=>!/accroche/.test(x)&&!CH.some(([k])=>x.replace(/[{}\s]/g,'')===k));
   const sans=d.filter(x=>!x.accroche.trim()).length,long=d.length?Math.max(...d.map(x=>fusion(o,valeurs(x)).length)):o.length;
   return [
     [d.length>0,1,d.length?`${d.length} destinataire${d.length>1?'s':''} de type ${mod().cible.toLowerCase()}`:`Aucun ${mod().cible.toLowerCase()} dans votre sélection`],
     [!!etudiant(),1,'Votre prénom est indiqué (étape 4)'],
     [!!o&&!!c.trim(),1,'L\'objet et le message sont remplis'],
-    [!champ.length&&!v.some(t=>/\{\{(?!etudiant)/.test(t)),1,champ.length?'Champ inconnu : '+champ.join(', '):'Tous les champs sont remplacés'],
+    [!champ.length&&!v.some(t=>/\{\{(?!etudiant|creneau)/.test(t)),1,champ.length?'Champ inconnu : '+champ.join(', '):'Tous les champs sont remplacés'],
+    [!/\{\{\s*creneau/.test(o+c)||!!$('creneau').value.trim(),1,'Un rendez-vous précis est proposé (jour et heure)'],
     [/grandilis/i.test(c),1,'Mention obligatoire : qui écrit'],
     [/désinscri|desinscri|ne plus recevoir/i.test(c),1,'Mention obligatoire : comment se désinscrire'],
     [/confidentialité/i.test(c),1,'Mention obligatoire : politique de confidentialité'],
-    [d.length>0&&!sans&&/\{\{\s*accroche/.test(c),0,sans?`Accroche manquante pour ${sans} prospect${sans>1?'s':''}`:'Une accroche personnalisée pour chaque prospect'],
+    [d.length>0&&!sans&&/\{\{\s*(accroche|personnalisation)/.test(c),0,sans?`Phrase personnalisée manquante pour ${sans} prospect${sans>1?'s':''}`:'Une phrase personnalisée pour chaque prospect'],
     [long>0&&long<=70,0,`Objet de 70 caractères au maximum (le plus long : ${long})`],
     [!!$('piece').value,0,'Une pièce jointe est choisie']];
 }
