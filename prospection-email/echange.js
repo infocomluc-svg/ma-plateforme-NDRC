@@ -90,10 +90,10 @@ ${suite}`;
 ${FAITS}
 ${OFFRE[h.ty]}
 
-Les noms réels sont masqués par [établissement] et [contact] : ne le reproche pas à l'étudiant. L'email part d'un modèle fourni (accroche, présentation, phrase personnalisée, bénéfices, appel à l'action) : juge surtout la phrase personnalisée, le rendez-vous proposé et ce qu'il a adapté.
+Les noms réels sont masqués par [établissement] et [contact] : ne le reproche pas à l'étudiant. L'étudiant a rédigé lui-même l'email, à partir de 5 points essentiels (objet, accroche personnalisée, besoin du prospect, proposition, appel à l'action). Seules la signature et les mentions légales sont ajoutées automatiquement : ne les juge pas.
 
 GRILLE (4 critères notés de 0 à 5, entiers) :
-1. Email de prospection : accroche qui capte l'attention, phrase propre au prospect, bénéfices clairs pour lui, rendez-vous précis.
+1. Email de prospection : objet qui donne envie d'ouvrir, accroche propre au prospect, besoin identifié, bénéfice prouvé, une seule demande datée.
 2. Écoute et questionnement : prise en compte de la réponse, questions utiles, découverte du besoin.
 3. Argumentation et objections : réponses précises, informations Grandilis exactes, bénéfices adaptés au ${h.ty.toLowerCase()}, objections traitées sans confrontation.
 4. Conclusion et expression : suite datée et concrète, écrit professionnel, orthographe, ton juste.

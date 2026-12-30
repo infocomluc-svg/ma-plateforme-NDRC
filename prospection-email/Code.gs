@@ -1,9 +1,9 @@
 /* ═══════════════════════════════════════════════════════════════
    PROSPECTION PAR EMAIL — envoi de test, BTS NDRC
-   À coller dans le tableur Google issu de modeles-emails.xlsx :
+   À coller dans le tableur Google issu de tableur-envoi.xlsx :
    Extensions > Apps Script.
 
-   1. Donne à la plateforme les modèles d'emails du tableur.
+   1. Indique à la plateforme les pièces jointes disponibles.
    2. Envoie un email de test, avec sa pièce jointe.
    3. Tient le journal des envois.
 
@@ -36,13 +36,6 @@ function reglages_() {
   };
 }
 
-function modeles_() {
-  return lignes_("Modeles").map((l) => ({
-    cle: String(l[0]).trim(), cible: String(l[1]).trim(), etape: String(l[2]),
-    objet: String(l[3]), corps: String(l[4]), piece: String(l[5]).trim(),
-  }));
-}
-
 function pieces_() {
   return lignes_("Pieces jointes").map((l) => ({ cle: String(l[0]).trim(), nom: String(l[1]), url: String(l[2]).trim() }));
 }
@@ -51,10 +44,10 @@ function reponse_(objet) {
   return ContentService.createTextOutput(JSON.stringify(objet)).setMimeType(ContentService.MimeType.JSON);
 }
 
-// ── La plateforme demande les modèles (ni l'adresse de test ni le code ne sont transmis)
+// ── La plateforme vérifie que le service répond (ni l'adresse de test ni le code ne sont transmis)
 function doGet() {
   try {
-    return reponse_({ ok: true, modeles: modeles_(), pieces: pieces_(), maxLot: reglages_().maxLot });
+    return reponse_({ ok: true, pieces: pieces_(), maxLot: reglages_().maxLot });
   } catch (e) {
     return reponse_({ ok: false, erreur: e.message });
   }

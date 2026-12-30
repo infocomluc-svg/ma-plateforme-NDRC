@@ -12,7 +12,7 @@
 **Conseil :** utiliser le compte Google de la boîte de classe, pas un compte personnel. C'est ce compte qui enverra les emails.
 
 ### 2.1. Créer le tableur
-1. Télécharger `modeles-emails.xlsx`, puis le déposer dans Google Drive.
+1. Télécharger `tableur-envoi.xlsx`, puis le déposer dans Google Drive.
 2. L'ouvrir avec Google Sheets, puis menu **Fichier** → **Enregistrer au format Google Sheets**. Continuer avec cette copie.
 3. Onglet **Reglages** : écrire l'**adresse de test** et le **code de la classe** (8 caractères au moins).
 
@@ -31,12 +31,12 @@
 3. **Déployer**, puis copier l'**URL de l'application Web**.
 
 ### 2.5. Brancher la plateforme
-Dans `modeles.js`, coller l'URL entre les guillemets de `window.PROSPECTION_ENVOI_URL = "";`.
+Dans `situations.js`, coller l'URL entre les guillemets de `window.PROSPECTION_ENVOI_URL = "";`.
 Cette URL n'est pas un secret. Le code de la classe, lui, ne doit jamais être écrit dans le dépôt.
 
 ## 3. Utilisation courante
 
-3.1. **Modifier un modèle** : l'éditer dans l'onglet **Modeles**. Le changement apparaît au prochain chargement de la page.
+3.1. **Aucun email n'est prérédigé.** Les situations, les 5 points essentiels, la signature et les mentions légales se règlent dans `situations.js`. Le tuteur IA et le nombre d'avis (`AVIS_MAX`) se règlent dans `tuteur.js`.
 3.2. **Changer une pièce jointe** : onglet **Pieces jointes**, mettre l'adresse web d'un autre PDF. Ce PDF doit être accessible publiquement : ne pas y mettre de document confidentiel.
 3.3. **Suivre les envois** : onglet **Journal**.
 3.4. **Bloquer les envois** : effacer le code de la classe dans l'onglet **Reglages**.

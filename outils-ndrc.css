@@ -159,3 +159,27 @@ body.page-outil{
 .codes-ape button[aria-pressed=true]{background:var(--cyan-pale);border-color:var(--cyan)}
 .trouve .meta{margin:12px 0 0}.trouve .meta:empty{display:none}.trouve .meta a{color:var(--lien);font-weight:700}
 @media(max-width:700px){.codes-ape{grid-template-columns:minmax(0,1fr)}}
+
+/* ── Rédaction guidée par les 5 points, avis du tuteur */
+.ecrire{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:32px;align-items:start}
+.ecrire .f{margin-bottom:16px}.page-outil .ecrire #corps{min-height:340px}
+.ecrire .deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#mission{color:var(--marine);font-size:.95rem;font-weight:600}
+.points{background:var(--marine);color:#fff;border-radius:18px;padding:22px 24px;position:sticky;top:68px}
+.page-outil .points h3{color:#fff}
+.points ol{list-style:none;counter-reset:p;margin:16px 0;padding:0;display:grid;gap:14px}
+.points li{counter-increment:p;position:relative;padding-left:44px;color:#DCE6FA;line-height:1.45}
+.points li strong{display:block;color:#fff}
+.points li::before{content:counter(p);position:absolute;left:0;top:2px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--cyan);color:var(--marine);font-family:var(--display);font-weight:800;font-size:.9rem}
+.points p{margin:0;padding-top:14px;border-top:1px solid var(--marine-3);font-size:.93rem}.points a{color:var(--cyan);font-weight:700}
+.avis{background:#fff;border-radius:20px;border-top:6px solid var(--or);padding:clamp(18px,3vw,32px);margin:26px 0 0;box-shadow:0 12px 34px rgba(11,31,77,.09);scroll-margin-top:64px}
+.avis h4{margin:0;font-size:1rem;color:var(--marine)}.avis p{margin:6px 0 0;max-width:76ch}.avis .note{margin-top:18px}.avis>h4,.avis details>h4{margin-top:20px}.avis ul{margin:6px 0 0;padding-left:1.2em}
+.avis-points{list-style:none;margin:16px 0 0;padding:0;display:grid}
+.avis-points li{padding:14px 0;border-top:1.5px solid var(--line)}
+.avis-points h4 span{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:8px;font-size:.82rem;background:var(--or-pale);color:#6B4300}
+.avis-points .reussi h4 span{background:#DDF5EA;color:#07563B}.avis-points .absent h4 span{background:#FBE1E7;color:#9C1537}
+.avis-points .q{font-weight:700;color:var(--lien)}
+.redac{margin-top:36px}
+.page-outil .mail .pied{display:block;margin-top:20px;padding-top:14px;border-top:1.5px dashed var(--line);color:var(--mut);font-size:.88rem}
+@media(max-width:900px){.ecrire{grid-template-columns:minmax(0,1fr);gap:22px}.points{position:static}}
+@media(max-width:560px){.ecrire .deux{grid-template-columns:minmax(0,1fr);gap:0}}
