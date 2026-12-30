@@ -68,6 +68,16 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
 @media(max-width:900px){.grid,.main,.envoi{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .go{padding-top:0;align-self:end}.redac{grid-template-columns:minmax(0,1fr)}.sel li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.grid,.main,.envoi,.liste li{grid-template-columns:minmax(0,1fr)}.btn{width:100%}.nav2 .btn{width:auto}#corps{min-height:360px}
 .hist thead{display:none}.hist tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.hist td{display:block;border:0;padding:2px 0}}
+
+.ech{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px;align-items:start}
+.fil{border:2px solid var(--ink);padding:18px;display:flex;flex-direction:column;gap:12px;margin:12px 0}
+.bulle{max-width:88%;padding:10px 14px;background:var(--soft);overflow-wrap:anywhere}.bulle b{display:block;font-size:13px;color:var(--mut)}
+.bulle.moi{align-self:flex-end;border-right:5px solid var(--acc)}.bulle.lui{align-self:flex-start;border-left:5px solid var(--warn)}
+.bulle details{margin:0}.bulle summary{font-weight:400;font-size:14px;padding:6px 0}
+.jauge{display:flex;gap:4px;margin:6px 0 0}.jauge i{flex:1;height:10px;background:var(--line)}.jauge i.on{background:var(--acc)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.memo{background:var(--soft);padding:16px 20px;border-left:6px solid var(--ink)}.memo ul{padding-left:1.1em}
+#echres{margin-top:28px;max-width:80ch}#echres h3{margin-top:22px}.crit{list-style:none;padding:0}.crit li{padding:10px 0;border-bottom:1px solid var(--line)}#echres ol li{margin-bottom:12px}
+@media(max-width:900px){.ech{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -75,9 +85,9 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
   <a class="retour" href="index.html">← Plateforme BTS NDRC</a>
   <p class="ecole">BTS NDRC · Lycée Jean Bart · Dunkerque</p>
   <h1>Prospecter par email</h1>
-  <p class="lede">Vous êtes conseiller commercial chez <strong>Grandilis</strong>, une entreprise fictive qui vend des agrandisseurs électroniques pour personnes malvoyantes. Trouvez de vrais prospects, personnalisez votre message, puis envoyez-le en test.</p>
+  <p class="lede">Vous êtes conseiller commercial chez <strong>Grandilis</strong>, une entreprise fictive qui vend des agrandisseurs électroniques pour personnes malvoyantes. Trouvez de vrais prospects, personnalisez votre message, envoyez-le en test, puis répondez au prospect joué par une IA.</p>
   <nav aria-label="Index">
-    <a href="#trouver"><span>1</span>Trouver</a><a href="#selection"><span>2</span>Ma sélection</a><a href="#rediger"><span>3</span>Rédiger</a><a href="#envoyer"><span>4</span>Envoyer en test</a><a href="#guide"><span>5</span>Méthode</a>
+    <a href="#trouver"><span>1</span>Trouver</a><a href="#selection"><span>2</span>Ma sélection</a><a href="#rediger"><span>3</span>Rédiger</a><a href="#envoyer"><span>4</span>Envoyer en test</a><a href="#echanger"><span>5</span>Échanger</a><a href="#guide"><span>6</span>Méthode</a>
   </nav>
   <p class="mode" id="mode" aria-live="polite"></p>
 </header>
@@ -147,13 +157,40 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
   <table class="hist" id="histbox" hidden><thead><tr><th>Heure</th><th>Prospect visé</th><th>Objet</th><th>Pièce jointe</th><th>Résultat</th></tr></thead><tbody id="hist"></tbody></table>
 </section>
 
+<section class="band" id="echanger">
+  <h2>5. Échanger avec le prospect</h2>
+  <p class="intro">Une IA joue le prospect et répond à votre email. Traitez ses questions et ses objections, puis demandez votre bilan.</p>
+  <p class="meta" id="echvide">Envoyez d'abord un email à l'étape 4 : la réponse du prospect arrivera ici.</p>
+  <div id="echbox" hidden>
+    <div class="ech">
+      <div>
+        <div class="f"><label for="echqui">Email envoyé</label><select id="echqui"></select></div>
+        <p id="echobj" style="margin:14px 0 6px"></p>
+        <div class="meta" id="echniv" aria-live="polite"></div><div class="jauge" id="echjauge" aria-hidden="true"></div>
+        <div class="fil" id="fil" aria-live="polite"></div>
+        <form id="echform" class="f" hidden><label for="rep">Votre réponse</label><textarea id="rep" rows="4" maxlength="1200" required></textarea><div class="acts"><button class="btn" id="echenvoi">Répondre</button></div></form>
+        <p class="status" id="echetat" role="alert"></p>
+        <p class="meta" id="echcompte" aria-live="polite"></p>
+        <div class="acts"><button class="btn" id="echdebut">Recevoir la réponse du prospect</button><button class="btn" id="echreessai" hidden>Réessayer</button><button class="btn" id="echbilan" hidden>Terminer et voir mon bilan</button><button class="btn ghost" id="echrecommencer" hidden>Recommencer avec un autre profil</button></div>
+      </div>
+      <aside class="memo"><h3>Aide-mémoire Grandilis</h3>
+        <ul><li>Mobile, 290 € HT : de poche, écran intégré</li><li>Table, 750 € HT : à relier à un téléviseur ou un ordinateur</li><li>Voix, 1 050 € HT : lit aussi le texte à voix haute</li><li>Trois boutons, garantie 2 ans, assistance par téléphone</li></ul>
+        <p><strong>Revendeur :</strong> taux de marque de 30 %, appareil de démonstration prêté 3 mois, formation d'une heure, première commande sans minimum.</p>
+        <p><strong>Prescripteur :</strong> démonstration gratuite de 20 minutes, sans engagement ni vente aux personnes accompagnées.</p></aside>
+    </div>
+    <div id="echres" hidden></div>
+    <p class="meta" style="max-width:76ch;margin-top:20px">L'interlocuteur est fictif : ses réponses n'engagent pas l'établissement réel. Le nom de l'établissement et celui du contact sont masqués avant l'envoi à l'IA. N'écrivez aucune autre information personnelle dans vos réponses.</p>
+  </div>
+</section>
+
 <section class="band guide" id="guide">
-  <h2>5. Méthode</h2>
+  <h2>6. Méthode</h2>
   <ol>
     <li><strong>Cibler.</strong> Choisissez une cible, puis un lieu. Peu de prospects bien choisis valent mieux qu'une longue liste.</li>
     <li><strong>Vérifier.</strong> Le code APE décrit l'activité déclarée. Ouvrez la fiche officielle et le site web avant de sélectionner.</li>
     <li><strong>Personnaliser.</strong> Un modèle fait gagner du temps, mais l'accroche doit être propre à chaque prospect.</li>
     <li><strong>Respecter le droit.</strong> Entre professionnels, la prospection par email est possible sans accord préalable si la personne est informée, peut s'opposer, et si l'offre concerne son métier. Chaque email indique qui écrit, comment se désinscrire et où lire la politique de confidentialité (source : CNIL).</li>
+    <li><strong>Échanger.</strong> Répondez à la question posée avant d'argumenter, donnez des chiffres exacts, puis proposez une date précise.</li>
     <li><strong>Relancer.</strong> Un premier email reste souvent sans réponse. Prévoyez la relance, puis l'envoi de l'offre.</li>
   </ol>
   <p class="note"><strong>Et l'adresse email du prospect ?</strong> Le répertoire public n'en donne pas. Dans la réalité, la trouver est une étape à part entière : site de l'entreprise, appel au standard, salon, formulaire de contact.</p>
@@ -165,6 +202,8 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
 </footer>
 
 <script src="prospection-email/modeles.js"></script>
+<script src="simulations/jsonrepair.min.js"></script>
+<script src="prospection-email/echange.js"></script>
 <script>
 {
 const API='https://recherche-entreprises.api.gouv.fr/search', URL_ENVOI=window.PROSPECTION_ENVOI_URL||'';
@@ -336,7 +375,7 @@ function apercu(){
 
 /* ── 4. Envoi ── */
 const KH='prospectionEmail.historique.v1';let hist=lire(KH,[]);if(!Array.isArray(hist))hist=[];
-function dessinerHist(){$('histbox').hidden=!hist.length;$('hist').innerHTML=hist.map(h=>`<tr><td>${esc(h.t)}</td><td>${esc(h.p)}</td><td>${esc(h.o)}</td><td>${esc(h.j)}</td><td>${esc(h.r)}</td></tr>`).join('')}
+function dessinerHist(){$('histbox').hidden=!hist.length;$('hist').innerHTML=hist.map(h=>`<tr><td>${esc(h.t)}</td><td>${esc(h.p)}</td><td>${esc(h.o)}</td><td>${esc(h.j)}</td><td>${esc(h.r)}</td></tr>`).join('');window.ECHANGE.maj(hist)}
 function majMode(){
   $('mode').innerHTML=reel?`<strong>Envoi de test activé.</strong> ${maxLot} email${maxLot>1?'s':''} au maximum part${maxLot>1?'ent':''} à chaque envoi vers la boîte de la classe, les suivants sont simulés.`:'<strong>Mode simulation.</strong> Vous réalisez toutes les étapes, mais aucun email ne part.';
   $('codebox').hidden=!reel;$('code').required=reel;$('send').textContent=reel?'Envoyer en test':'Simuler l\'envoi';
@@ -356,11 +395,11 @@ $('envoi').addEventListener('submit',async e=>{e.preventDefault();
         if(rep.ok){r='Envoyé en test';envoyes++}else{arret=rep.erreur||'Envoi refusé.';break}
       }catch(err){arret='Le service d\'envoi n\'a pas répondu. Vérifiez la boîte de la classe avant de recommencer.';break}
     }else{await pause(350);simules++}
-    hist.unshift({t:new Date().toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),p:d[i].nom,o:objet,j:p?p.nom:'',r});hist=hist.slice(0,50);ecrire(KH,hist);dessinerHist();
+    hist.unshift({t:new Date().toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),p:d[i].nom,o:objet,j:p?p.nom:'',r,k:'e'+Date.now()+'-'+i,c:corps,m:m.cle,et:m.etape,ty:m.cible,a:v.activite,v:d[i].ville,court:d[i].court,contact:d[i].contact.trim()});hist=hist.slice(0,50);ecrire(KH,hist);dessinerHist();
   }
   $('send').disabled=false;
   const bilan=[envoyes&&`${envoyes} envoyé${envoyes>1?'s':''} en test`,simules&&`${simules} simulé${simules>1?'s':''}`].filter(Boolean).join(', ');
-  if(arret){st.className='status err';st.textContent=arret+(bilan?' Déjà traités : '+bilan+'.':'')}else st.textContent='Terminé : '+bilan+'.';
+  if(arret){st.className='status err';st.textContent=arret+(bilan?' Déjà traités : '+bilan+'.':'')}else st.innerHTML='Terminé : '+esc(bilan)+'. <a href="#echanger">Voir la réponse du prospect</a>';
 });
 
 listeModeles();charger();dessinerSel();dessinerHist();majMode();
