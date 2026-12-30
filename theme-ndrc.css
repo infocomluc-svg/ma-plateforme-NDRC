@@ -91,6 +91,9 @@ body.page-home{font-family:var(--body);background:#fff;color:var(--ink)}
 .page-home #card-negociation .btn-fiche[href^="simulations"]{background:var(--cyan);color:var(--marine);border-color:var(--cyan);font-weight:800}
 .page-home #card-negociation .btn-fiche[href^="simulations"]:hover{background:#4CCBFF}
 .page-home #card-negociation .btn-cas{background:#fff;color:var(--marine)}
+/* Accès direct à l'outil de prospection */
+.page-home #card-prospection .btn-fiche[href^="prospection-email"]{background:var(--cyan);color:var(--marine);border-color:var(--cyan);font-weight:800}
+.page-home #card-prospection .btn-fiche[href^="prospection-email"]:hover{background:#4CCBFF}
 
 /* Cas pratiques */
 .page-home .cas-panel,.page-home .cas-panel.orange-border,.page-home .cas-panel.teal-border,.page-home .cas-panel.purple-border{border-radius:20px;border:1.5px solid var(--line);border-top:5px solid var(--cyan);box-shadow:0 10px 30px rgba(11,31,77,.06)}
