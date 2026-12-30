@@ -20,7 +20,7 @@ window.relaisIA = (function () {
       d.className = "code-ia";
       d.setAttribute("aria-labelledby", "code-ia-titre");
       d.innerHTML = `<style>
-        .code-ia{border:0;border-top:7px solid #00B4FF;border-radius:18px;padding:26px;width:min(420px,calc(100vw - 32px));color:#0B1F4D;background:#fff;font:16px/1.55 Manrope,system-ui,sans-serif;box-shadow:0 24px 70px rgba(11,31,77,.35)}
+        .code-ia{position:fixed;inset:0;margin:auto;height:fit-content;border:0;border-top:7px solid #00B4FF;border-radius:18px;padding:26px;width:min(420px,calc(100vw - 32px));color:#0B1F4D;background:#fff;font:16px/1.55 Manrope,system-ui,sans-serif;box-shadow:0 24px 70px rgba(11,31,77,.35)}
         .code-ia::backdrop{background:rgba(11,31,77,.6)}
         .code-ia h2{margin:0 0 6px;font:800 1.4rem/1.2 Sora,system-ui,sans-serif;color:#0B1F4D}
         .code-ia p{margin:0 0 14px;color:#3D5280}.code-ia .faux{color:#C8234A;font-weight:700}
