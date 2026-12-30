@@ -273,7 +273,7 @@ Réponds UNIQUEMENT par un objet JSON valide, sans texte autour ; n'utilise jama
   }
 
   async function appel(system, content, maxTokens = 2000) {
-    const res = await fetch(PROXY_URL, { method: "POST", headers: { "Content-Type": "application/json" },
+    const res = await window.relaisIA(PROXY_URL, { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ purpose: "evaluation", max_tokens: maxTokens, system, messages: [{ role: "user", content }] }) });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || data.error) throw new Error(data.error?.message || `erreur ${res.status}`);

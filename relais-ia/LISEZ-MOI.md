@@ -35,3 +35,8 @@
 3.1. Une simulation complète coûte quelques centimes : le dialogue utilise un modèle économique, le bilan un modèle plus fin.
 3.2. Les modèles et les plafonds se règlent en haut de `worker.js` (`MODELS` et `MAX_TOKENS`).
 3.3. Pour couper l'accès à tout moment : désactiver la clé dans la Console Anthropic.
+3.4. **Code d'accès** : secret `CODE_ACCES`, au même endroit que la clé (Paramètres, Variables et secrets). Le modifier puis déployer suffit pour changer le code de toutes les activités. Ne jamais l'écrire dans ce dépôt public.
+3.5. **Plafond quotidien** (facultatif) : `PLAFOND_JOUR` dans `worker.js`. Il s'active en reliant une base au relais :
+   1. **Stockage et bases de données** → **D1** → créer une base nommée `compteur-ndrc`.
+   2. Relais → **Paramètres** → **Liaisons** → **Ajouter une liaison** → **D1**, nom de variable `DB`, base `compteur-ndrc`, puis déployer.
+   Le relais crée lui-même son tableau à la première demande.

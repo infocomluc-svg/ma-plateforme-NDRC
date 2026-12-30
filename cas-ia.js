@@ -81,7 +81,7 @@ ${x.options.map((o, i) => `  ${String.fromCharCode(65 + i)}. ${o.texte}${o.atten
   }
 
   async function appelIA(s) {
-    const res = await fetch(PROXY_URL, {
+    const res = await window.relaisIA(PROXY_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ purpose: "evaluation", max_tokens: 3000, system: prompt(s), messages: [{ role: "user", content: contenu(s) }] }),

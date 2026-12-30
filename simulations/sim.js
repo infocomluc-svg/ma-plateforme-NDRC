@@ -230,7 +230,7 @@ ${json}
 
   // ── Appel au relais
   async function callAI(system, messages, maxTokens, purpose) {
-    const res = await fetch(PROXY_URL, {
+    const res = await window.relaisIA(PROXY_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ system, messages, max_tokens: maxTokens, purpose }),

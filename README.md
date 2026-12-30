@@ -19,3 +19,4 @@ PLATEFORME DE FORMATION ET TRAVAUX PRATIQUES BLOC 1 NDRC
 14. `prospection-email.html` : module de prospection par email (entreprise fictive Grandilis) : recherche de prospects réels, sélection, publipostage, envoi de test avec pièce jointe, puis échange écrit avec le prospect joué par l'IA et bilan sur 20. L'envoi de test passe par le script Google ; si celui-ci ne répond pas, la page bascule en simulation.
 15. `prospection-email/` : modèles d'emails (`modeles.js` et `modeles-emails.xlsx`), échange avec le prospect (`echange.js`, même relais IA que les simulations), pièces jointes PDF, script Google `Code.gs` et guide `LISEZ-MOI.md`.
 16. `outils-ndrc.css` : habillage commun des outils de recherche de stage (or) et de prospection par email (cyan), chargé après `theme-ndrc.css`.
+17. `acces-ia.js` : demande le code d'accès à l'IA quand le relais le réclame. Le code est vérifié par le relais (secret Cloudflare `CODE_ACCES`), jamais écrit ici.

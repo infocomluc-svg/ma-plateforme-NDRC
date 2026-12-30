@@ -107,8 +107,9 @@ ${repliques ? `{"repliques":[{"n":1,"statut":"bien","commentaire":"...","suggest
 
   async function ia(system, messages, max_tokens, purpose) {
     let r, d;
-    try { r = await fetch(RELAIS, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ system, messages, max_tokens, purpose }) }); d = await r.json(); }
+    try { r = await window.relaisIA(RELAIS, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ system, messages, max_tokens, purpose }) }); d = await r.json(); }
     catch { throw new Error("Le prospect n'a pas pu répondre. Vérifiez la connexion, puis réessayez."); }
+    if (r.status === 401 || r.status === 429) throw new Error(/^Le /.test(d.error?.message) ? d.error.message : "Le service IA refuse la demande (code " + r.status + ").");
     if (!r.ok || d.error) throw new Error("Le service IA ne répond pas pour le moment (code " + r.status + "). Réessayez, puis prévenez votre professeur.");
     const t = (d.content || []).map((b) => b.text || "").join("").trim();
     if (!t) throw new Error("Le prospect a envoyé une réponse vide. Réessayez.");
