@@ -1,7 +1,7 @@
 // MODULE PROSPECTION PAR EMAIL — réglages et modèles intégrés
 // 1. ENVOI_URL : adresse de l'application Web Google (voir prospection-email/LISEZ-MOI.md).
 //    Vide = mode simulation : aucun email ne part.
-window.PROSPECTION_ENVOI_URL = "";
+window.PROSPECTION_ENVOI_URL = "https://script.google.com/macros/s/AKfycbw4kZIwxeVAhwmfIk3EORZ_V6-dbg7SQVoF6_CSiV3yG-WqBkOEq5JdaDVQLM2SuxZIjQ/exec";
 
 // 2. Modèles utilisés en mode simulation, ou si le tableur Google ne répond pas.
 //    Quand le script est branché, ce sont les modèles du TABLEUR qui s'affichent.
