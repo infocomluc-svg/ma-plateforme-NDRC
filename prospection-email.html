@@ -77,7 +77,7 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme-ndrc.css">
-<link rel="stylesheet" href="outils-ndrc.css?v=4">
+<link rel="stylesheet" href="outils-ndrc.css?v=5">
 </head>
 <body class="page-outil outil-prosp">
 <header class="ot-hero">
@@ -145,10 +145,11 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
 
 <section class="band" id="rediger">
   <h2>3. Rédiger l'email</h2>
-  <p class="intro">À vous d'écrire. Appuyez-vous sur les 5 points essentiels, puis demandez l'avis du tuteur : il vous aide à améliorer votre texte, sans jamais l'écrire à votre place.</p>
+  <p class="intro">À vous d'écrire. Appuyez-vous sur les 5 points essentiels : ils changent selon le moment, premier contact, relance ou envoi de l'offre. Puis demandez l'avis du tuteur : il vous aide à améliorer votre texte, sans jamais l'écrire à votre place.</p>
   <div class="ecrire">
     <aside class="points">
       <h3>Les 5 points essentiels</h3>
+      <p class="moment" id="moment" aria-live="polite"></p>
       <ol id="points"></ol>
       <p><strong>Vos sources :</strong> <span id="sources"></span></p>
     </aside>
@@ -223,7 +224,7 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
     <li><strong>Cibler.</strong> Chaque carte correspond à un code APE, que l'outil utilise pour interroger le répertoire. Avec « Autre code APE », vous cherchez vous-même le code d'une nouvelle cible. Peu de prospects bien choisis valent mieux qu'une longue liste.</li>
     <li><strong>Vérifier.</strong> Le code APE décrit l'activité principale déclarée : il peut être ancien ou trop large. Ouvrez la fiche officielle et le site web avant de sélectionner.</li>
     <li><strong>Personnaliser.</strong> Les champs font gagner du temps, mais chaque prospect doit lire une phrase écrite pour lui.</li>
-    <li><strong>Rédiger, puis améliorer.</strong> Écrivez une première version avec les 5 points : objet, accroche personnalisée, besoin du prospect, proposition, appel à l'action. Demandez l'avis du tuteur, réécrivez, recommencez. Téléchargez votre travail pour le remettre à votre professeur : il montre vos progrès d'une version à l'autre.</li>
+    <li><strong>Rédiger, puis améliorer.</strong> Écrivez une première version avec les 5 points affichés à l'étape 3. Ils changent selon le moment : un premier contact éveille l'intérêt, une relance apporte du nouveau, une offre amène une décision. Demandez l'avis du tuteur, réécrivez, recommencez. Téléchargez votre travail pour le remettre à votre professeur : il montre vos progrès d'une version à l'autre.</li>
     <li><strong>Respecter le droit.</strong> Entre professionnels, la prospection par email est possible sans accord préalable si la personne est informée, peut s'opposer, et si l'offre concerne son métier. Chaque email indique qui écrit, comment se désinscrire et où lire la politique de confidentialité (source : CNIL).</li>
     <li><strong>Échanger.</strong> Répondez à la question posée avant d'argumenter, donnez des chiffres exacts, puis proposez une date précise.</li>
     <li><strong>Relancer.</strong> Un premier email reste souvent sans réponse. Prévoyez la relance, puis l'envoi de l'offre.</li>
@@ -236,12 +237,12 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
   <p style="margin:0">Grandilis, ses produits et ses coordonnées sont fictifs. Les prospects affichés sont réels : données publiques de recherche-entreprises.api.gouv.fr. Votre sélection reste dans ce navigateur.</p>
 </footer>
 
-<script src="prospection-email/situations.js"></script>
+<script src="prospection-email/situations.js?v=2"></script>
 <script src="prospection-email/codes-ape.js"></script>
 <script src="simulations/jsonrepair.min.js"></script>
 <script src="acces-ia.js?v=2" data-porte="index.html"></script>
-<script src="prospection-email/echange.js?v=3"></script>
-<script src="prospection-email/tuteur.js"></script>
+<script src="prospection-email/echange.js?v=4"></script>
+<script src="prospection-email/tuteur.js?v=2"></script>
 <script>
 {
 const API='https://recherche-entreprises.api.gouv.fr/search', URL_ENVOI=window.PROSPECTION_ENVOI_URL||'';
@@ -408,14 +409,14 @@ const valeurs=x=>({contact:x.contact.trim()||'Madame, Monsieur',entreprise:x.cou
 // {{accroche}} : ancien nom du champ, encore accepté
 const complet=v=>fusion($('corps').value,v)+'\n\n'+fusion(PIED,v);
 const fusion=(t,v)=>t.replace(/\{\{\s*accroche\s*\}\}/g,'{{personnalisation}}').replace(/\{\{\s*(\w+)\s*\}\}/g,(m,k)=>k in v&&(v[k]||k==='personnalisation')?v[k]:m).replace(/\n{3,}/g,'\n\n').trim();
-$('points').innerHTML=window.PROSPECTION_POINTS.map(([t,q])=>`<li><strong>${esc(t)}</strong>${esc(q)}</li>`).join('');
+const pointsDe=m=>window.PROSPECTION_POINTS[m.points];
 function listeModeles(garde){
   $('sources').innerHTML=pieces.filter(p=>/^https:\/\//.test(p.url)).map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.nom)}</a>`).join(', ');
   $('modele').innerHTML=['Revendeur','Prescripteur'].map(t=>`<optgroup label="${t}s">${modeles.filter(m=>m.cible===t).map(m=>`<option value="${esc(m.cle)}">${esc(t)} : ${esc(m.etape)}</option>`).join('')}</optgroup>`).join('');
   if(garde&&modeles.some(m=>m.cle===garde))$('modele').value=garde;
   $('piece').innerHTML='<option value="">Aucune pièce jointe</option>'+pieces.map(p=>`<option value="${esc(p.cle)}">${esc(p.nom)}</option>`).join('');
 }
-function charger(){const m=mod(),b=brouillons[m.cle]||{objet:'',corps:'',piece:m.piece};$('mission').textContent=m.mission;$('objet').value=b.objet;$('corps').value=b.corps;$('piece').value=b.piece;pos=0;window.TUTEUR.alerte();window.TUTEUR.dessiner();apercu()}
+function charger(){const m=mod(),b=brouillons[m.cle]||{objet:'',corps:'',piece:m.piece};$('mission').textContent=m.mission+(m.points==='premier'?'':' Actualisez aussi vos phrases personnalisées à l\'étape 2.');$('moment').textContent=m.etape.replace(/^\d\. /,'');$('points').innerHTML=pointsDe(m).map(([t,q])=>`<li><strong>${esc(t)}</strong>${esc(q).replace(/ \?/g,'\u00a0?')}</li>`).join('');$('objet').value=b.objet;$('corps').value=b.corps;$('piece').value=b.piece;pos=0;window.TUTEUR.alerte();window.TUTEUR.dessiner();apercu()}
 function garder(){brouillons[mod().cle]={objet:$('objet').value,corps:$('corps').value,piece:$('piece').value};ecrire(KB,brouillons);apercu()}
 ['objet','corps','piece'].forEach(i=>$(i).addEventListener('input',garder));
 $('modele').addEventListener('change',charger);
@@ -488,7 +489,8 @@ $('envoi').addEventListener('submit',async e=>{e.preventDefault();
 });
 
 listeModeles();
-window.TUTEUR.brancher(()=>{const m=mod(),d=dest(),p=pieces.find(p=>p.cle===$('piece').value),ph=d.slice(0,4);return {
+window.TUTEUR.brancher(()=>{const m=mod(),d=dest(),p=pieces.find(p=>p.cle===$('piece').value),ph=d.slice(0,4),b1=m.points==='premier'?null:brouillons[m.cle.replace(/\d$/,'1')];return {
+  points:pointsDe(m),premier:m.points==='premier'?null:b1&&b1.corps.trim()?`Objet : ${b1.objet}\n\n${b1.corps}`:'',
   cle:m.cle,titre:m.cible+', '+m.etape.replace(/^\d\. /,'').toLowerCase(),type:m.cible,mission:m.mission,etudiant:etudiant(),
   objet:$('objet').value,corps:$('corps').value,piece:p?p.nom:'',creneau:$('creneau').value.trim(),
   activites:[...new Set(d.map(x=>valeurs(x).activite.replace(/^votre /,'')))],

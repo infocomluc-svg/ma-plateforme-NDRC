@@ -40,6 +40,8 @@ window.ECHANGE = (function () {
       "Tu as déjà vu des appareils abandonnés dans un tiroir faute d'accompagnement. Objection principale : l'usage réel et la simplicité.",
     ],
   };
+  // Les 5 points attendus dépendent du moment (situations.js)
+  const points = (h) => { const x = window.PROSPECTION_SITUATIONS.find((x) => x.cle === h.m); return window.PROSPECTION_POINTS[x ? x.points : "premier"]; };
   const objectif = (h) => /3$/.test(h.m)
     ? (h.ty === "Revendeur" ? "obtenir un accord de principe sur l'offre revendeur, ou une date de décision" : "obtenir que le prospect présente la solution aux personnes concernées, ou une date de décision")
     : "obtenir un rendez-vous de démonstration, avec une date et une heure";
@@ -90,10 +92,10 @@ ${suite}`;
 ${FAITS}
 ${OFFRE[h.ty]}
 
-Les noms réels sont masqués par [établissement] et [contact] : ne le reproche pas à l'étudiant. L'étudiant a rédigé lui-même l'email, à partir de 5 points essentiels (objet, accroche personnalisée, besoin du prospect, proposition, appel à l'action). Seules la signature et les mentions légales sont ajoutées automatiquement : ne les juge pas.
+Les noms réels sont masqués par [établissement] et [contact] : ne le reproche pas à l'étudiant. L'étudiant a rédigé lui-même l'email, à partir de 5 points essentiels propres à ce moment (${h.et.replace(/^\d\. /, "").toLowerCase()}) : ${points(h).map(([t, , c]) => `${t.toLowerCase()} (${c})`).join(" ; ")}. Seules la signature et les mentions légales sont ajoutées automatiquement : ne les juge pas.
 
 GRILLE (4 critères notés de 0 à 5, entiers) :
-1. Email de prospection : objet qui donne envie d'ouvrir, accroche propre au prospect, besoin identifié, bénéfice prouvé, une seule demande datée.
+1. Email de prospection : présence et qualité des 5 points essentiels cités plus haut.
 2. Écoute et questionnement : prise en compte de la réponse, questions utiles, découverte du besoin.
 3. Argumentation et objections : réponses précises, informations Grandilis exactes, bénéfices adaptés au ${h.ty.toLowerCase()}, objections traitées sans confrontation.
 4. Conclusion et expression : suite datée et concrète, écrit professionnel, orthographe, ton juste.
