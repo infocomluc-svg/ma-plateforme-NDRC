@@ -84,6 +84,7 @@ body.page-outil{
 .page-outil .res h3,.page-outil .liste h3{font-size:1.02rem;line-height:1.3;letter-spacing:-.01em;overflow-wrap:anywhere}
 .page-outil .tag{border:0;background:var(--ciel);color:var(--marine);border-radius:8px;padding:3px 9px;white-space:normal}
 .page-outil .tag.rev{background:#DDF5EA;color:#07563B}.page-outil .tag.pre{background:var(--or-pale);color:#6B4300}
+.page-outil .tag.refus{background:#FDECF0;color:#A11A3A;font-weight:700}
 .page-outil .links a{color:var(--lien);font-weight:700}
 .page-outil .add[disabled]{background:#DDF5EA;border-color:#DDF5EA;color:#07563B}
 .page-outil .sel{border:0;display:grid;gap:12px}

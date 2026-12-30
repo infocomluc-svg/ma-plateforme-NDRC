@@ -77,7 +77,7 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme-ndrc.css">
-<link rel="stylesheet" href="outils-ndrc.css?v=5">
+<link rel="stylesheet" href="outils-ndrc.css?v=6">
 </head>
 <body class="page-outil outil-prosp">
 <header class="ot-hero">
@@ -225,7 +225,7 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
     <li><strong>Vérifier.</strong> Le code APE décrit l'activité principale déclarée : il peut être ancien ou trop large. Ouvrez la fiche officielle et le site web avant de sélectionner.</li>
     <li><strong>Personnaliser.</strong> Les champs font gagner du temps, mais chaque prospect doit lire une phrase écrite pour lui.</li>
     <li><strong>Rédiger, puis améliorer.</strong> Écrivez une première version avec les 5 points affichés à l'étape 3. Ils changent selon le moment : un premier contact éveille l'intérêt, une relance apporte du nouveau, une offre amène une décision. Demandez l'avis du tuteur, réécrivez, recommencez. Téléchargez votre travail pour le remettre à votre professeur : il montre vos progrès d'une version à l'autre.</li>
-    <li><strong>Respecter le droit.</strong> Entre professionnels, la prospection par email est possible sans accord préalable si la personne est informée, peut s'opposer, et si l'offre concerne son métier. Chaque email indique qui écrit, comment se désinscrire et où lire la politique de confidentialité (source : CNIL).</li>
+    <li><strong>Respecter le droit.</strong> Entre professionnels, la prospection par email est possible sans accord préalable si la personne est informée, peut s'opposer, et si l'offre concerne son métier. Chaque email indique qui écrit, comment se désinscrire et où lire la politique de confidentialité (source : CNIL). Une entreprise peut aussi refuser que ses données publiques servent à la prospection : l'outil le signale et bloque sa sélection.</li>
     <li><strong>Échanger.</strong> Répondez à la question posée avant d'argumenter, donnez des chiffres exacts, puis proposez une date précise.</li>
     <li><strong>Relancer.</strong> Un premier email reste souvent sans réponse. Prévoyez la relance, puis l'envoi de l'offre.</li>
   </ol>
@@ -336,7 +336,9 @@ async function chercher(p){
         if(!ok||e.etat_administratif==='F'||!e.siret||vus.has(e.siret))continue;vus.add(e.siret);
         const ens=(e.liste_enseignes||[])[0]||e.nom_commercial||'',nom=r.nom_complet||'Établissement';
         const reseau=(r.nombre_etablissements_ouverts||1)>10,d=dirigeant(r);
-        res.push({id:e.siret,nom:ens&&!nom.toUpperCase().includes(ens.toUpperCase())?ens+' ('+nom+')':nom,court:ens||nom.replace(/\s*\(.*$/,''),adr:e.adresse||'',ville:titre(e.libelle_commune),cible:etat.cle,act:etat.act,motif:etat.motif,ape:e.activite_principale||'',dir:d,reseau});
+        // Droit d'opposition : refus de la prospection déclaré au RNE, ou diffusion partielle demandée à l'Insee
+        const oppose=r.opposition_diffusion_commerciale===true||r.statut_diffusion==='P'||e.statut_diffusion_etablissement==='P';
+        res.push({id:e.siret,nom:ens&&!nom.toUpperCase().includes(ens.toUpperCase())?ens+' ('+nom+')':nom,court:ens||nom.replace(/\s*\(.*$/,''),adr:e.adresse||'',ville:titre(e.libelle_commune),cible:etat.cle,act:etat.act,motif:etat.motif,ape:e.activite_principale||'',dir:oppose?null:d,reseau,oppose});
       }
     }
     $('res').insertAdjacentHTML('beforeend',res.slice(debut).map((x,k)=>carte(x,debut+k)).join(''));
@@ -347,14 +349,15 @@ async function chercher(p){
   finally{$('go').disabled=false}
 }
 const choisi=id=>sel.some(x=>x.id===id);
+const bloque=x=>x.oppose||choisi(x.id),libelle=x=>x.oppose?'Non sélectionnable':choisi(x.id)?'Sélectionné':'Sélectionner';
 function carte(x,i){
   const g=q=>'https://www.google.com/search?q='+encodeURIComponent(q);
   return `<li><span class="ico" aria-hidden="true">${defC(x.cible).ico||'🏢'}</span><div><h3>${esc(x.nom)}</h3><div class="meta">${esc(x.adr)}</div>
-  <span class="tag">Code APE ${esc(x.ape)}</span>${x.dir?`<span class="tag">${esc(x.dir.q)} : ${esc(x.dir.nom)}</span>`:''}${x.reseau?'<span class="tag">Réseau de plus de 10 établissements</span>':''}
+  <span class="tag">Code APE ${esc(x.ape)}</span>${x.dir?`<span class="tag">${esc(x.dir.q)} : ${esc(x.dir.nom)}</span>`:''}${x.reseau?'<span class="tag">Réseau de plus de 10 établissements</span>':''}${x.oppose?'<span class="tag refus">S\'oppose à la prospection commerciale</span>':''}
   <div class="links"><a href="https://annuaire-entreprises.data.gouv.fr/etablissement/${esc(encodeURIComponent(x.id))}" target="_blank" rel="noopener">Fiche officielle</a><a href="${esc(g(x.nom+' '+x.ville))}" target="_blank" rel="noopener">Trouver le site web</a></div></div>
-  <button class="btn add" data-a="${i}"${choisi(x.id)?' disabled':''}>${choisi(x.id)?'Sélectionné':'Sélectionner'}</button></li>`;
+  <button class="btn add" data-a="${i}"${bloque(x)?' disabled':''}>${libelle(x)}</button></li>`;
 }
-function majAjout(){document.querySelectorAll('[data-a]').forEach(b=>{const o=choisi(res[+b.dataset.a].id);b.disabled=o;b.textContent=o?'Sélectionné':'Sélectionner'})}
+function majAjout(){document.querySelectorAll('[data-a]').forEach(b=>{const x=res[+b.dataset.a];b.disabled=bloque(x);b.textContent=libelle(x)})}
 $('form').addEventListener('submit',e=>{e.preventDefault();
   const l=$('lieu').value.trim().toUpperCase(),st=$('status');let lieu;
   if(/^\d{5}$/.test(l))lieu={code_postal:l};else if(/^(\d{2,3}|2A|2B)$/.test(l))lieu={departement:l};
@@ -382,7 +385,7 @@ function dessinerSel(){
   <button class="x" data-del="${i}" aria-label="Retirer ${esc(x.nom)}">Retirer</button></li>`).join('');
   majAjout();apercu();
 }
-$('res').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const x=res[+b.dataset.a];if(choisi(x.id))return;
+$('res').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const x=res[+b.dataset.a];if(bloque(x))return;
   sel.push({id:x.id,nom:x.nom,court:x.court,adr:x.adr,ville:x.ville,cible:x.cible,act:x.act,motif:x.motif,ape:x.ape,dir:x.dir?x.dir.nom:'',reseau:x.reseau,contact:x.dir&&!x.reseau?x.dir.nom:'',accroche:''});dessinerSel()});
 $('sel').addEventListener('input',e=>{const t=e.target;if(t.dataset.k){sel[+t.dataset.i][t.dataset.k]=t.value;ecrire(K,sel);apercu()}});
 $('sel').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!==undefined){sel.splice(+d,1);dessinerSel()}});
