@@ -186,3 +186,9 @@ body.page-outil{
 @media(max-width:900px){.ecrire{grid-template-columns:minmax(0,1fr);gap:22px}.points{position:static}}
 @media(max-width:560px){.ecrire .deux{grid-template-columns:minmax(0,1fr);gap:0}}
 .points .moment{border:0;margin:6px 0 0;padding:0;color:var(--cyan);font-weight:700;font-size:1rem}
+
+/* En-tête de la prospection : titre et mission sur toute la largeur */
+.ot-haut{margin-top:clamp(18px,3vw,34px)}
+.page-outil .ot-haut .lede{max-width:none;font-size:clamp(1.05rem,1.5vw,1.2rem);line-height:1.6}
+.ot-haut+.ot-grid{margin-top:0}.ot-haut+.ot-grid .lettre{max-width:380px;margin-top:8px}
+@media(max-width:900px){.ot-haut+.ot-grid .lettre{max-width:300px}}
