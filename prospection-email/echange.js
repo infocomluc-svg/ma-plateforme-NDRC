@@ -67,7 +67,7 @@ window.ECHANGE = (function () {
     const suite = n < MIN ? "- L'échange n'est PAS terminé : ne conclus pas, n'accepte pas encore de rendez-vous ferme et ne refuse pas définitivement. Pose une question ou avance une objection."
       : n >= MAX ? "- C'est ton DERNIER message : prends ta décision (accord ou refus poli) selon ton intérêt, conclus et ajoute [[fin]]."
         : "- Si l'étudiant a répondu à ton objection principale avec des informations exactes et propose une suite précise (date, heure, étape), réponds à cette proposition : accepte, conclus et ajoute [[fin]]. S'il est vague ou insistant plusieurs fois, refuse poliment et ajoute [[fin]]. Sinon, continue.";
-    return `Tu joues un prospect professionnel dans un exercice de BTS NDRC. Un étudiant, conseiller commercial chez Grandilis, t'a envoyé un email de prospection. Vous échangez maintenant par écrit.
+    return `Tu joues un prospect professionnel dans un exercice de BTS NDRC. Un étudiant, en stage chez Grandilis comme assistant conseiller commercial, t'a envoyé un email de prospection. Vous échangez maintenant par écrit.
 
 QUI TU ES : une personne fictive qui dirige ou représente un établissement de ce type : ${h.a.replace(/^votre /, "")}, à ${h.v}. Tu es un ${h.ty.toLowerCase()} potentiel. ${PROFILS[h.ty][e.profil]}
 
