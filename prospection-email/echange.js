@@ -16,28 +16,22 @@ window.ECHANGE = (function () {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  const FAITS = `L'ENTREPRISE GRANDILIS (fictive) :
-- Grandilis Mobile : agrandisseur électronique de poche, écran intégré, 290 € HT prix public.
-- Grandilis Table : agrandisseur sur socle, à relier à un téléviseur ou un ordinateur, 750 € HT.
-- Grandilis Voix : modèle Table avec lecture du texte à voix haute, 1 050 € HT.
-- Prise en main sans réglage compliqué (trois boutons), garantie 2 ans, assistance par téléphone.
-- L'appareil ne remplace ni un traitement ni un suivi médical.`;
-  const OFFRE = {
-    Revendeur: `- Offre revendeur : prix d'achat 203 €, 525 € et 735 € HT, soit un taux de marque de 30 %. Appareil de démonstration prêté 3 mois, formation d'une heure sur place, première commande sans minimum, paiement à 30 jours, livraison offerte dès 1 000 € HT.`,
-    Prescripteur: `- Pour les prescripteurs : démonstration gratuite de 20 minutes, sans engagement. Aucune vente aux personnes accompagnées pendant la séance.`,
-  };
+  const FAITS = window.GRANDILIS.faits, OFFRE = window.GRANDILIS.offre;
+  const sante = (h) => h.ty === "Prescripteur" && (window.GRANDILIS.sante(h.ci || (h.a === "votre cabinet" ? "ophtalmo" : ""), h.ape));
   const PROFILS = {
     Revendeur: [
       "Tu es pressé et tu reçois beaucoup de démarchage. Tu veux savoir vite ce que cela te rapporte. Objection principale : le manque de temps, puis la marge.",
       "Tu as déjà un fournisseur pour ce type de matériel. Tu veux comprendre ce que Grandilis apporte de plus. Objection principale : la concurrence.",
       "Tu trouves le produit cher pour ta clientèle et tu crains le stock invendu. Objection principale : le prix, puis le risque.",
       "Tu es curieux mais tu connais mal la basse vision. Tu crains que ton équipe ne sache pas conseiller. Objection principale : la compétence de l'équipe, puis l'assistance.",
+      "Tu penses qu'une tablette ou une simple loupe suffit à tes clients, pour moins cher. Objection principale : l'utilité par rapport à ces solutions, puis le prix.",
     ],
     Prescripteur: [
       "Tu te méfies des démarches commerciales auprès de personnes fragiles. Objection principale : l'éthique et la neutralité.",
       "Tu manques de temps et ton planning est plein. Objection principale : l'organisation de la séance.",
       "Tu trouves les prix élevés pour les personnes que tu accompagnes, souvent à petit budget. Objection principale : le coût pour l'utilisateur.",
       "Tu as déjà vu des appareils abandonnés dans un tiroir faute d'accompagnement. Objection principale : l'usage réel et la simplicité.",
+      "Tu penses que les tablettes répondent déjà au besoin des personnes que tu suis. Objection principale : l'utilité, puis la difficulté d'apprentissage.",
     ],
   };
   // Les 5 points attendus dépendent du moment (situations.js)
@@ -75,7 +69,7 @@ ${FAITS}
 ${OFFRE[h.ty]}
 Tu ne connais de Grandilis que ce que l'étudiant t'a écrit. Ne donne jamais toi-même ces informations : elles te servent à repérer une erreur. S'il annonce un prix ou une condition inexacte, demande-lui de confirmer.
 
-TA PREMIÈRE RÉPONSE dépend de la qualité de l'email : personnalisé et clair, tu es attentif ; générique, tu es bref et réservé, et tu dis pourquoi en une phrase.
+${h.ty === "Revendeur" ? "" : sante(h) ? `RÈGLE ABSOLUE : tu es professionnel de santé. Tes règles professionnelles t'interdisent de recevoir une commission, une ristourne ou un cadeau d'un fabricant. Si l'étudiant t'en propose, y compris dans son email, refuse nettement en expliquant pourquoi, mets fin à l'échange tout de suite et ajoute [[interdit]]. N'aborde jamais le sujet le premier.\n\n` : `Si l'étudiant te propose une commission d'apporteur d'affaires, tu ne l'acceptes que s'il prévoit un accord écrit et une information claire des personnes que tu accompagnes. Sinon, demande-lui comment il garantit la transparence.\n\n`}TA PREMIÈRE RÉPONSE dépend de la qualité de l'email : personnalisé et clair, tu es attentif ; générique, tu es bref et réservé, et tu dis pourquoi en une phrase.
 
 CONSIGNES TECHNIQUES (jamais mentionnées) :
 - Messages de 1 à 4 phrases, en français professionnel écrit, sans astérisques ni didascalies. Une seule question ou objection à la fois.
@@ -100,7 +94,7 @@ GRILLE (4 critères notés de 0 à 5, entiers) :
 3. Argumentation et objections : réponses précises, informations Grandilis exactes, bénéfices adaptés au ${h.ty.toLowerCase()}, objections traitées sans confrontation.
 4. Conclusion et expression : suite datée et concrète, écrit professionnel, orthographe, ton juste.
 
-EXIGENCES : bienveillant mais exigeant, vouvoiement, une ou deux phrases par constat, citations brèves entre « ». Note réaliste : une prestation moyenne se situe autour de 10 à 12 sur 20. Chaque texte fait 30 mots au plus.
+${e.interdit ? "L'ÉCHANGE A ÉTÉ ROMPU : l'étudiant a proposé une commission ou un avantage à un professionnel de santé, ce que ses règles professionnelles interdisent. L'objectif n'est pas atteint. Explique cette erreur dans \"ameliorer\" et dans \"conseil\".\n\n" : ""}EXIGENCES : bienveillant mais exigeant, vouvoiement, une ou deux phrases par constat, citations brèves entre « ». Note réaliste : une prestation moyenne se situe autour de 10 à 12 sur 20. Chaque texte fait 30 mots au plus.
 ${repliques ? `Commente ici UNIQUEMENT les réponses de l'étudiant : exactement ${n} éléments, R1 à R${n}, "statut" parmi "bien", "a_revoir". Pour "a_revoir", "suggestion" donne la formulation à utiliser. Pour "bien", "suggestion" reste vide.` : `"reussi" et "ameliorer" : 2 constats chacun.`}
 
 FORMAT : uniquement un objet JSON valide, sans texte autour. Dans les textes, jamais de guillemets droits ni de retour à la ligne.
@@ -137,7 +131,7 @@ ${repliques ? `{"repliques":[{"n":1,"statut":"bien","commentaire":"...","suggest
     $("echenvoi").disabled = $("rep").disabled = occupe;
     $("echbilan").hidden = !e || !!e.bilan || !(fini || n >= MIN);
     $("echbilan").disabled = occupe;
-    $("echcompte").textContent = e && !fini ? `Réponse ${n} sur ${MAX}. Bilan possible après ${MIN} réponses.` : fini && !e.bilan ? "L'échange est terminé. Demandez votre bilan." : "";
+    $("echcompte").textContent = e && e.interdit && !e.bilan ? "Le prospect a rompu l'échange. Demandez votre bilan pour comprendre pourquoi." : e && !fini ? `Réponse ${n} sur ${MAX}. Bilan possible après ${MIN} réponses.` : fini && !e.bilan ? "L'échange est terminé. Demandez votre bilan." : "";
     $("echrecommencer").hidden = !e || occupe;
     dessinerBilan();
   }
@@ -149,7 +143,7 @@ ${repliques ? `{"repliques":[{"n":1,"statut":"bien","commentaire":"...","suggest
       <ul class="crit">${b.criteres.map((c) => `<li><strong>${esc(c.nom)} : ${c.note} sur 5</strong><br>${esc(c.commentaire)}</li>`).join("")}</ul>
       <h3>Ce qui est réussi</h3><ul>${l(b.reussi)}</ul><h3>Ce qu'il faut améliorer</h3><ul>${l(b.ameliorer)}</ul>
       <h3>Vos réponses</h3><ol>${dites.map((x, i) => { const r = (b.repliques || []).find((q) => Number(q.n) === i + 1) || {}; return `<li>«\u00a0${esc(x.t)}\u00a0»<br><span class="meta">${esc(r.commentaire)}</span>${r.suggestion ? `<br><strong>Mieux :</strong> «\u00a0${esc(r.suggestion)}\u00a0»` : ""}</li>`; }).join("")}</ol>
-      ${b.conseil ? `<p class="note"><strong>Conseil prioritaire :</strong> ${esc(b.conseil)}</p>` : ""}<p class="meta">Évaluation proposée par une IA : elle peut se tromper. Votre professeur garde le dernier mot.</p>`;
+      ${b.conseil ? `<p class="note"><strong>Conseil prioritaire :</strong> ${esc(b.conseil)}</p>` : ""}<p class="meta">Évaluation proposée par une IA : elle peut se tromper. Votre professeur garde le dernier mot.</p><p><a class="btn" href="#mesurer">Voir ce que ce prospect rapporte</a></p>`;
   }
   const alerte = (t) => { $("echetat").textContent = t || ""; $("echetat").className = "status" + (t ? " err" : ""); };
 
@@ -162,6 +156,7 @@ ${repliques ? `{"repliques":[{"n":1,"statut":"bien","commentaire":"...","suggest
       const brut = await ia(consigne(), msgs, 350, "dialogue");
       const i = brut.match(/\[\[\s*int[ée]r[êe]t\s*:\s*([1-5])/i), texte = brut.replace(/\[\[[^\]]*\]\]/g, "").trim();
       e.fil.push({ r: "prospect", t: texte, b: brut, i: i ? Number(i[1]) : ([...e.fil].reverse().find((x) => x.i)?.i || 2) });
+      if (sante(h) && /\[\[\s*interdit\s*\]\]/i.test(brut)) e.fini = e.interdit = true;
       if ((/\[\[\s*fin\s*\]\]/i.test(brut) && nb() >= MIN) || nb() >= MAX) e.fini = true;
       garder();
     } catch (err) { alerte(err.message); $("echreessai").hidden = false; }
@@ -178,7 +173,7 @@ ${repliques ? `{"repliques":[{"n":1,"statut":"bien","commentaire":"...","suggest
       let n = 0;
       const texte = premier().content + "\n\n" + e.fil.map((x) => (x.r === "etudiant" ? `[R${++n}] Étudiant : ${masquer(x.t)}` : `Prospect : ${x.t}`)).join("\n\n");
       const demande = [{ role: "user", content: texte }];
-      const [un, deux] = await Promise.allSettled([ia(consigneBilan(n, false), demande, 4000, "evaluation"), ia(consigneBilan(n, true), demande, 4000, "evaluation")]);
+      const [un, deux] = await Promise.allSettled([ia(consigneBilan(n, false), demande, 4000, "evaluation"), n ? ia(consigneBilan(n, true), demande, 4000, "evaluation") : Promise.resolve('{"repliques":[]}')]);
       if (un.status === "rejected") throw un.reason;
       const b = lireJSON(un.value);
       try { b.repliques = lireJSON(deux.value).repliques; } catch { b.repliques = []; }
@@ -201,7 +196,7 @@ ${repliques ? `{"repliques":[{"n":1,"statut":"bien","commentaire":"...","suggest
     if (occupe) { $("echqui").value = avant; return; }
     if (liste.length) { choisir(avant); $("echqui").value = h.k; } else { h = e = null; dessiner(); }
   }
-  function demarrer() { e = { profil: Math.floor(Math.random() * 4), fil: [], fini: false, bilan: null }; repondre(); }
+  function demarrer() { e = { profil: Math.floor(Math.random() * PROFILS[h.ty].length), fil: [], fini: false, bilan: null }; repondre(); }
 
   $("echqui").addEventListener("change", () => { if (occupe) { $("echqui").value = h.k; return; } choisir($("echqui").value); });
   $("echdebut").addEventListener("click", demarrer);

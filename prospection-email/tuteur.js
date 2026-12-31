@@ -39,10 +39,8 @@ SITUATION : ${c.mission}
 Cible : ${c.type.toLowerCase()}, activité visée : ${c.activites.join(", ") || "non précisée"}.
 
 FAITS SUR GRANDILIS (pour repérer une erreur ; ne les donne pas, renvoie l'étudiant au catalogue ou à l'offre) :
-- Agrandisseurs électroniques pour personnes malvoyantes. Prix publics HT : Mobile 290 €, Table 750 €, Voix 1 050 €. Trois boutons, garantie 2 ans, assistance par téléphone.
-- Revendeur : prix d'achat 203, 525 et 735 € HT, taux de marque 30 %, appareil de démonstration prêté 3 mois, formation d'une heure, première commande sans minimum, paiement à 30 jours, livraison offerte dès 1 000 € HT.
-- Prescripteur : démonstration gratuite de 20 minutes, sans engagement, aucune vente aux personnes accompagnées.
-- L'appareil ne remplace ni un traitement ni un suivi médical.
+${window.GRANDILIS.faits}
+${window.GRANDILIS.offre[c.type]}
 
 LES 5 POINTS À EXAMINER pour ce moment de la prospection, dans cet ordre :
 ${c.points.map(([t, , crit], i) => `${i + 1}. ${t} : ${crit}.`).join("\n")}
@@ -144,6 +142,7 @@ FORMAT : uniquement un objet JSON valide, sans texte autour. Dans les textes, ja
     let corps = titre("Prospection par email : mon travail de rédaction", 36) + p(rtf(`${c.etudiant || "Étudiant non renseigné"}, BTS NDRC, Lycée Jean Bart, Dunkerque. Document créé le ${new Date().toLocaleDateString("fr-FR")}.`));
     if (l.length) corps += bloc(c.titre, l, titre("Version finale", 26) + (der && pareil(der, ici) ? p(rtf("Identique à la dernière version relue.")) : email(ici)));
     corps += tout.archives.map((a) => bloc("Email précédent : " + a.titre, a.versions, titre("Version finale", 26) + email(a.finale))).join("");
+    corps += window.PERFORMANCE.resume().map(([t, l]) => titre(t, 30) + l.map((x) => p(rtf(x))).join("")).join("");
     const lien = document.createElement("a");
     lien.href = URL.createObjectURL(new Blob([`{\\rtf1\\ansi\\ansicpg1252\\uc1\\deff0{\\fonttbl{\\f0 Arial;}}\\f0\\fs22\n${corps}}`], { type: "application/rtf" }));
     lien.download = "mon-email-de-prospection.rtf"; document.body.appendChild(lien); lien.click(); lien.remove(); setTimeout(() => URL.revokeObjectURL(lien.href), 2000);
@@ -162,5 +161,5 @@ FORMAT : uniquement un objet JSON valide, sans texte autour. Dans les textes, ja
     });
     dessiner();
   }
-  return { brancher, dessiner, alerte, demander, nb: (cle) => avis(cle).length };
+  return { fichier, brancher, dessiner, alerte, demander, nb: (cle) => avis(cle).length };
 })();

@@ -77,7 +77,7 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme-ndrc.css">
-<link rel="stylesheet" href="outils-ndrc.css?v=8">
+<link rel="stylesheet" href="outils-ndrc.css?v=9">
 </head>
 <body class="page-outil outil-prosp">
 <header class="ot-hero">
@@ -100,11 +100,21 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
     </svg>
   </div>
 </header>
-<nav class="ot-pas" aria-label="Index"><ol><li><a href="#trouver" id="pas-trouver"><span>1</span>Trouver</a></li><li><a href="#selection" id="pas-selection"><span>2</span>Ma sélection</a></li><li><a href="#rediger" id="pas-rediger"><span>3</span>Rédiger</a></li><li><a href="#envoyer" id="pas-envoyer"><span>4</span>Envoyer en test</a></li><li><a href="#echanger" id="pas-echanger"><span>5</span>Échanger</a></li><li><a href="#guide" id="pas-guide"><span>6</span>Méthode</a></li></ol></nav>
+<nav class="ot-pas" aria-label="Index"><ol><li><a href="#trouver" id="pas-trouver"><span>1</span>Trouver</a></li><li><a href="#selection" id="pas-selection"><span>2</span>Ma sélection</a></li><li><a href="#rediger" id="pas-rediger"><span>3</span>Rédiger</a></li><li><a href="#envoyer" id="pas-envoyer"><span>4</span>Envoyer en test</a></li><li><a href="#echanger" id="pas-echanger"><span>5</span>Échanger</a></li><li><a href="#mesurer" id="pas-mesurer"><span>6</span>Mesurer</a></li><li><a href="#guide" id="pas-guide"><span>7</span>Méthode</a></li></ol></nav>
 
 <section class="band" id="trouver">
   <h2>1. Trouver des prospects</h2>
   <p class="intro">Un revendeur achète pour revendre. Un prescripteur conseille le produit à ses patients ou à ses adhérents. Le message ne sera pas le même.</p>
+  <div class="classer">
+    <form id="rangform">
+      <h3>Classez d'abord vos 7 cibles par priorité</h3>
+      <p>Où avez-vous le plus de chances de vendre, et de gagner de l'argent ? Pensez au besoin, au budget, au nombre de prospects et à la facilité d'accès. Il n'y a pas de corrigé unique : vous comparerez votre pari à vos résultats à l'étape 6.</p>
+      <ol class="ranglist" id="ranglist"></ol>
+      <div class="deux"><div class="f"><label for="rj0" id="rj0l"></label><textarea id="rj0" rows="2" maxlength="300"></textarea></div><div class="f"><label for="rj1" id="rj1l"></label><textarea id="rj1" rows="2" maxlength="300"></textarea></div></div>
+      <button class="btn">Valider mon classement</button><p class="status err" id="rangetat" role="alert"></p>
+    </form>
+    <div id="rangfait" tabindex="-1" hidden><h3>Mon classement</h3><ol class="rangres" id="rangres"></ol><p class="meta" id="rangnote"></p><button class="btn ghost" id="rangmodif" type="button">Modifier mon classement</button></div>
+  </div>
   <fieldset class="cibles" id="cibles"><legend>Qui voulez-vous contacter ?</legend></fieldset>
   <form id="form"><div class="autre" id="autrebox" hidden>
     <div class="large trouve">
@@ -212,17 +222,34 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
         <div class="acts"><button class="btn" id="echdebut">Recevoir la réponse du prospect</button><button class="btn" id="echreessai" hidden>Réessayer</button><button class="btn" id="echbilan" hidden>Terminer et voir mon bilan</button><button class="btn ghost" id="echrecommencer" hidden>Recommencer avec un autre profil</button></div>
       </div>
       <aside class="memo"><h3>Aide-mémoire Grandilis</h3>
-        <ul><li>Mobile, 290 € HT : de poche, écran intégré</li><li>Table, 750 € HT : à relier à un téléviseur ou un ordinateur</li><li>Voix, 1 050 € HT : lit aussi le texte à voix haute</li><li>Trois boutons, garantie 2 ans, assistance par téléphone</li></ul>
-        <p><strong>Revendeur :</strong> taux de marque de 30 %, appareil de démonstration prêté 3 mois, formation d'une heure, première commande sans minimum.</p>
-        <p><strong>Prescripteur :</strong> démonstration gratuite de 20 minutes, sans engagement ni vente aux personnes accompagnées.</p></aside>
+        <div id="memo"></div></aside>
     </div>
     <div id="echres" hidden></div>
     <p class="meta" style="max-width:76ch;margin-top:20px">L'interlocuteur est fictif : ses réponses n'engagent pas l'établissement réel. Le nom de l'établissement et celui du contact sont masqués avant l'envoi à l'IA. N'écrivez aucune autre information personnelle dans vos réponses.</p>
   </div>
 </section>
 
+<section class="band" id="mesurer">
+  <h2>6. Mesurer ma performance</h2>
+  <p class="intro">Vos bilans décident de l'issue : un prospect convaincu devient client, et vous voyez ce qu'il rapporte vraiment à Grandilis.</p>
+  <p class="vide-boite" id="perfvide">Terminez un échange et demandez votre bilan à l'étape 5 : vos résultats commerciaux apparaîtront ici.</p>
+  <div id="perfbox" hidden>
+    <div class="nav2"><h3 id="perftitre"></h3><button class="btn ghost" id="perfmoi" type="button" hidden>Revenir à mes résultats</button></div>
+    <dl class="kpi" id="perfkpi"></dl>
+    <div id="perflignes"></div>
+    <div id="perfcibles"></div>
+    <h3>À vous d'analyser</h3>
+    <div class="questions" id="perfquestions"></div>
+    <div class="acts"><button class="btn" id="perfdoc" type="button">Télécharger mon travail</button><button class="btn ghost" id="perfcsv" type="button">Télécharger mes résultats (CSV)</button></div>
+  </div>
+  <details><summary>Comment ces résultats sont calculés</summary><div id="perfregles"></div></details>
+  <details><summary>Professeur : réunir les résultats de la classe</summary>
+    <p class="meta">Choisissez ensemble tous les fichiers CSV remis par les étudiants. Ils restent dans votre navigateur.</p>
+    <div class="f"><label for="perfclasse">Fichiers CSV des étudiants</label><input type="file" id="perfclasse" accept=".csv,text/csv" multiple></div><p class="status err" id="perfetat" role="alert"></p></details>
+</section>
+
 <section class="band guide" id="guide">
-  <h2>6. Méthode</h2>
+  <h2>7. Méthode</h2>
   <ol>
     <li><strong>Cibler.</strong> Chaque carte correspond à un code APE, que l'outil utilise pour interroger le répertoire. Avec « Autre code APE », vous cherchez vous-même le code d'une nouvelle cible. Peu de prospects bien choisis valent mieux qu'une longue liste.</li>
     <li><strong>Vérifier.</strong> Le code APE décrit l'activité principale déclarée : il peut être ancien ou trop large. Ouvrez la fiche officielle et le site web avant de sélectionner.</li>
@@ -230,6 +257,8 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
     <li><strong>Rédiger, puis améliorer.</strong> Écrivez une première version avec les 5 points affichés à l'étape 3. Ils changent selon le moment : un premier contact éveille l'intérêt, une relance apporte du nouveau, une offre amène une décision. Demandez l'avis du tuteur, réécrivez, recommencez. Téléchargez votre travail pour le remettre à votre professeur : il montre vos progrès d'une version à l'autre.</li>
     <li><strong>Respecter le droit.</strong> Entre professionnels, la prospection par email est possible sans accord préalable si la personne est informée, peut s'opposer, et si l'offre concerne son métier. Chaque email indique qui écrit, comment se désinscrire et où lire la politique de confidentialité (source : CNIL). Une entreprise peut aussi refuser que ses données publiques servent à la prospection : l'outil le signale et bloque sa sélection.</li>
     <li><strong>Échanger.</strong> Répondez à la question posée avant d'argumenter, donnez des chiffres exacts, puis proposez une date précise.</li>
+    <li><strong>Rémunérer un partenaire.</strong> Un revendeur gagne sa vie sur la différence entre son prix d'achat et son prix de vente. Un apporteur d'affaires reçoit une commission, avec un accord écrit et une information claire des clients. Vérifiez d'abord qu'il a le droit d'en recevoir une : les professionnels de santé sont soumis à des règles strictes (code de la santé publique, loi anti-cadeaux).</li>
+    <li><strong>Mesurer.</strong> Un chiffre d'affaires élevé ne fait pas toujours une bonne marge. Comparez les cibles sur ce qu'il reste à l'entreprise, puis revoyez vos priorités.</li>
     <li><strong>Relancer.</strong> Un premier email reste souvent sans réponse. Prévoyez la relance, puis l'envoi de l'offre.</li>
   </ol>
   <p class="note"><strong>Et l'adresse email du prospect ?</strong> Le répertoire public n'en donne pas. Dans la réalité, la trouver est une étape à part entière : site de l'entreprise, appel au standard, salon, formulaire de contact.</p>
@@ -241,11 +270,13 @@ footer{color:var(--mut);font-size:13px;border-top:2px solid var(--ink)}
 </footer>
 
 <script src="prospection-email/situations.js?v=2"></script>
+<script src="prospection-email/grandilis.js"></script>
 <script src="prospection-email/codes-ape.js"></script>
 <script src="simulations/jsonrepair.min.js"></script>
 <script src="acces-ia.js?v=2" data-porte="index.html"></script>
-<script src="prospection-email/echange.js?v=5"></script>
-<script src="prospection-email/tuteur.js?v=4"></script>
+<script src="prospection-email/echange.js?v=6"></script>
+<script src="prospection-email/tuteur.js?v=5"></script>
+<script src="prospection-email/performance.js"></script>
 <script>
 {
 const API='https://recherche-entreprises.api.gouv.fr/search', URL_ENVOI=window.PROSPECTION_ENVOI_URL||'';
@@ -280,6 +311,10 @@ const infoC=()=>{const c=CIBLES[$('cible').value];$('autrebox').hidden=!c.libre;
 $('cibles').insertAdjacentHTML('beforeend',Object.entries(CIBLES).map(([k,c])=>`<button type="button" data-k="${k}"><span class="ico" aria-hidden="true">${c.ico}</span>${esc(c.nom)}<em><b class="ape">${codeDe(c)}</b>${c.type||'À vous de jouer'}</em></button>`).join(''));
 $('cibles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('cible').value=b.dataset.k;infoC()});
 $('cible').addEventListener('change',infoC);infoC();
+{const G=window.GRANDILIS;$('memo').innerHTML=`<ul>${G.GAMME.map(p=>`<li><strong>${p.nom}</strong>, ${G.eur(p.ht)} HT (${G.eur(p.ttc)} TTC) : ${esc(p.quoi)}</li>`).join('')}<li>Garantie 2 ans, assistance par téléphone</li></ul>
+<p><strong>Revendeur :</strong> 25 % de remise sur le prix public HT, appareil de démonstration prêté 3 mois, formation d'une heure, première commande sans minimum.</p>
+<p><strong>Prescripteur :</strong> démonstration gratuite de 20 minutes, sans engagement ni vente aux personnes accompagnées. Commission d'apporteur d'affaires de 20 % du prix public HT, avec accord écrit et si la loi l'autorise pour ce prospect.</p>
+<p><strong>Nos atouts :</strong> simple, discret, assemblé en atelier protégé, une part des bénéfices versée à une association.</p>`}
 
 /* ── Recherche d'un code APE, propre à la prospection (codes-ape.js) ── */
 const CODES=(window.PROSPECTION_CODES||[]).flatMap(([fam,ico,l])=>l.map(([old,neuf,nom,court,mots])=>({fam,ico,old,neuf,nom,court,mots})));
@@ -408,6 +443,7 @@ const PIED=window.PROSPECTION_PIED;
 let modeles=window.PROSPECTION_SITUATIONS,pieces=window.PROSPECTION_PIECES,maxLot=2,reel=false,brouillons=lire(KB,{})||{},pos=0;
 const ident=lire(KI,{})||{};$('prenom').value=ident.prenom||'';$('initiale').value=ident.initiale||'';
 const etudiant=()=>[$('prenom').value.trim(),$('initiale').value.trim().toUpperCase()].filter(Boolean).join(' ')+($('initiale').value.trim()?'.':'');
+window.PERFORMANCE.brancher(CIBLES,etudiant);
 $('champs').innerHTML=CH.map(([k,l])=>`<button type="button" data-ch="${k}">${l}</button>`).join('');
 const mod=()=>modeles.find(m=>m.cle===$('modele').value)||modeles[0];
 const dest=()=>sel.filter(x=>typeDe(x)===mod().cible);
@@ -463,11 +499,11 @@ function apercu(){
 
 // Pastilles des étapes : elles se colorent quand l'étape est faite
 function etapes(){const e=(i,ok)=>$('pas-'+i).classList.toggle('fait',!!ok),v=verifs(),ech=Object.values(lire('prospectionEmail.echanges.v1',{})||{});
-  e('trouver',sel.length);e('selection',sel.length&&sel.every(x=>x.accroche.trim()));e('rediger',sel.length&&v.every(([ok,b])=>!b||ok));e('envoyer',hist.length);e('echanger',ech.some(x=>x&&x.bilan))}
+  e('trouver',sel.length&&window.PERFORMANCE.classe());e('selection',sel.length&&sel.every(x=>x.accroche.trim()));e('rediger',sel.length&&v.every(([ok,b])=>!b||ok));e('envoyer',hist.length);e('echanger',ech.some(x=>x&&x.bilan));e('mesurer',window.PERFORMANCE.fait())}
 
 /* ── 4. Envoi ── */
 const KH='prospectionEmail.historique.v1';let hist=lire(KH,[]);if(!Array.isArray(hist))hist=[];
-function dessinerHist(){$('histbox').hidden=!hist.length;$('hist').innerHTML=hist.map(h=>`<tr><td>${esc(h.t)}</td><td>${esc(h.p)}</td><td>${esc(h.o)}</td><td>${esc(h.j)}</td><td>${esc(h.r)}</td></tr>`).join('');window.ECHANGE.maj(hist);etapes()}
+function dessinerHist(){$('histbox').hidden=!hist.length;$('hist').innerHTML=hist.map(h=>`<tr><td>${esc(h.t)}</td><td>${esc(h.p)}</td><td>${esc(h.o)}</td><td>${esc(h.j)}</td><td>${esc(h.r)}</td></tr>`).join('');window.ECHANGE.maj(hist);window.PERFORMANCE.dessiner();etapes()}
 function majMode(){
   $('mode').innerHTML=reel?`<strong>Envoi de test activé.</strong> ${maxLot} email${maxLot>1?'s':''} au maximum part${maxLot>1?'ent':''} à chaque envoi vers la boîte de la classe, les suivants sont simulés.`:'<strong>Mode simulation.</strong> Vous réalisez toutes les étapes, mais aucun email ne part.';
   $('codebox').hidden=!reel;$('code').required=reel;$('send').textContent=reel?'Envoyer en test':'Simuler l\'envoi';
@@ -487,7 +523,7 @@ $('envoi').addEventListener('submit',async e=>{e.preventDefault();
         if(rep.ok){r='Envoyé en test';envoyes++}else{arret=rep.erreur||'Envoi refusé.';break}
       }catch(err){arret='Le service d\'envoi n\'a pas répondu. Vérifiez la boîte de la classe avant de recommencer.';break}
     }else{await pause(350);simules++}
-    hist.unshift({t:new Date().toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),p:d[i].nom,o:objet,j:p?p.nom:'',r,k:'e'+Date.now()+'-'+i,c:corps,m:m.cle,et:m.etape,ty:m.cible,a:v.activite,v:d[i].ville,court:d[i].court,contact:d[i].contact.trim()});hist=hist.slice(0,50);ecrire(KH,hist);dessinerHist();
+    hist.unshift({t:new Date().toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),p:d[i].nom,o:objet,j:p?p.nom:'',r,k:'e'+Date.now()+'-'+i,c:corps,m:m.cle,et:m.etape,ty:m.cible,a:v.activite,ci:d[i].cible,ape:d[i].ape||'',v:d[i].ville,court:d[i].court,contact:d[i].contact.trim()});hist=hist.slice(0,50);ecrire(KH,hist);dessinerHist();
   }
   $('send').disabled=false;
   const bilan=[envoyes&&`${envoyes} envoyé${envoyes>1?'s':''} en test`,simules&&`${simules} simulé${simules>1?'s':''}`].filter(Boolean).join(', ');
@@ -503,7 +539,7 @@ window.TUTEUR.brancher(()=>{const m=mod(),d=dest(),p=pieces.find(p=>p.cle===$('p
   phrases:ph.map(x=>({activite:valeurs(x).activite.replace(/^votre /,''),phrase:x.accroche.trim()})),
   noms:sel.flatMap(x=>[[x.nom,'[établissement]'],[x.court,'[établissement]'],[x.contact,'[contact]'],[x.dir,'[contact]']])}},
   ()=>{delete brouillons[mod().cle];ecrire(KB,brouillons);charger()});
-charger();dessinerSel();dessinerHist();majMode();addEventListener('ndrc-bilan',etapes);addEventListener('ndrc-avis',apercu);
+charger();dessinerSel();dessinerHist();majMode();addEventListener('ndrc-bilan',()=>{window.PERFORMANCE.dessiner();etapes()});addEventListener('ndrc-avis',apercu);
 if(URL_ENVOI){(async()=>{try{
   const j=await fetch(URL_ENVOI).then(r=>r.json());
   // Le tableur ne fournit plus d'emails rédigés. Un ancien script dont l'onglet « Modeles » a été renommé reste utilisable pour l'envoi.
